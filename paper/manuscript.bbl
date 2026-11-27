@@ -1,0 +1,680 @@
+\begin{thebibliography}{77}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Dorokhov(1984)]{dorokhov1984coexistence}
+O.~N. Dorokhov.
+\newblock On the coexistence of localized and extended electronic states in the
+  metallic phase.
+\newblock \emph{Solid State Communications}, 1984.
+\newblock \doi{10.1016/0038-1098(84)90119-2}.
+\newblock URL \url{https://doi.org/10.1016/0038-1098(84)90119-2}.
+
+\bibitem[Pendry et~al.(1992)Pendry, MacKinnon, and
+  Roberts]{pendry1992universality}
+J.~B. Pendry, A.~MacKinnon, and P.~J. Roberts.
+\newblock Universality classes and fluctuations in disordered systems.
+\newblock \emph{Proceedings of the Royal Society of London. Series A}, 1992.
+\newblock \doi{10.1098/rspa.1992.0047}.
+\newblock URL \url{https://doi.org/10.1098/rspa.1992.0047}.
+
+\bibitem[Vellekoop and Mosk(2008)]{vellekoop2008universal}
+I.~M. Vellekoop and A.~P. Mosk.
+\newblock Universal optimal transmission of light through disordered materials.
+\newblock \emph{Physical Review Letters}, 101:\penalty0 120601, 2008.
+\newblock \doi{10.1103/PhysRevLett.101.120601}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.101.120601}.
+
+\bibitem[Popoff et~al.(2010)Popoff, Lerosey, et~al.]{popoff2010measuring}
+S.~M. Popoff, G.~Lerosey, et~al.
+\newblock Measuring the transmission matrix in optics: An approach to the study
+  and control of light propagation in disordered media.
+\newblock \emph{Physical Review Letters}, 104:\penalty0 100601, 2010.
+\newblock \doi{10.1103/PhysRevLett.104.100601}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.104.100601}.
+
+\bibitem[Choi et~al.(2011)Choi, Mosk, Park, and Choi]{choi2011transmission}
+W.~Choi, A.~P. Mosk, Q.-H. Park, and W.~Choi.
+\newblock Transmission eigenchannels in a disordered medium.
+\newblock \emph{Physical Review B}, 83:\penalty0 134207, 2011.
+\newblock \doi{10.1103/PhysRevB.83.134207}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevB.83.134207}.
+
+\bibitem[Kim et~al.(2012)]{kim2012maximal}
+M.~Kim et~al.
+\newblock Maximal energy transport through disordered media with the
+  implementation of transmission eigenchannels.
+\newblock \emph{Nature Photonics}, 2012.
+\newblock \doi{10.1038/nphoton.2012.159}.
+\newblock URL \url{https://doi.org/10.1038/nphoton.2012.159}.
+
+\bibitem[Popoff et~al.(2014)Popoff, Goetschy, Liew, Stone, and
+  Cao]{popoff2014coherent}
+S.~M. Popoff, A.~Goetschy, S.~F. Liew, A.~D. Stone, and H.~Cao.
+\newblock Coherent control of total transmission of light through disordered
+  media.
+\newblock \emph{Physical Review Letters}, 112\penalty0 (13):\penalty0 133903,
+  2014.
+\newblock \doi{10.1103/PhysRevLett.112.133903}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.112.133903}.
+
+\bibitem[Y{\i}lmaz et~al.(2019)Y{\i}lmaz, Hsu, Yamilov, and
+  Cao]{yilmaz2019transverse}
+H.~Y{\i}lmaz, C.~W. Hsu, A.~Yamilov, and H.~Cao.
+\newblock Transverse localization of transmission eigenchannels.
+\newblock \emph{Nature Photonics}, 13:\penalty0 352--358, 2019.
+\newblock \doi{10.1038/s41566-019-0367-9}.
+\newblock URL \url{https://doi.org/10.1038/s41566-019-0367-9}.
+
+\bibitem[Bender et~al.(2020)Bender, Yamilov, Y{\i}lmaz, and
+  Cao]{bender2020fluctuations}
+N.~Bender, A.~Yamilov, H.~Y{\i}lmaz, and H.~Cao.
+\newblock Fluctuations and correlations of transmission eigenchannels in
+  diffusive media.
+\newblock \emph{Physical Review Letters}, 125:\penalty0 165901, 2020.
+\newblock \doi{10.1103/PhysRevLett.125.165901}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.125.165901}.
+
+\bibitem[G{\'e}rardin et~al.(2014)G{\'e}rardin, Laurent, Derode, Prada, and
+  Aubry]{gerardin2014full}
+B.~G{\'e}rardin, J.~Laurent, A.~Derode, C.~Prada, and A.~Aubry.
+\newblock Full transmission and reflection of waves propagating through a maze
+  of disorder.
+\newblock \emph{Physical Review Letters}, 113:\penalty0 173901, 2014.
+\newblock \doi{10.1103/PhysRevLett.113.173901}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.113.173901}.
+
+\bibitem[Davy et~al.(2015{\natexlab{a}})Davy, Shi, Wang, Cheng, and
+  Genack]{davy2015prl}
+M.~Davy, Z.~Shi, J.~Wang, X.~Cheng, and A.~Z. Genack.
+\newblock Transmission eigenchannels and the densities of states of random
+  media.
+\newblock \emph{Physical Review Letters}, 114:\penalty0 033901,
+  2015{\natexlab{a}}.
+\newblock \doi{10.1103/PhysRevLett.114.033901}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.114.033901}.
+
+\bibitem[Davy et~al.(2015{\natexlab{b}})Davy, Shi, Park, Tian, and
+  Genack]{davy2015universal}
+M.~Davy, Z.~Shi, J.~Park, C.~Tian, and A.~Z. Genack.
+\newblock Universal structure of transmission eigenchannels inside opaque
+  media.
+\newblock \emph{Nature Communications}, 6:\penalty0 6893, 2015{\natexlab{b}}.
+\newblock \doi{10.1038/ncomms7893}.
+\newblock URL \url{https://doi.org/10.1038/ncomms7893}.
+
+\bibitem[Rotter and Gigan(2017)]{rotter2017light}
+S.~Rotter and S.~Gigan.
+\newblock Light fields in complex media: Mesoscopic scattering meets wave
+  control.
+\newblock \emph{Reviews of Modern Physics}, 89:\penalty0 015005, 2017.
+\newblock \doi{10.1103/RevModPhys.89.015005}.
+\newblock URL \url{https://doi.org/10.1103/RevModPhys.89.015005}.
+
+\bibitem[Cao et~al.(2022)Cao, Mosk, and Rotter]{cao2022shaping}
+H.~Cao, A.~P. Mosk, and S.~Rotter.
+\newblock Shaping the propagation of light in complex media.
+\newblock \emph{Nature Physics}, 2022.
+\newblock \doi{10.1038/s41567-022-01677-x}.
+\newblock URL \url{https://doi.org/10.1038/s41567-022-01677-x}.
+
+\bibitem[Gigan et~al.(2022)]{gigan2022roadmap}
+S.~Gigan et~al.
+\newblock Roadmap on wavefront shaping and deep imaging in complex media.
+\newblock \emph{Journal of Physics: Photonics}, 2022.
+\newblock \doi{10.1088/2515-7647/ac76f9}.
+\newblock URL \url{https://doi.org/10.1088/2515-7647/ac76f9}.
+
+\bibitem[Fry and Barger(1978)]{fry1978acoustical}
+F.~J. Fry and J.~E. Barger.
+\newblock Acoustical properties of the human skull.
+\newblock \emph{The Journal of the Acoustical Society of America}, 63\penalty0
+  (5):\penalty0 1576--1590, 1978.
+\newblock \doi{10.1121/1.381852}.
+\newblock URL \url{https://doi.org/10.1121/1.381852}.
+
+\bibitem[Aubry et~al.(2022)Aubry, Bates, Boehm, Butts~Pauly, Christensen,
+  Cueto, G{\'e}lat, Guasch, Jaros, Jing, Jones, Li, Marty, Montanaro, Neufeld,
+  Pichardo, Pinton, Pulkkinen, Stanziola, Thielscher, Treeby, and van~'t
+  Wout]{aubry2022benchmark}
+J.-F. Aubry, O.~Bates, C.~Boehm, K.~Butts~Pauly, D.~Christensen, C.~Cueto,
+  P.~G{\'e}lat, L.~Guasch, J.~Jaros, Y.~Jing, R.~Jones, N.~Li, P.~Marty,
+  H.~Montanaro, E.~Neufeld, S.~Pichardo, G.~Pinton, A.~Pulkkinen, A.~Stanziola,
+  A.~Thielscher, B.~Treeby, and E.~van~'t Wout.
+\newblock Benchmark problems for transcranial ultrasound simulation:
+  Intercomparison of compressional wave models.
+\newblock \emph{The Journal of the Acoustical Society of America}, 152\penalty0
+  (2):\penalty0 1003--1019, 2022.
+\newblock \doi{10.1121/10.0013426}.
+\newblock URL \url{https://doi.org/10.1121/10.0013426}.
+
+\bibitem[Bureau et~al.(2025)Bureau, Denis, Coudert, Fink, Couture, and
+  Aubry]{bureau2025transcranial}
+F.~Bureau, L.~Denis, A.~Coudert, M.~Fink, O.~Couture, and A.~Aubry.
+\newblock Ultrasound matrix imaging for 3d transcranial in vivo localization
+  microscopy.
+\newblock \emph{Science Advances}, 2025.
+\newblock \doi{10.1126/sciadv.adt9778}.
+\newblock URL \url{https://doi.org/10.1126/sciadv.adt9778}.
+
+\bibitem[Stanke and Kino(1984)]{stanke1984unified}
+F.~E. Stanke and G.~S. Kino.
+\newblock A unified theory for elastic wave propagation in polycrystalline
+  materials.
+\newblock \emph{The Journal of the Acoustical Society of America}, 1984.
+\newblock \doi{10.1121/1.390577}.
+\newblock URL \url{https://doi.org/10.1121/1.390577}.
+
+\bibitem[Holmes et~al.(2005)Holmes, Drinkwater, and
+  Wilcox]{holmes2005postprocessing}
+C.~Holmes, B.~W. Drinkwater, and P.~D. Wilcox.
+\newblock Post-processing of the full matrix of ultrasonic transmit-receive
+  array data for non-destructive evaluation.
+\newblock \emph{NDT \& E International}, 2005.
+\newblock \doi{10.1016/j.ndteint.2005.04.002}.
+\newblock URL \url{https://doi.org/10.1016/j.ndteint.2005.04.002}.
+
+\bibitem[Philippidis and Aggelis(2005)]{philippidis2005experimental}
+T.~P. Philippidis and D.~G. Aggelis.
+\newblock Experimental study of wave dispersion and attenuation in concrete.
+\newblock \emph{Ultrasonics}, 2005.
+\newblock \doi{10.1016/j.ultras.2004.12.001}.
+\newblock URL \url{https://doi.org/10.1016/j.ultras.2004.12.001}.
+
+\bibitem[Yoon et~al.(2020)Yoon, Kim, Jang, Choi, Choi, Kang, and
+  Choi]{yoon2020deep}
+S.~Yoon, M.~Kim, M.~Jang, Y.~Choi, W.~Choi, S.~Kang, and W.~Choi.
+\newblock Deep optical imaging within complex scattering media.
+\newblock \emph{Nature Reviews Physics}, 2020.
+\newblock \doi{10.1038/s42254-019-0143-2}.
+\newblock URL \url{https://doi.org/10.1038/s42254-019-0143-2}.
+
+\bibitem[Chong et~al.(2010)Chong, Ge, Cao, and Stone]{chong2010coherent}
+Y.~D. Chong, L.~Ge, H.~Cao, and A.~D. Stone.
+\newblock Coherent perfect absorbers: Time-reversed lasers.
+\newblock \emph{Physical Review Letters}, 105:\penalty0 053901, 2010.
+\newblock \doi{10.1103/PhysRevLett.105.053901}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.105.053901}.
+
+\bibitem[Pichler et~al.(2019)Pichler, K{\"u}hmayer, B{\"o}hm, Brandst{\"o}tter,
+  Ambichl, Kuhl, and Rotter]{pichler2019random}
+K.~Pichler, M.~K{\"u}hmayer, J.~B{\"o}hm, A.~Brandst{\"o}tter, P.~Ambichl,
+  U.~Kuhl, and S.~Rotter.
+\newblock Random anti-lasing through coherent perfect absorption in a
+  disordered medium.
+\newblock \emph{Nature}, 567:\penalty0 351--355, 2019.
+\newblock \doi{10.1038/s41586-019-0971-3}.
+\newblock URL \url{https://doi.org/10.1038/s41586-019-0971-3}.
+
+\bibitem[Liew et~al.(2014)Liew, Popoff, Mosk, Vos, and
+  Cao]{liew2014transmission}
+S.~F. Liew, S.~M. Popoff, A.~P. Mosk, W.~L. Vos, and H.~Cao.
+\newblock Transmission channels for light in absorbing random media: From
+  diffusive to ballistic-like transport.
+\newblock \emph{Physical Review B}, 89:\penalty0 224202, 2014.
+\newblock \doi{10.1103/PhysRevB.89.224202}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevB.89.224202}.
+
+\bibitem[Yamilov et~al.(2016)Yamilov, Petrenko, Sarma, and
+  Cao]{yamilov2016shape}
+A.~Yamilov, S.~Petrenko, R.~Sarma, and H.~Cao.
+\newblock Shape dependence of transmission, reflection, and absorption
+  eigenvalue densities in disordered waveguides with dissipation.
+\newblock \emph{Physical Review B}, 93:\penalty0 100201(R), 2016.
+\newblock \doi{10.1103/PhysRevB.93.100201}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevB.93.100201}.
+
+\bibitem[Sarma et~al.(2016)Sarma, Yamilov, Petrenko, Bromberg, and
+  Cao]{sarma2016control}
+R.~Sarma, A.~G. Yamilov, S.~Petrenko, Y.~Bromberg, and H.~Cao.
+\newblock Control of energy density inside a disordered medium by coupling to
+  open or closed channels.
+\newblock \emph{Physical Review Letters}, 117:\penalty0 086803, 2016.
+\newblock \doi{10.1103/PhysRevLett.117.086803}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.117.086803}.
+
+\bibitem[Bender et~al.(2022)Bender, Yamilov, Goetschy, Y{\i}lmaz, Hsu, and
+  Cao]{bender2022depth}
+N.~Bender, A.~Yamilov, A.~Goetschy, H.~Y{\i}lmaz, C.-W. Hsu, and H.~Cao.
+\newblock Depth-targeted energy delivery deep inside scattering media.
+\newblock \emph{Nature Physics}, 2022.
+\newblock \doi{10.1038/s41567-021-01475-x}.
+\newblock URL \url{https://doi.org/10.1038/s41567-021-01475-x}.
+
+\bibitem[Guo and Fan(2024)]{guo2024passivity}
+C.~Guo and S.~Fan.
+\newblock Passivity constraints on the relations between transmission,
+  reflection, and absorption eigenvalues.
+\newblock \emph{Physical Review B}, 110:\penalty0 205431, 2024.
+\newblock \doi{10.1103/PhysRevB.110.205431}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevB.110.205431}.
+
+\bibitem[Goetschy and Stone(2013)]{goetschy2013filtering}
+A.~Goetschy and A.~D. Stone.
+\newblock Filtering random matrices: The effect of incomplete channel control
+  in multiple scattering.
+\newblock \emph{Physical Review Letters}, 111\penalty0 (6):\penalty0 063901,
+  2013.
+\newblock \doi{10.1103/PhysRevLett.111.063901}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.111.063901}.
+
+\bibitem[Fink(1992)]{fink1992time}
+M.~Fink.
+\newblock Time reversal of ultrasonic fields. {I}. basic principles.
+\newblock \emph{IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency
+  Control}, 1992.
+\newblock \doi{10.1109/58.156174}.
+\newblock URL \url{https://doi.org/10.1109/58.156174}.
+
+\bibitem[Prada and Fink(1994)]{prada1994eigenmodes}
+C.~Prada and M.~Fink.
+\newblock Eigenmodes of the time reversal operator: a solution to selective
+  focusing in multiple-target media.
+\newblock \emph{Wave Motion}, 1994.
+\newblock \doi{10.1016/0165-2125(94)90039-6}.
+\newblock URL \url{https://doi.org/10.1016/0165-2125(94)90039-6}.
+
+\bibitem[Aubry and Derode(2009)]{aubry2009random}
+A.~Aubry and A.~Derode.
+\newblock Random matrix theory applied to acoustic backscattering and imaging
+  in complex media.
+\newblock \emph{Physical Review Letters}, 102:\penalty0 084301, 2009.
+\newblock \doi{10.1103/PhysRevLett.102.084301}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.102.084301}.
+
+\bibitem[Lambert et~al.(2020{\natexlab{a}})Lambert, Cobus, Couade, Fink, and
+  Aubry]{lambert2020reflection}
+W.~Lambert, L.~A. Cobus, M.~Couade, M.~Fink, and A.~Aubry.
+\newblock Reflection matrix approach for quantitative imaging of scattering
+  media.
+\newblock \emph{Physical Review X}, 10:\penalty0 021048, 2020{\natexlab{a}}.
+\newblock \doi{10.1103/PhysRevX.10.021048}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevX.10.021048}.
+
+\bibitem[Lambert et~al.(2020{\natexlab{b}})Lambert, Cobus, Frappart, Fink, and
+  Aubry]{lambert2020distortion}
+W.~Lambert, L.~A. Cobus, T.~Frappart, M.~Fink, and A.~Aubry.
+\newblock Distortion matrix approach for ultrasound imaging of random
+  scattering media.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 117\penalty0
+  (26):\penalty0 14645--14656, 2020{\natexlab{b}}.
+\newblock \doi{10.1073/pnas.1921533117}.
+\newblock URL \url{https://doi.org/10.1073/pnas.1921533117}.
+
+\bibitem[Bureau et~al.(2023)Bureau, Robin, Le~Ber, Lambert, Fink, and
+  Aubry]{bureau2023three}
+F.~Bureau, J.~Robin, A.~Le~Ber, W.~Lambert, M.~Fink, and A.~Aubry.
+\newblock Three-dimensional ultrasound matrix imaging.
+\newblock \emph{Nature Communications}, 2023.
+\newblock \doi{10.1038/s41467-023-42338-8}.
+\newblock URL \url{https://doi.org/10.1038/s41467-023-42338-8}.
+
+\bibitem[Choi et~al.(2013)Choi, Hillman, Choi, Lue, Dasari, So, Choi, and
+  Yaqoob]{choi2013timeresolved}
+Y.~Choi, T.~R. Hillman, W.~Choi, N.~Lue, R.~R. Dasari, P.~T. So, W.~Choi, and
+  Z.~Yaqoob.
+\newblock Measurement of the time-resolved reflection matrix for enhancing
+  light energy delivery into a scattering medium.
+\newblock \emph{Physical Review Letters}, 111:\penalty0 243901, 2013.
+\newblock \doi{10.1103/PhysRevLett.111.243901}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.111.243901}.
+
+\bibitem[Kang et~al.(2015)Kang, Jeong, Choi, Ko, Yang, Joo, Lee, Lim, Park, and
+  Choi]{kang2015imaging}
+S.~Kang, S.~Jeong, W.~Choi, H.~Ko, T.~D. Yang, J.~H. Joo, J.-S. Lee, Y.-S. Lim,
+  Q.-H. Park, and W.~Choi.
+\newblock Imaging deep within a scattering medium using collective accumulation
+  of single-scattered waves.
+\newblock \emph{Nature Photonics}, 2015.
+\newblock \doi{10.1038/nphoton.2015.24}.
+\newblock URL \url{https://doi.org/10.1038/nphoton.2015.24}.
+
+\bibitem[Badon et~al.(2016)Badon, Li, Lerosey, Boccara, Fink, and
+  Aubry]{badon2016smart}
+A.~Badon, D.~Li, G.~Lerosey, A.~C. Boccara, M.~Fink, and A.~Aubry.
+\newblock Smart optical coherence tomography for ultra-deep imaging through
+  highly scattering media.
+\newblock \emph{Science Advances}, 2016.
+\newblock \doi{10.1126/sciadv.1600370}.
+\newblock URL \url{https://doi.org/10.1126/sciadv.1600370}.
+
+\bibitem[Kang et~al.(2017)]{kang2017highresolution}
+S.~Kang et~al.
+\newblock High-resolution adaptive optical imaging within thick scattering
+  media using closed-loop accumulation of single scattering.
+\newblock \emph{Nature Communications}, 2017.
+\newblock \doi{10.1038/s41467-017-02117-8}.
+\newblock URL \url{https://doi.org/10.1038/s41467-017-02117-8}.
+
+\bibitem[Jeong et~al.(2018)Jeong, Lee, Choi, Kang, Hong, Park, Lim, Park, and
+  Choi]{jeong2018focusing}
+S.~Jeong, Y.-R. Lee, W.~Choi, S.~Kang, J.~H. Hong, J.-S. Park, Y.-S. Lim, H.-G.
+  Park, and W.~Choi.
+\newblock Focusing of light energy inside a scattering medium by controlling
+  the time-gated multiple light scattering.
+\newblock \emph{Nature Photonics}, 2018.
+\newblock \doi{10.1038/s41566-018-0120-9}.
+\newblock URL \url{https://doi.org/10.1038/s41566-018-0120-9}.
+
+\bibitem[Badon et~al.(2020)Badon, Barolle, Irsch, Boccara, Fink, and
+  Aubry]{badon2020distortion}
+A.~Badon, V.~Barolle, K.~Irsch, A.~C. Boccara, M.~Fink, and A.~Aubry.
+\newblock Distortion matrix concept for deep optical imaging in scattering
+  media.
+\newblock \emph{Science Advances}, 2020.
+\newblock \doi{10.1126/sciadv.aay7170}.
+\newblock URL \url{https://doi.org/10.1126/sciadv.aay7170}.
+
+\bibitem[Ambichl et~al.(2017)Ambichl, Brandst{\"o}tter, B{\"o}hm, K{\"u}hmayer,
+  Kuhl, and Rotter]{ambichl2017focusing}
+P.~Ambichl, A.~Brandst{\"o}tter, J.~B{\"o}hm, M.~K{\"u}hmayer, U.~Kuhl, and
+  S.~Rotter.
+\newblock Focusing inside disordered media with the generalized wigner-smith
+  operator.
+\newblock \emph{Physical Review Letters}, 119:\penalty0 033903, 2017.
+\newblock \doi{10.1103/PhysRevLett.119.033903}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.119.033903}.
+
+\bibitem[Durand et~al.(2019)Durand, Popoff, Carminati, and
+  Goetschy]{durand2019optimizing}
+M.~Durand, S.~M. Popoff, R.~Carminati, and A.~Goetschy.
+\newblock Optimizing light storage in scattering media with the dwell-time
+  operator.
+\newblock \emph{Physical Review Letters}, 123:\penalty0 243901, 2019.
+\newblock \doi{10.1103/PhysRevLett.123.243901}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.123.243901}.
+
+\bibitem[Horodynski et~al.(2020)Horodynski, K{\"u}hmayer, Brandst{\"o}tter,
+  Pichler, Fyodorov, Kuhl, and Rotter]{horodynski2020optimal}
+M.~Horodynski, M.~K{\"u}hmayer, A.~Brandst{\"o}tter, K.~Pichler, Y.~V.
+  Fyodorov, U.~Kuhl, and S.~Rotter.
+\newblock Optimal wave fields for micromanipulation in complex scattering
+  environments.
+\newblock \emph{Nature Photonics}, 2020.
+\newblock \doi{10.1038/s41566-020-0635-y}.
+\newblock URL \url{https://doi.org/10.1038/s41566-020-0635-y}.
+
+\bibitem[Davy et~al.(2021)Davy, K{\"u}hmayer, Gigan, and Rotter]{davy2021mean}
+M.~Davy, M.~K{\"u}hmayer, S.~Gigan, and S.~Rotter.
+\newblock Mean path length invariance in wave-scattering beyond the diffusive
+  regime.
+\newblock \emph{Communications Physics}, 2021.
+\newblock \doi{10.1038/s42005-021-00585-5}.
+\newblock URL \url{https://doi.org/10.1038/s42005-021-00585-5}.
+
+\bibitem[Hsu et~al.(2015)Hsu, Goetschy, Bromberg, Stone, and
+  Cao]{hsu2015broadband}
+C.~W. Hsu, A.~Goetschy, Y.~Bromberg, A.~D. Stone, and H.~Cao.
+\newblock Broadband coherent enhancement of transmission and absorption in
+  disordered media.
+\newblock \emph{Physical Review Letters}, 115:\penalty0 223901, 2015.
+\newblock \doi{10.1103/PhysRevLett.115.223901}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.115.223901}.
+
+\bibitem[Hsu et~al.(2017)Hsu, Liew, Goetschy, Cao, and
+  Stone]{hsu2017correlation}
+C.~W. Hsu, S.~F. Liew, A.~Goetschy, H.~Cao, and A.~D. Stone.
+\newblock Correlation-enhanced control of wave focusing in disordered media.
+\newblock \emph{Nature Physics}, 13:\penalty0 497--502, 2017.
+\newblock \doi{10.1038/nphys4036}.
+\newblock URL \url{https://doi.org/10.1038/nphys4036}.
+
+\bibitem[del Hougne et~al.(2021{\natexlab{a}})del Hougne, Yeo, Besnier, and
+  Davy]{delhougne2021ondemand}
+P.~del Hougne, K.~B. Yeo, P.~Besnier, and M.~Davy.
+\newblock On-demand coherent perfect absorption in complex scattering systems:
+  Time delay divergence and enhanced sensitivity to perturbations.
+\newblock \emph{Laser \& Photonics Reviews}, 2021{\natexlab{a}}.
+\newblock \doi{10.1002/lpor.202000471}.
+\newblock URL \url{https://doi.org/10.1002/lpor.202000471}.
+
+\bibitem[del Hougne et~al.(2021{\natexlab{b}})del Hougne, Yeo, Besnier, and
+  Davy]{delhougne2021coherent}
+P.~del Hougne, K.~B. Yeo, P.~Besnier, and M.~Davy.
+\newblock Coherent wave control in complex media with arbitrary wavefronts.
+\newblock \emph{Physical Review Letters}, 126:\penalty0 193903,
+  2021{\natexlab{b}}.
+\newblock \doi{10.1103/PhysRevLett.126.193903}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevLett.126.193903}.
+
+\bibitem[Ferise et~al.(2022)Ferise, del Hougne, F{\'e}lix, Pagneux, and
+  Davy]{ferise2022use}
+C.~Ferise, P.~del Hougne, S.~F{\'e}lix, V.~Pagneux, and M.~Davy.
+\newblock Use of transmission and reflection complex time delays to reveal
+  scattering matrix poles and zeros: Example of the ring graph.
+\newblock \emph{Physical Review E}, 105:\penalty0 054210, 2022.
+\newblock \doi{10.1103/PhysRevE.105.054210}.
+\newblock URL \url{https://doi.org/10.1103/PhysRevE.105.054210}.
+
+\bibitem[Horodynski et~al.(2022)Horodynski, K{\"u}hmayer, Ferise, Rotter, and
+  Davy]{horodynski2022antireflection}
+M.~Horodynski, M.~K{\"u}hmayer, C.~Ferise, S.~Rotter, and M.~Davy.
+\newblock Anti-reflection structure for perfect transmission through complex
+  media.
+\newblock \emph{Nature}, 607:\penalty0 281--286, 2022.
+\newblock \doi{10.1038/s41586-022-04843-6}.
+\newblock URL \url{https://doi.org/10.1038/s41586-022-04843-6}.
+
+\bibitem[Mayo and Antoulas(2007)]{mayo2007framework}
+A.~J. Mayo and A.~C. Antoulas.
+\newblock A framework for the solution of the generalized realization problem.
+\newblock \emph{Linear Algebra and its Applications}, 425\penalty0
+  (2--3):\penalty0 634--662, 2007.
+\newblock \doi{10.1016/j.laa.2007.03.008}.
+\newblock URL \url{https://doi.org/10.1016/j.laa.2007.03.008}.
+
+\bibitem[Lefteriu and Antoulas(2010)]{lefteriu2010new}
+S.~Lefteriu and A.~C. Antoulas.
+\newblock A new approach to modeling multiport systems from frequency-domain
+  data.
+\newblock \emph{IEEE Transactions on Computer-Aided Design of Integrated
+  Circuits and Systems}, 2010.
+\newblock \doi{10.1109/TCAD.2009.2035882}.
+\newblock URL \url{https://doi.org/10.1109/TCAD.2009.2035882}.
+
+\bibitem[Borcea et~al.(2018)Borcea, Druskin, Mamonov, and
+  Zaslavsky]{borcea2018untangling}
+L.~Borcea, V.~Druskin, A.~V. Mamonov, and M.~Zaslavsky.
+\newblock Untangling the nonlinearity in inverse scattering with data-driven
+  reduced order models.
+\newblock \emph{Inverse Problems}, 34\penalty0 (6):\penalty0 065008, 2018.
+\newblock \doi{10.1088/1361-6420/aabb16}.
+\newblock URL \url{https://doi.org/10.1088/1361-6420/aabb16}.
+
+\bibitem[Borcea et~al.(2019)Borcea, Druskin, Mamonov, and
+  Zaslavsky]{borcea2019robust}
+L.~Borcea, V.~Druskin, A.~V. Mamonov, and M.~Zaslavsky.
+\newblock Robust nonlinear processing of active array data in inverse
+  scattering via truncated reduced order models.
+\newblock \emph{Journal of Computational Physics}, 381:\penalty0 1--26, 2019.
+\newblock \doi{10.1016/j.jcp.2018.12.021}.
+\newblock URL \url{https://doi.org/10.1016/j.jcp.2018.12.021}.
+
+\bibitem[Borcea et~al.(2020{\natexlab{a}})Borcea, Druskin, Mamonov, Zaslavsky,
+  and Zimmerling]{borcea2020siam}
+L.~Borcea, V.~Druskin, A.~V. Mamonov, M.~Zaslavsky, and J.~Zimmerling.
+\newblock Reduced order model approach to inverse scattering.
+\newblock \emph{SIAM Journal on Imaging Sciences}, 13\penalty0 (2):\penalty0
+  685--723, 2020{\natexlab{a}}.
+\newblock \doi{10.1137/19M1295982}.
+\newblock URL \url{https://doi.org/10.1137/19M1295982}.
+
+\bibitem[Borcea et~al.(2020{\natexlab{b}})Borcea, Druskin, Mamonov, and
+  Zaslavsky]{borcea2020spectral}
+L.~Borcea, V.~Druskin, A.~V. Mamonov, and M.~Zaslavsky.
+\newblock Reduced order models for spectral domain inversion: embedding into
+  the continuous problem and generation of internal data.
+\newblock \emph{Inverse Problems}, 36\penalty0 (5):\penalty0 055010,
+  2020{\natexlab{b}}.
+\newblock \doi{10.1088/1361-6420/ab77ba}.
+\newblock URL \url{https://doi.org/10.1088/1361-6420/ab77ba}.
+
+\bibitem[Moakher(2005)]{moakher2005differential}
+M.~Moakher.
+\newblock A differential geometric approach to the geometric mean of symmetric
+  positive-definite matrices.
+\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 2005.
+\newblock \doi{10.1137/S0895479803436937}.
+\newblock URL \url{https://doi.org/10.1137/S0895479803436937}.
+
+\bibitem[Bhatia and Holbrook(2006)]{bhatia2006riemannian}
+R.~Bhatia and J.~Holbrook.
+\newblock Riemannian geometry and matrix geometric means.
+\newblock \emph{Linear Algebra and its Applications}, 2006.
+\newblock \doi{10.1016/j.laa.2005.08.025}.
+\newblock URL \url{https://doi.org/10.1016/j.laa.2005.08.025}.
+
+\bibitem[Arsigny et~al.(2007)Arsigny, Fillard, Pennec, and
+  Ayache]{arsigny2007geometric}
+V.~Arsigny, P.~Fillard, X.~Pennec, and N.~Ayache.
+\newblock Geometric means in a novel vector space structure on symmetric
+  positive-definite matrices.
+\newblock \emph{SIAM Journal on Matrix Analysis and Applications}, 2007.
+\newblock \doi{10.1137/050637996}.
+\newblock URL \url{https://doi.org/10.1137/050637996}.
+
+\bibitem[Barbaresco(2008)]{barbaresco2008innovative}
+F.~Barbaresco.
+\newblock Innovative tools for radar signal processing based on cartan's
+  geometry of {SPD} matrices \& information geometry.
+\newblock In \emph{IEEE Radar Conference}, 2008.
+\newblock \doi{10.1109/RADAR.2008.4720937}.
+\newblock URL \url{https://doi.org/10.1109/RADAR.2008.4720937}.
+
+\bibitem[Arnaudon et~al.(2013)Arnaudon, Barbaresco, and
+  Yang]{arnaudon2013riemannian}
+M.~Arnaudon, F.~Barbaresco, and L.~Yang.
+\newblock Riemannian medians and means with applications to radar signal
+  processing.
+\newblock \emph{IEEE Journal of Selected Topics in Signal Processing}, 2013.
+\newblock \doi{10.1109/JSTSP.2013.2261798}.
+\newblock URL \url{https://doi.org/10.1109/JSTSP.2013.2261798}.
+
+\bibitem[Huang and Van~Gool(2017)]{huang2017spdnet}
+Z.~Huang and L.~Van~Gool.
+\newblock A riemannian network for {SPD} matrix learning.
+\newblock In \emph{Proceedings of the 31st AAAI Conference on Artificial
+  Intelligence}, 2017.
+\newblock \doi{10.1609/aaai.v31i1.10866}.
+\newblock URL \url{https://doi.org/10.1609/aaai.v31i1.10866}.
+
+\bibitem[Brooks et~al.(2019)Brooks, Schwander, Barbaresco, Schneider, and
+  Cord]{brooks2019riemannian}
+D.~A. Brooks, O.~Schwander, F.~Barbaresco, J.-Y. Schneider, and M.~Cord.
+\newblock Riemannian batch normalization for {SPD} neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1909.02414}.
+
+\bibitem[Dinsdale et~al.(2021)Dinsdale, Wiecha, Delaney, Reynolds, Ebert,
+  Zeimpekis, Thomson, Reed, Lalanne, Vynck, and Muskens]{dinsdale2021deep}
+N.~J. Dinsdale, P.~R. Wiecha, M.~Delaney, J.~Reynolds, M.~Ebert, I.~Zeimpekis,
+  D.~J. Thomson, G.~T. Reed, P.~Lalanne, K.~Vynck, and O.~L. Muskens.
+\newblock Deep learning enabled design of complex transmission matrices for
+  universal optical components.
+\newblock \emph{ACS Photonics}, 8\penalty0 (1):\penalty0 283--295, 2021.
+\newblock \doi{10.1021/acsphotonics.0c01481}.
+\newblock URL \url{https://doi.org/10.1021/acsphotonics.0c01481}.
+
+\bibitem[Luo et~al.(2021)]{prj2021tfotnet}
+Y.~Luo et~al.
+\newblock Towards smart optical focusing: deep learning-empowered dynamic
+  wavefront shaping through nonstationary scattering media.
+\newblock \emph{Photonics Research}, 2021.
+\newblock \doi{10.1364/PRJ.415590}.
+\newblock URL \url{https://doi.org/10.1364/PRJ.415590}.
+
+\bibitem[Feng et~al.(2023)Feng, Guo, Xie, Boominathan, Sharma, Veeraraghavan,
+  and Metzler]{feng2023neuws}
+B.~Y. Feng, H.~Guo, M.~Xie, V.~Boominathan, M.~K. Sharma, A.~Veeraraghavan, and
+  C.~A. Metzler.
+\newblock {NeuWS}: Neural wavefront shaping for guidestar-free imaging through
+  static and dynamic scattering media.
+\newblock \emph{Science Advances}, 9\penalty0 (26):\penalty0 eadg4671, 2023.
+\newblock \doi{10.1126/sciadv.adg4671}.
+\newblock URL \url{https://doi.org/10.1126/sciadv.adg4671}.
+
+\bibitem[Zheng et~al.(2023)Zheng, Wright, Wen, Yang, and
+  Gordon]{zheng2023singleended}
+Y.~Zheng, T.~Wright, Z.~Wen, Q.~Yang, and G.~S.~D. Gordon.
+\newblock Single-ended recovery of optical fiber transmission matrices using
+  neural networks.
+\newblock \emph{Communications Physics}, 6:\penalty0 306, 2023.
+\newblock \doi{10.1038/s42005-023-01410-x}.
+\newblock URL \url{https://doi.org/10.1038/s42005-023-01410-x}.
+
+\bibitem[Treeby and Cox(2010)]{treeby2010kwave}
+B.~E. Treeby and B.~T. Cox.
+\newblock k-{Wave}: {MATLAB} toolbox for the simulation and reconstruction of
+  photoacoustic wave fields.
+\newblock \emph{Journal of Biomedical Optics}, 2010.
+\newblock \doi{10.1117/1.3360308}.
+\newblock URL \url{https://doi.org/10.1117/1.3360308}.
+
+\bibitem[Stanziola et~al.(2023)Stanziola, Arridge, Cox, and
+  Treeby]{stanziola2023jwave}
+A.~Stanziola, S.~R. Arridge, B.~T. Cox, and B.~E. Treeby.
+\newblock j-{Wave}: An open-source differentiable wave simulator.
+\newblock \emph{SoftwareX}, 2023.
+\newblock \doi{10.1016/j.softx.2023.101338}.
+\newblock URL \url{https://doi.org/10.1016/j.softx.2023.101338}.
+
+\bibitem[Helwig et~al.(2023)]{helwig2023group}
+J.~Helwig et~al.
+\newblock Group equivariant fourier neural operators for partial differential
+  equations.
+\newblock In \emph{Proceedings of the International Conference on Machine
+  Learning (ICML)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.05697}.
+
+\bibitem[Wang et~al.(2019)Wang, Dang, Hu, Fua, and Salzmann]{wang2019backprop}
+W.~Wang, Z.~Dang, Y.~Hu, P.~Fua, and M.~Salzmann.
+\newblock Backpropagation-friendly eigendecomposition.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2019.
+\newblock URL \url{https://arxiv.org/abs/1906.09023}.
+
+\bibitem[Hasgall et~al.(2022)Hasgall, Neufeld, Gosselin, Kuster,
+  et~al.]{hasgall_itis_v41}
+P.~A. Hasgall, E.~Neufeld, M.~C. Gosselin, N.~Kuster, et~al.
+\newblock {IT'IS} database for thermal and electromagnetic parameters of
+  biological tissues (version 4.1).
+\newblock IT'IS Foundation, 2022.
+\newblock URL \url{https://doi.org/10.13099/VIP21000-04-1}.
+
+\bibitem[White et~al.(2006)White, Clement, and Hynynen]{white2006longitudinal}
+P.~J. White, G.~T. Clement, and K.~Hynynen.
+\newblock Longitudinal and shear mode ultrasound propagation in human skull
+  bone.
+\newblock \emph{Ultrasound in Medicine \& Biology}, 32\penalty0 (7):\penalty0
+  1085--1096, 2006.
+\newblock \doi{10.1016/j.ultrasmedbio.2006.03.015}.
+\newblock URL \url{https://doi.org/10.1016/j.ultrasmedbio.2006.03.015}.
+
+\bibitem[Pichardo et~al.(2011)Pichardo, Sin, and
+  Hynynen]{pichardo2011multifrequency}
+S.~Pichardo, V.~W. Sin, and K.~Hynynen.
+\newblock Multi-frequency characterization of the speed of sound and
+  attenuation coefficient for longitudinal transmission of freshly excised
+  human skulls.
+\newblock \emph{Physics in Medicine and Biology}, 56\penalty0 (1):\penalty0
+  219--250, 2011.
+\newblock \doi{10.1088/0031-9155/56/1/014}.
+\newblock URL \url{https://doi.org/10.1088/0031-9155/56/1/014}.
+
+\bibitem[Pichardo et~al.(2017)Pichardo, Moreno-Hern{\'a}ndez, Drainville, Sin,
+  Curiel, and Hynynen]{pichardo2017viscoelastic}
+S.~Pichardo, C.~Moreno-Hern{\'a}ndez, R.~A. Drainville, V.~Sin, L.~Curiel, and
+  K.~Hynynen.
+\newblock A viscoelastic model for the prediction of transcranial ultrasound
+  propagation: application for the estimation of shear acoustic properties in
+  the human skull.
+\newblock \emph{Physics in Medicine and Biology}, 62\penalty0 (17):\penalty0
+  6938--6962, 2017.
+\newblock \doi{10.1088/1361-6560/aa7ccc}.
+\newblock URL \url{https://doi.org/10.1088/1361-6560/aa7ccc}.
+
+\end{thebibliography}

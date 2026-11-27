@@ -1,0 +1,83 @@
+"""Blind Discovery of Open Transmission Eigenchannels through Lossy, Partial-Aperture Media."""
+
+from .helmholtz_2d import (
+    C0_AIR,
+    F0_AIR,
+    LAMBDA0_AIR,
+    ScatteringResult,
+    add_side_pml_absorption,
+    build_helmholtz_matrix,
+    channel_energy_budget,
+    corrupt_reflection_band,
+    lead_propagation_factors,
+    make_rod_forest,
+    make_transducer_subspace,
+    neumann_modes,
+    solve_scattering,
+)
+from .elastic_2d import (
+    calibrate_ref_and_mirror,
+    extract_scattering_and_shear,
+    make_similitude_blind_packet,
+    planar_monitor,
+    run_anisotropic_2d_fdtd_batched,
+)
+from .operators import (
+    check_observability,
+    hy11_fused_two_pass,
+    min_r,
+    oracle_channel,
+    phase_shuffled_null,
+    random_input,
+    sp14_dual_gated_bh,
+    wm16_zero_grid_bl,
+    wm24_freq_agile,
+    wm29_lie_trotter,
+)
+from .neural_operators import (
+    NE11PureMLP,
+    RawRUnitaryEquivariantNetV2,
+    extract_ne11_physics_bundle,
+    load_ne11_model,
+    load_rawr_v2_3d,
+    ne11_pure_mlp_selector,
+)
+
+__version__ = "1.0.0"
+
+__all__ = [
+    "C0_AIR",
+    "F0_AIR",
+    "LAMBDA0_AIR",
+    "ScatteringResult",
+    "add_side_pml_absorption",
+    "build_helmholtz_matrix",
+    "channel_energy_budget",
+    "corrupt_reflection_band",
+    "lead_propagation_factors",
+    "make_rod_forest",
+    "make_transducer_subspace",
+    "neumann_modes",
+    "solve_scattering",
+    "calibrate_ref_and_mirror",
+    "extract_scattering_and_shear",
+    "make_similitude_blind_packet",
+    "planar_monitor",
+    "run_anisotropic_2d_fdtd_batched",
+    "check_observability",
+    "hy11_fused_two_pass",
+    "min_r",
+    "oracle_channel",
+    "phase_shuffled_null",
+    "random_input",
+    "sp14_dual_gated_bh",
+    "wm16_zero_grid_bl",
+    "wm24_freq_agile",
+    "wm29_lie_trotter",
+    "NE11PureMLP",
+    "RawRUnitaryEquivariantNetV2",
+    "extract_ne11_physics_bundle",
+    "load_ne11_model",
+    "load_rawr_v2_3d",
+    "ne11_pure_mlp_selector",
+]

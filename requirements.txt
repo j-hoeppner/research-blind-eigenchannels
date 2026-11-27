@@ -1,0 +1,8 @@
+numpy>=1.24
+scipy>=1.11
+matplotlib>=3.7
+# Optional for 3D PyTorch RawRUnitaryEquivariantNetV2 inference/training:
+# torch>=2.1
+# Optional for physical desk-rig audio sweep hardware:
+# sounddevice>=0.4.6
+# pyserial>=3.5

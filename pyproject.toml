@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blind-eigenchannels"
+version = "1.0.0"
+description = "Blind Discovery of Open Transmission Eigenchannels through Lossy, Partial-Aperture, Anisotropic Media from Reflection-Only Measurements"
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+authors = [
+    { name = "Jonas Hoeppner", email = "contact@jonashoeppner.com" },
+]
+requires-python = ">=3.10"
+keywords = [
+    "wavefront shaping",
+    "open eigenchannels",
+    "scattering matrix",
+    "reflection matrix",
+    "ultrasound",
+    "non-destructive testing",
+    "elastodynamics",
+    "equivariant neural operators",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+hardware = ["sounddevice>=0.4.6", "pyserial>=3.5"]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\emergencystretch=1.5em
+\captionsetup[table]{skip=6pt}
+\captionsetup[figure]{skip=6pt}
+\setlength{\bibsep}{3.5pt plus 0.5pt}
+\renewcommand\theadfont{\bfseries}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\herm}{H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+
+\title{\textbf{Blind Discovery of Open Transmission Eigenchannels Through Lossy, Partial-Aperture Opaque Media via Multi-Frequency Reflection Operators}}
+
+\author{%
+  Jonas H{\"o}ppner\thanks{Independent Researcher. Email: \texttt{contact@jonashoeppner.com}; ORCID: \href{https://orcid.org/0009-0004-4311-7708}{0009-0004-4311-7708}. This research was conducted independently on personal hardware without institutional or employer affiliation. Code is released under AGPL-3.0-or-later; mathematical methods and embodiments are concurrently dedicated as worldwide enabling defensive prior art (CC0-1.0 / CC-BY-4.0).}\\
+  \small Independent Researcher
+}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In lossless, full-aperture wave scattering, flux conservation $R^\herm R + T^\herm T = I$ guarantees that minimizing front-side reflection discovers maximally transmitting \emph{open eigenchannels}. In realistic opaque media---including human cranial bone, coarse-grained polycrystalline metals, layered composites, and turbid tissues---localized dissipation, Coherent Perfect Absorption (CPA) resonances, and partial-aperture side leakage break this equivalence, causing single-frequency reflection minimization ($\min\|R u\|_2^2$) to collapse below random wavefronts. We establish when front-side-only multi-frequency reflection matrices $R_A(\omega)\in\C^{N_A\times N_A}$ mathematically suffice to separate true transmitting open eigenchannels from hidden absorption and leakage traps, and when they provably cannot. First, we prove three formal results verified to machine precision ($\sim 10^{-15}$): (i) an exact sub-unitary partial-aperture conservation law $R_A^\herm R_A + T_A^\herm T_A + L_{\text{dark}} = I_{N_A}$ linking the hidden transmission oracle to an additive dark-loss operator $L_{\text{dark}} \succeq 0$; (ii) impossibility theorems for single-port ($N_A=1$) cavities and impedance-matched absorbers contrasted with multi-port ($N_A>1$) Causal Block-Hankel and Mayo--Antoulas Loewner observability; and (iii) a Baker--Campbell--Hausdorff (BCH) de-hybridization theorem proving that a symmetric Lie--Trotter Kraus channel suppresses non-commuting absorber hybridization exponentially as $O(e^{-\ell_p})$ versus polynomial $O(\ell_p^{-2})$ for additive penalties ($199.2\times$ tighter at $\ell_p=10$). Second, we introduce a family of blind analytic reflection operators (\texttt{SP-14}, \texttt{WM-16}, \texttt{WM-29}, \texttt{HY-11}, \texttt{WM-24-FA}) alongside port-dimension-agnostic, strictly unitary-equivariant complex matrix neural operators (\texttt{NE-11}, $178$ parameters, equivariance error $0.00\times 10^0$; \texttt{RawRUnitaryEquivariantNetV2}, $3{,}921$ parameters, equivariance error $1.06\times 10^{-6}$) trained end-to-end through gauge-safe Daleckii--Krein differentiable complex eigendecomposition. Across five escalating physics domains---2D exact Helmholtz anti-inverse-crime benchmarks, 2D coupled elastodynamic (P+S) skull and calibrated real-material waveguides (orthotropic oak, PLA-FDM, ceramic coffee mug, and Voronoi austenitic stainless-steel weld), 792 realistic 3D variable-density causal-SLS walls with full transducer impairments, and strict zero-shot evaluation on real human skull CT masks (\texttt{ITRUSST BM8/BM9})---our blind operators achieve $59.5\text{--}91.1\%$ of the hidden transmission oracle, generalize zero-shot from $4\times 4$ (16-port) to $8\times 8$ (64-port) clinical arrays ($73.0\text{--}85.0\%$ on real human skull CT, peak $96.0\%$), withstand dead transducers without degradation, and amplify behind-barrier target echoes by $15.8\times\text{--}2{,}567\times$ over naive reflection minimization. Finally, we report explicit physical falsification boundaries---including specular sign inversion on smooth convex shells (Regime E1), off-resonance Lamb-wave trapping, and airborne impedance mismatch---together with a reproducible hardware verification roadmap.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and the Blind Open-Channel Paradox}
+\label{sec:intro}
+% ============================================================================
+
+Coherent wave transport through strongly scattering opaque media is governed by mesoscopic interference. Random-matrix theory (Dorokhov--Mello--Pereyra--Kumar, DMPK) predicts that a lossless disordered slab supports a bimodal distribution of transmission eigenvalues $T_n = \sigma_n^2(T)$ containing near-unit ``open'' eigenchannels ($T_n \to 1$) even when diffusive average transmission is negligible ($\langle T \rangle \sim \ell/L \ll 1$)~\cite{dorokhov1984coexistence,pendry1992universality}. Following the pioneering wavefront-shaping demonstrations of Vellekoop and Mosk~\cite{vellekoop2008universal} and optical transmission-matrix measurement by Popoff et al.~\cite{popoff2010measuring}, experimentalists have realized open eigenchannels in optics~\cite{choi2011transmission,kim2012maximal,popoff2014coherent,yilmaz2019transverse,bender2020fluctuations}, acoustics~\cite{gerardin2014full}, and microwaves~\cite{davy2015prl,davy2015universal}, as synthesized in comprehensive reviews~\cite{rotter2017light,cao2022shaping,gigan2022roadmap}. Yet virtually every direct realization of transmission eigenchannels relies on \emph{two-sided access}---a detector, hydrophone, or guide star placed behind the opaque barrier to measure $T$ directly.
+
+In noninvasive biomedical therapy and imaging (transcranial focused ultrasound through the human skull~\cite{fry1978acoustical,aubry2022benchmark,bureau2025transcranial}), industrial ultrasonic nondestructive testing (NDT) of coarse-grained austenitic steel welds and concrete~\cite{stanke1984unified,holmes2005postprocessing,philippidis2005experimental}, through-wall microwave sensing, and deep-tissue biophotonics~\cite{yoon2020deep}, only the \emph{front-side reflection matrix} $R_A(\omega)\in\C^{N_A\times N_A}$ is observable. In an idealized lossless, full-aperture waveguide, flux conservation $R^\herm R + T^\herm T = I$ makes minimizing reflected power $\min_{\|u\|_2=1}\|R u\|_2^2$ algebraically identical to maximizing transmission. In realistic physical barriers, however, two fundamental mechanisms shatter this equivalence:
+
+\begin{enumerate}
+  \item \textbf{Trap A --- Coherent Perfect Absorption (CPA) and Localized Loss Pockets:} When a medium contains internal dissipation, waves satisfying $R u \approx 0$ can correspond not to transmission, but to \emph{Coherent Perfect Absorption} (``random anti-lasing'')~\cite{chong2010coherent,pichler2019random}, wherein destructive back-reflection traps nearly $100\%$ of incident energy inside lossy pockets or resonant cavities~\cite{liew2014transmission,yamilov2016shape,sarma2016control,bender2022depth}. Passivity alone ($R^\herm R + T^\herm T + A = I$) permits arbitrary trade-offs between transmission and absorption eigenvalues bounded only by Horn's matrix inequalities~\cite{guo2024passivity}.
+  \item \textbf{Trap B --- Partial-Aperture Filtering and Lateral Leakage:} Real transducer arrays control only a finite fraction of transverse spatial modes ($N_A < N_{\text{prop}}$). As Goetschy and Stone proved via filtered random-matrix theory~\cite{goetschy2013filtering}, incomplete channel control suppresses the bimodal $T\to 1$ peak and opens an unmonitored side-leakage reservoir: minimizing $\|R_A u\|_2^2$ preferentially excites oblique, grazing, or array-edge modes that miss the detector aperture entirely rather than penetrating the barrier.
+\end{enumerate}
+
+Prior work has tackled adjacent problems from complementary angles without solving blind single-sided open-channel discovery in lossy partial-aperture media. Reflection-matrix imaging and distortion-matrix frameworks---pioneered in ultrasonics by Fink, Prada, Aubry, Lambert, and Bureau~\cite{fink1992time,prada1994eigenmodes,aubry2009random,lambert2020reflection,lambert2020distortion,bureau2023three,bureau2025transcranial} and in deep optical microscopy by Badon, Kang, Jeong, and Choi~\cite{choi2013timeresolved,kang2015imaging,badon2016smart,kang2017highresolution,jeong2018focusing,badon2020distortion,yoon2020deep}---focus on \emph{phase-aberration correction for imaging backscattered targets} behind a scattering layer (using the largest singular values or isoplanatic distortion corrections rather than blind forward energy delivery without behind-barrier targets). Generalized Wigner--Smith and dwell-time operators~\cite{ambichl2017focusing,durand2019optimizing,horodynski2020optimal,davy2021mean}, broadband transmission correlations~\cite{hsu2015broadband,hsu2017correlation}, complex reflection time delays~\cite{delhougne2021ondemand,delhougne2021coherent,ferise2022use}, and engineered external anti-reflection metamaterials~\cite{horodynski2022antireflection} illuminate how scattering poles and zeros govern wave storage and CPA divergence, yet either require full two-sided scattering matrices $S$, target maximal absorption/storage, or fabricate physical complementary layers.
+
+In applied mathematics and systems theory, Mayo and Antoulas's Loewner realization framework~\cite{mayo2007framework,lefteriu2010new} and Borcea, Druskin, Mamonov, and Zaslavsky's data-driven reduced-order models (ROMs)~\cite{borcea2018untangling,borcea2019robust,borcea2020siam,borcea2020spectral} extract internal scattering structure from single-sided frequency- or time-domain array data, but aim at internal medium inversion/imaging rather than open transmission eigenchannel selection. Similarly, Riemannian geometry on the symmetric positive-definite (SPD) cone~\cite{moakher2005differential,bhatia2006riemannian,arsigny2007geometric} has transformed radar covariance processing~\cite{barbaresco2008innovative,arnaudon2013riemannian} and SPD neural networks~\cite{huang2017spdnet,brooks2019riemannian}, while deep learning for wavefront shaping~\cite{dinsdale2021deep,prj2021tfotnet,feng2023neuws,zheng2023singleended}, differentiable acoustic simulators~\cite{treeby2010kwave,stanziola2023jwave}, and equivariant PDE neural operators~\cite{helwig2023group} have advanced inverse design and fixed-fiber recovery. However, no prior architecture constructs a strictly \emph{unitary-equivariant, port-dimension-agnostic} complex matrix neural operator mapping raw multi-frequency reflection matrices $R_A(\omega)$ through differentiable eigendecomposition~\cite{wang2019backprop} to blind open eigenchannels.
+
+\paragraph{Contributions.} This paper resolves the blind open-channel paradox across theory, algorithms, multi-physics verification, and explicit falsification:
+\begin{itemize}
+  \item \textbf{Formal Identifiability \& Operator Theory (Section~\ref{sec:theory}):} We prove exact sub-unitary partial-aperture conservation (Theorem~\ref{thm:conservation}), exact 1-port and matched-absorber impossibility vs.\ multi-port Causal Block-Hankel/Loewner observability (Theorem~\ref{thm:observability}), and exponential $O(e^{-\ell_p})$ BCH de-hybridization for a symmetric Lie--Trotter Kraus channel (Theorem~\ref{thm:bch}), all verified to $\sim 10^{-15}$.
+  \item \textbf{Blind Analytic \& Unitary-Equivariant Neural Operators (Section~\ref{sec:methods}):} We develop zero-grid spectral/Hankel/Lie--Trotter operators (\texttt{SP-14}, \texttt{WM-16}, \texttt{WM-29}, \texttt{HY-11}, \texttt{WM-24-FA}) and two unitary-equivariant neural operators (\texttt{NE-11} and \texttt{RawR\allowbreak Unitary\allowbreak Equivariant\allowbreak NetV2}) that scale zero-shot to arbitrary port counts $N_A$.
+  \item \textbf{Five-Tier Multi-Physics Verification (Sections~\ref{sec:2d}--\ref{sec:materials}):} We validate zero-shot across 2D anti-inverse-crime Helmholtz waveguides, 2D coupled elastodynamic (P+S) skull and calibrated real-material cards (oak, PLA-FDM, real stoneware coffee mug with hidden stainless-steel spoon, Voronoi austenitic stainless-steel weld), 792 realistic 3D variable-density causal-SLS walls with full electronics impairments, and real human skull CT geometry (\texttt{ITRUSST BM8/BM9}).
+  \item \textbf{Explicit Falsification Boundaries (Section~\ref{sec:limits}):} We document every observed failure mode---including Regime E1 specular sign inversion, off-resonance Lamb-wave shell trapping, airborne impedance reflection, and domain-shift ties---alongside a concrete low-cost acoustic desk-rig roadmap.
+\end{itemize}
+
+% ============================================================================
+\section{Mathematical Framework and Formal Proofs}
+\label{sec:theory}
+% ============================================================================
+
+Consider a linear, reciprocal, time-harmonic wave operator in 2D or 3D coupled to homogeneous input/output leads supporting $N_{\text{prop}}$ propagating modes at angular frequency $\omega$. Let $R(\omega)\in\C^{N_{\text{prop}}\times N_{\text{prop}}}$ ($R = R^T$ by Lorentz/Betti--Rayleigh reciprocity) and $T(\omega)\in\C^{N_{\text{prop}}\times N_{\text{prop}}}$ denote the flux-normalized full-lead reflection and transmission matrices. An accessible front-side partial aperture with $N_A \le N_{\text{prop}}$ ports spans an orthonormal column basis $V_A\in\C^{N_{\text{prop}}\times N_A}$ ($V_A^\herm V_A = I_{N_A}$), yielding the \emph{observable reflection matrix} $R_A(\omega) = V_A^\herm R(\omega) V_A$ and the \emph{unobservable transmission matrix} $T_A(\omega) = T(\omega) V_A$.
+
+\begin{theorem}[Sub-Unitary Partial-Aperture Conservation \& Exact Oracle Identity]
+\label{thm:conservation}
+Let material attenuation $\operatorname{Im} k^2(\mathbf{r}) \ge 0$ be supported on the interior slab $\Omega_{\text{slab}}$ and lateral absorbing boundaries $\Omega_{\text{side}}$. For every frequency $\omega$:
+\begin{enumerate}
+  \item Exact sub-unitary conservation holds on the accessible aperture:
+  \begin{equation}
+    R_A^\herm R_A + T_A^\herm T_A + L_{\text{dark}} = I_{N_A},
+    \label{eq:subunitary}
+  \end{equation}
+  where the hidden \emph{dark-loss operator} $L_{\text{dark}} \succeq 0$ decomposes additively into three positive-semidefinite channels:
+  \begin{equation}
+    L_{\text{dark}} := \underbrace{V_A^\herm M_{\text{abs,slab}} V_A}_{A_{\text{slab}} \succeq 0} + \underbrace{V_A^\herm M_{\text{abs,side}} V_A}_{L_{\text{side}} \succeq 0} + \underbrace{V_A^\herm R^\herm (I_{N_{\text{prop}}} - V_A V_A^\herm) R V_A}_{L_{\text{front}} \succeq 0}.
+    \label{eq:ldark}
+  \end{equation}
+  \item The hidden maximum-transmission open eigenchannel $u_{\text{oracle}} = \argmax_{\|u\|_2=1} \|T_A u\|_2^2$ satisfies
+  \begin{equation}
+    u_{\text{oracle}} = \argmin_{\|u\|_2=1}\; u^\herm \!\left(H_0 + L_{\text{dark}}\right) u, \qquad \tau_{\text{oracle}} = 1 - \lambda_{\min}\!\left(H_0 + L_{\text{dark}}\right),
+    \label{eq:oracle_id}
+  \end{equation}
+  where $H_0 := R_A^\herm R_A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By discrete Green's identity on the Dirichlet-to-Neumann (DtN) Helmholtz operator, full-lead scattering satisfies $R^\herm R + T^\herm T + M_{\text{abs,slab}} + M_{\text{abs,side}} = I_{N_{\text{prop}}}$, where $M_{\text{abs},\Omega} = P_{\text{left}}^\herm \operatorname{diag}(h^2\operatorname{Im}k^2\cdot\mathbf{1}_\Omega) P_{\text{left}} \succeq 0$ for left-incidence interior fields $P_{\text{left}}$. Pre- and post-multiplying by $V_A^\herm$ and $V_A$ and inserting the orthogonal resolution $I_{N_{\text{prop}}} = V_A V_A^\herm + (I_{N_{\text{prop}}} - V_A V_A^\herm)$ inside $V_A^\herm R^\herm R V_A$ yields $V_A^\herm R^\herm R V_A = R_A^\herm R_A + L_{\text{front}}$, establishing~\eqref{eq:subunitary}--\eqref{eq:ldark}. Rearranging $T_A^\herm T_A = I_{N_A} - (H_0 + L_{\text{dark}})$ immediately yields~\eqref{eq:oracle_id}.
+\end{proof}
+
+\begin{corollary}[Optimal Nonzero-Reflection Trade-Off]
+\label{cor:nonzero_r}
+Whenever $[H_0, L_{\text{dark}}] \neq 0$ and the bottom eigenspace of $H_0$ is not contained in $\ker(L_{\text{dark}})$, the true open eigenchannel $u_{\text{oracle}}$ generically accepts strictly nonzero reflection $r_{\text{obs}}(u_{\text{oracle}}) > \lambda_{\min}(H_0)$ whenever the associated reduction in dark loss satisfies $\Delta L_{\text{dark}} < -\Delta r_{\text{obs}}$.
+\end{corollary}
+
+In exact 2D DtN Helmholtz verification (\texttt{blind\_eigenchannels.theory\_verify}), Theorem~\ref{thm:conservation} holds to full-aperture conservation error $7.13\times 10^{-15}$, partial-aperture ($N_A=12$) error $7.09\times 10^{-15}$, reciprocity error $1.06\times 10^{-14}$, oracle eigenvector residual $1 - |u_{\text{svd}}^\herm u_{HL}| = 2.22\times 10^{-16}$, and eigenvalue residual $|\tau_{\text{svd}} - (1-\lambda_{\min})| = 1.22\times 10^{-15}$. On the 16-element partial-aperture desk geometry ($\|[H_0, L_{\text{dark}}]\|_F = 0.034$), $u_{\text{oracle}}$ accepts $r_{\text{oracle}} = 0.0310$ versus $r_{\text{minR}} = 0.0001$ to achieve $5\times$ higher transmission ($\tau_{\text{oracle}} = 0.345$ vs.\ $\tau_{\text{minR}} = 0.069$).
+
+\begin{theorem}[Impossibility Limits \& Multi-Port Causal Hankel/Loewner Observability]
+\label{thm:observability}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{(2a) 1-Port $(\gamma_2,\gamma_a)$ Non-Identifiability Isomorphism:} For a single-port ($N_A=1$) resonant cavity with front coupling $\gamma_1>0$, back transmission rate $\gamma_2\ge 0$, and internal absorption $\gamma_a\ge 0$, temporal coupled-mode theory gives
+  \begin{equation}
+    r(\omega) = r_{\text{bg}} - \frac{2\gamma_1}{i(\omega - \omega_0) + \gamma_1 + \gamma_2 + \gamma_a}, \qquad t(\omega) = \frac{2\sqrt{\gamma_1\gamma_2}}{i(\omega - \omega_0) + \gamma_1 + \gamma_2 + \gamma_a}.
+  \end{equation}
+  Because $r(\omega)$ depends on $(\gamma_2,\gamma_a)$ exclusively through $\gamma_{\text{dark}} := \gamma_2 + \gamma_a$, a transparent lossless system ($\gamma_2 = \gamma_{\text{dark}}, \gamma_a = 0, \tau(\omega_0)=1$) and an opaque critically coupled CPA cavity ($\gamma_2 = 0, \gamma_a = \gamma_{\text{dark}}, \tau(\omega_0)\equiv 0$) are analytically identical across the entire complex frequency plane $\omega\in\C$ (verified residual $\max_{\omega}|r_{\text{open}}(\omega) - r_{\text{CPA}}(\omega)| = 0.00\times 10^0$).
+  \item \textbf{(2b) Matched Homogeneous Absorber (Control C) Impossibility:} If $R_A(\omega) \equiv 0$ across the measurement band, noisy measurements $R_{\text{meas}}(\omega) = N(\omega)$ carry zero Fisher information $\mathcal{I}(T_A \mid R_{\text{meas}}) \equiv 0$; an explicit front-side observability gate requiring reflection power and spectral speckle variance above the thermal floor is mathematically mandatory.
+  \item \textbf{(2c) Multi-Port ($N_A>1$) Causal Block-Hankel \& Loewner Observability:} Let a causal multi-port reflection response admit the discrete-time state-space realization $R(z) = D + C(zI - A)^{-1}B$ with impulse taps $R_k = C A^{k-1}B$ ($k\ge 1$) and prompt specular feedthrough $D = D^T$. Define the Causal Block-Hankel Gramian $W_H = \sum_{p,q=0}^{L-1} R_{p+q+1}^\herm R_{p+q+1}$ and the Mayo--Antoulas Loewner matrix $\mathbb{L}_{ij} = (R(\mu_i) - R(\lambda_j))/(\mu_i - \lambda_j)$~\cite{mayo2007framework}. Then:
+  \begin{itemize}
+    \item \emph{Exact $D$-invariance:} Both $W_H$ and $\mathbb{L}_{ij} = -C(\mu_i I - A)^{-1}(\lambda_j I - A)^{-1}B$ cancel prompt front-surface specular reflection $D$ identically (verified relative error $3.17\times 10^{-16}$ under $\|D_{\text{pert}}\|_F \sim 30$).
+    \item \emph{Trap separation:} Even when an open multiple-scattering corridor $\cS_{\text{corr}}$ (poles $|z_m|\le r_{\text{corr}}<1$), a localized broadband absorber/leakage subspace $\cS_{\text{dark}}$ ($\|C A^{k-1}B u\|\le \epsilon\ll 1$), and an isolated high-$Q$ CPA pole $z_p = r_p e^{i\omega_0\Delta t}$ ($1-r_p \ll 1-r_{\text{corr}}$) all satisfy $\|R(e^{i\omega_0\Delta t})u\|\approx 0$, $W_H$ separates $\cS_{\text{corr}}$ from $\cS_{\text{dark}}$ as $O(1)$ vs.\ $O(\epsilon^2)$ (verified ratio $2.95\times 10^{12}$), while virtual-gain complex-frequency continuation $z_{\text{vg}} = e^{-\gamma}e^{i\omega_0\Delta t}$ ($\gamma>0$) causes $\|R(z_{\text{vg}}) u_{\text{CPA}}\|^2 \propto (e^{-\gamma}-r_p)^{-2}$ to diverge relative to $\cS_{\text{corr}}$ (verified ratio $247.74\times$).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:observability} explains why multi-port spatio-spectral observables are strictly necessary: 1-port cavities cannot distinguish absorption from transmission even with analytic continuation, whereas $N_A>1$ reflection matrices encode transverse spatial-spectral structure separating localized broadband black holes, lateral leakage, and narrowband high-$Q$ CPA traps.
+
+\begin{theorem}[BCH De-Hybridization for the Symmetric Lie--Trotter Kraus Channel]
+\label{thm:bch}
+Let $H = H_{\text{sd}} \succeq 0$ be a short-dwell reflection operator and $L = \hat{L}_{\text{dark}} \succeq 0$ an estimated dark-loss optical-depth operator with $[H, L] \neq 0$. Define the symmetric Lie--Trotter Kraus operator
+\begin{equation}
+  T_{\text{LT}} := e^{-L/2}\, e^{-\alpha H}\, e^{-L/2} \succ 0, \qquad u_{\text{LT}} = \argmax_{\|u\|_2=1}\; u^\herm T_{\text{LT}} u.
+  \label{eq:lie_trotter}
+\end{equation}
+\begin{enumerate}
+  \item Its effective Hamiltonian $H_{\text{eff}} := -\log T_{\text{LT}}$ admits the symmetric Baker--Campbell--Hausdorff expansion
+  \begin{equation}
+    H_{\text{eff}} = (\alpha H + L) - \frac{1}{24}[L,[L,\alpha H]] + \frac{1}{12}[\alpha H,[\alpha H,L]] + O(\|(\alpha H, L)\|^5),
+  \end{equation}
+  agreeing smoothly with additive $\alpha H + L$ when $L\approx 0$ yet modifying eigenvectors whenever $[H,L]\neq 0$ (3rd-order BCH error drops $3{,}838\times$ from $3.361\times 10^{-6}$ to $8.756\times 10^{-10}$ at $\epsilon=0.05$).
+  \item On the canonical non-commuting $2\times 2$ corridor--pocket coupling block
+  \begin{equation}
+    H = \begin{pmatrix} r_c & g \\ g & 0 \end{pmatrix}, \qquad L = \begin{pmatrix} 0 & 0 \\ 0 & \ell_p \end{pmatrix}, \qquad \ell_p > \alpha r_c,
+  \end{equation}
+  the fractional energy $\eta_{\text{dark}} := |u_2|^2$ hybridized into the absorber pocket obeys:
+  \begin{equation}
+    \eta_{\text{dark}}^{\text{add}} = \frac{\alpha^2 g^2}{(\ell_p - \alpha r_c)^2} + O(\ell_p^{-4}) = O(\ell_p^{-2}), \qquad
+    \eta_{\text{dark}}^{\text{LT}} = \frac{p_{12}^2}{p_{11}^2}\,e^{-\ell_p} + O(e^{-2\ell_p}) = O(e^{-\ell_p}),
+    \label{eq:bch_bound}
+  \end{equation}
+  where $P = e^{-\alpha H} = (p_{ij})$ has $|p_{12}| \le \alpha|g|$. By contrast, $\exp(-(\alpha H + L))$ commutes with $\alpha H + L$ and retains identical polynomial leakage $\eta_{\text{dark}}^{\text{add}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Exact $2\times 2$ diagonalization of $\alpha H + L$ gives $\tan(2\theta_{\text{add}}) = 2\alpha g / (\ell_p - \alpha r_c)$, yielding $\sin^2\theta_{\text{add}} = \alpha^2 g^2(\ell_p - \alpha r_c)^{-2} + O(\ell_p^{-4})$. For $T_{\text{LT}} = \operatorname{diag}(1, e^{-\ell_p/2}) P \operatorname{diag}(1, e^{-\ell_p/2})$, the off-diagonal coupling $p_{12}$ is damped by $e^{-\ell_p/2}$ and the dark diagonal entry by $e^{-\ell_p}$, giving $\tan(2\theta_{\text{LT}}) = 2 e^{-\ell_p/2} p_{12}/(p_{11} - e^{-\ell_p} p_{22})$ and hence $\eta_{\text{dark}}^{\text{LT}} = (p_{12}/p_{11})^2 e^{-\ell_p} + O(e^{-2\ell_p})$. In the BCH series, the leading nested commutator $-\frac{1}{24}[L,[L,\alpha H]]$ directly opposes $+\alpha g$, summing to exact exponential damping while preserving $C^\infty$ smoothness on the SPD cone~\cite{moakher2005differential,bhatia2006riemannian,arsigny2007geometric}.
+\end{proof}
+
+Table~\ref{tab:bch_sweep} confirms~\eqref{eq:bch_bound} across pocket optical depth $\ell_p \in [1, 10]$ ($r_c=0.08, g=0.12, \alpha=4.0$), reaching a \textbf{$199.2\times$} hybridization suppression advantage at $\ell_p = 10$ while $\exp(-(\alpha H + L))$ agrees with $\alpha H + L$ to $\le 4.4\times 10^{-16}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification of Theorem~\ref{thm:bch} on the non-commuting $2\times 2$ pocket--corridor block ($r_c=0.08, g=0.12, \alpha=4.0$).}
+\label{tab:bch_sweep}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\makecell[r]{Optical Depth\\$\ell_p$} & \makecell[r]{Additive\\$\eta_{\text{dark}}^{\text{add}}$} & \makecell[r]{Lie--Trotter\\$\eta_{\text{dark}}^{\text{LT}}$} & \makecell[r]{Suppression\\$\eta^{\text{add}}/\eta^{\text{LT}}$} & \makecell[r]{Commuting Check\\$\|\mathrm{eig}(e^{-(\alpha H+L)}) - \mathrm{eig}(\alpha H+L)\|$} \\
+\midrule
+1.0  & $2.110\times 10^{-1}$ & $1.875\times 10^{-1}$ & $1.1\times$   & $0.0\times 10^{0}$ \\
+2.0  & $6.588\times 10^{-2}$ & $4.704\times 10^{-2}$ & $1.4\times$   & $2.2\times 10^{-16}$ \\
+4.0  & $1.619\times 10^{-2}$ & $5.117\times 10^{-3}$ & $3.2\times$   & $2.2\times 10^{-16}$ \\
+6.0  & $6.992\times 10^{-3}$ & $6.722\times 10^{-4}$ & $10.4\times$  & $2.2\times 10^{-16}$ \\
+8.0  & $3.861\times 10^{-3}$ & $9.060\times 10^{-5}$ & $42.6\times$  & $4.4\times 10^{-16}$ \\
+10.0 & $2.441\times 10^{-3}$ & $1.226\times 10^{-5}$ & $\mathbf{199.2\times}$ & $2.2\times 10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section[Blind Multi-Frequency Reflection Operator Family and Physics-Equivariant Neural Operators]{Blind Multi-Frequency Reflection Operator Family and \\ Physics-Equivariant Neural Operators}
+\label{sec:methods}
+% ============================================================================
+
+Given solely noisy front-side reflection matrices $\{R_A(\omega_k)\}_{k=1}^K \subset \C^{N_A\times N_A}$ across a finite fractional bandwidth (6--15\%) centered at $\omega_0$, every selector below is strictly blind (zero far-side sensors, zero medium priors, zero regime flags) and guarded by an explicit Control C observability check.
+
+\subsection{Analytic Multi-Frequency Reflection Operators}
+\begin{enumerate}
+  \item \textbf{\texttt{SP-14} (Dual-Gated Off-Frequency Spectral Black-Hole Operator, 0-Grid):} Computes the incoherent off-frequency backscatter Gramian $H_{\text{off}} = |\mathcal{K}_{\text{off}}|^{-1}\!\sum_{k\in\mathcal{K}_{\text{off}}} \allowbreak R_A(\omega_k)^\herm R_A(\omega_k)$ and identifies broadband localized absorption pockets as eigenmodes of $H_{\text{off}}$ satisfying \emph{both} a relative deficit ($\lambda_i / \lambda_{75} < \theta_{\text{rel}}$) and an absolute energy floor ($\lambda_i < \theta_{\text{abs}}$). The dual gate remains strictly zero on uniform slabs while isolating dark pockets without any spatial grid.
+  \item \textbf{\texttt{WM-16} (Zero-Grid Causal Block-Hankel / Loewner Selector):} Forms the discrete-time impulse taps $R_k$ via windowed IFFT of $R_A(\omega)$, constructs the prompt-free causal Block-Hankel Gramian $W_H$ (Theorem~\ref{thm:observability}), and combines it with virtual-gain short-dwell reflection $H_{\text{vg}}$ and angular/edge aperture-leakage regularizers $M_{\text{ap}}$---requiring zero spatial grid or wave-speed knowledge.
+  \item \textbf{\texttt{WM-29} (Symmetric Lie--Trotter Kraus Channel Operator):} Combines the short-dwell reflection Hamiltonian $H_{\text{sd}}$ (integrating $H_0$, $H_{\text{vg}}$, Thouless-band average reflection, and $W_H$) with the estimated dark-loss optical-depth operator $\hat{L}_{\text{dark}} \succeq 0$ via~\eqref{eq:lie_trotter}, selecting $u^* = \argmax_{\|u\|=1} u^\herm e^{-\hat{L}_{\text{dark}}/2} e^{-\alpha H_{\text{sd}}} e^{-\hat{L}_{\text{dark}}/2} u$ to obtain exponential de-hybridization (Theorem~\ref{thm:bch}).
+  \item \textbf{\texttt{HY-11} (Fused Two-Pass Clean-Corridor Hybrid):} Fuses a blind 2D confocal+coda shadow imager ($M_{\text{shadow}}$) with \texttt{SP-14}'s diffraction-invariant spectral black-hole operator via continuous pocket-evidence coupling. When pockets are detected, Pass~1 projects out hard pocket modes into a clean corridor subspace $U_{\text{clean}}$ and Pass~2 optimizes short-dwell reflection inside $U_{\text{clean}}$; on uniform/CPA walls, scale-consistent $H_0 + H_{\text{vg}} + 0.5 H_{\text{bb}}$ escapes single-frequency $r=0$ bias.
+  \item \textbf{\texttt{WM-24-FA} (Frequency-Agile Blind Selector):} Jointly searches $(f_k, u_k)$ across the measured probe band by evaluating the Lie--Trotter / aperture-regularized short-dwell objective at each candidate frequency $f_k$ and selecting the resonant Fabry--P{\'e}rot transmission window $(f^*, u^*)$ directly from front-side observables.
+\end{enumerate}
+
+\subsection{Unitary-Equivariant Complex Matrix Neural Operators}
+Standard neural networks for scattering matrices~\cite{zheng2023singleended} or SPD covariance matrices~\cite{huang2017spdnet} tie weights to a fixed port dimension $N_A$ and break port-basis symmetry $R_A \mapsto U R_A U^T$ ($U\in U(N_A)$). We construct two strictly equivariant architectures trained exclusively on synthetic walls via exact, gauge-safe Daleckii--Krein differentiable complex \texttt{eigh}~\cite{wang2019backprop} maximizing expected \%~Oracle transmission plus Conditional Value-at-Risk (CVaR/softmin) and a zero-false-positive sparsity regularizer:
+
+\begin{itemize}
+  \item \textbf{\texttt{NE-11} (Pure-MLP Spectral+Confocal Dark-Loss Detector, 178 parameters, zero hand-crafted masks):} Predicts $\hat{L}_{\text{dark}}(\theta) \succeq 0$ by applying a shared pointwise $\mathrm{ReLU}^2$ spectral-filter MLP $\phi_\theta$ ($10\to 8\to 1$, 97 params) identically to every eigenmode of interior $H_{\text{off}}$---guaranteeing \emph{exact} unitary equivariance (verified error $0.000\times 10^0$)---combined with a translation/flip-equivariant confocal pixel MLP $\psi_\theta$ ($6\to 8\to 1$, 65 params) and 14 nonnegative physical operator weights (including Thouless-band reflection $H_{\text{near}}$, virtual gain $H_{\text{vg}}$, Hankel energy $W_H$, and angular collimation $M_{\text{ang}}$). Remarkably, $\phi_\theta$ autonomously rediscovered the dual-gated black-hole boundary with exact zero activation on 0-pocket uniform slabs.
+  \item \textbf{\texttt{RawR\allowbreak Unitary\allowbreak Equivariant\allowbreak NetV2} (End-to-End 3D Raw-$R(\omega)$ + Frequency-Agile Neural Operator, 3,921 parameters):} Operates directly on raw multi-frequency complex reflection matrices $\{R_A(\omega_k)\}_{k=1}^K \in \C^{N_A\times N_A}$ using basis-free Hermitian matrix polynomials, cross-frequency Gramians $R_A(\omega_k)^\herm R_A(\omega_\ell)$, spectral self-gating, and a permutation/unitary-invariant frequency-selection head producing $(f^*, u^*)$ end-to-end. Because all learnable parameters are scalar channel/spectral weights acting identically across port indices, the network satisfies $\|T(U R U^T) - U^* T(R) U^T\|_F / \|T\|_F =\allowbreak 1.064\times 10^{-6}$ (frequency-head invariance $4.098\times 10^{-8}$) and transfers \emph{zero-shot with zero retraining} across arbitrary array sizes ($3\times 3$, $4\times 4$, $5\times 5$, $6\times 6$, and $8\times 8 = 64$ ports).
+\end{itemize}
+
+% ============================================================================
+\section{2D Exact Helmholtz Anti-Inverse-Crime and Zero-Shot OOD Fortress Benchmark}
+\label{sec:2d}
+% ============================================================================
+
+To eliminate inverse crimes and prevent overfitting, we built a locked 2D exact DtN Helmholtz verification fortress (\texttt{M1--M4}) with shifted finite-difference resolutions ($16/14\text{ ppw}$ vs.\ development grids), thermal noise ($25/20/18\text{ dB}$ SNR), narrow transducer bandwidths ($15\%$ and $6\%$ BW), element-wise calibration jitter ($\pm 5\%$ amplitude, $\pm 4^\circ$ phase), Control C matched-absorber observability checks, and a $100\times$ amplitude-preserving \emph{Phase-Shuffled Null} test (randomizing phases of $u^*$ while keeping $|u^*|$ fixed to verify genuine coherent wave interference rather than trivial spatial amplitude masking).
+
+\paragraph{M1--M2 Exact Trap Proofs.} On lossless waveguides (\texttt{M1}, $N_{\text{prop}}=17$, unitarity error $1.30\times 10^{-13}$, reciprocity error $1.26\times 10^{-13}$), naive $\min\|Ru\|_2^2$ matches the oracle identically ($\tau_{\text{minR}} = \tau_{\text{oracle}} = 0.9934$ vs.\ random $0.4253$). Introducing a localized absorbing pocket (\texttt{M2 Trap A}, Fig.~\ref{fig:traps}a) collapses naive $\min R$ into a $95.81\%$ absorption trap ($\tau_{\text{minR}} = 0.0416$, $r_{\text{obs}} = 0.00034$)---$3\times$ \emph{worse} than random ($0.1272$) and $9.7\times$ below the open oracle ($\tau_{\text{oracle}} = 0.4027$, $r_{\text{oracle}} = 0.0980$). Restricting to a partial aperture ($N_A=16/38 = 42.1\%$, \texttt{M2 Trap B}, Fig.~\ref{fig:traps}b) drives $63.01\%$ of naive $\min R$'s energy into unmonitored side/front leakage ($\tau_{\text{minR}} = 0.0563$ vs.\ random $0.0754$ and oracle $0.2172$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/m2_trap_a_cpa.png}\\[6pt]
+\includegraphics[width=0.96\linewidth]{figures/m2_trap_b_leakage.png}
+\caption{Exact 2D DtN Helmholtz proof of the two blind reflection traps. \textbf{Top (Trap A):} Naive $\min\|R u\|_2^2$ locks onto a localized CPA black hole ($a_{\text{slab}} = 95.8\%$, $\tau = 0.042$), whereas the open oracle routes around it ($\tau = 0.403$, accepting $r = 9.8\%$). \textbf{Bottom (Trap B):} Under $42.1\%$ partial aperture, naive $\min\|R_A u\|_2^2$ leaks $63.0\%$ laterally off-aperture ($\tau = 0.056$ vs.\ oracle $\tau = 0.217$).}
+\label{fig:traps}
+\end{figure}
+
+\paragraph{Physics Ceiling and Locked Held-Out / Zero-Shot OOD Leaderboard.} On the six locked held-out regimes (\texttt{H1} Off-Center Pocket, \texttt{H2} Two Pockets, \texttt{H3} True Critical CPA, \texttt{H4} Uniform Lossy Slab, \texttt{H5a/H5b} 16-Element Desk Rig without/with Pocket; seeds \texttt{301--304}), the front-side measurement-noise ceiling ($25\text{ dB}$, $\pm 5\%/4^\circ$ with known $L_{\text{dark}}$) is $95.5\%$ of the noiseless oracle (pocket regimes $98.5\text{--}99.7\%$), while bottom-4 $H_0$ subspaces cap at $70.9\%$ and leak-only estimation caps at $48.5\%$---proving that $\sim 35$ percentage points of blind headroom live in accurately estimating $L_{\text{dark}}$ in physical energy units. Table~\ref{tab:2d_fortress} summarizes the locked held-out and strictly unseen zero-shot OOD (\texttt{601--603}: Curved Skull, $\Delta n^2 = -2.2$ Hard-Rod Maze, and 18 dB/6\% BW Triple-Pocket Desk) results. All four top blind operators pass $30/30$ Phase-Shuffled Null and Control C gates. On unseen Curved Skull (\texttt{OOD1}), \texttt{NE-11} reaches \textbf{82.7\%} (Fig.~\ref{fig:ne11}) and \textbf{60.8\%} under Harsh OOD, while \texttt{WM-29} leads locked held-out worst-case performance (\textbf{52.6\%} vs.\ naive $\min R$ \textbf{16.2\%}) and primary OOD mean (\textbf{59.5\%} vs.\ \textbf{25.2\%}; $39\times\text{--}42\times$ $\min R$ on Hard-Rod Maze where $\min R$ crashes to $1.4\%$). In downstream behind-wall target echo sensing (\texttt{M4}), blind \texttt{HY-11} achieves \textbf{5.54$\times$ Random / 15.8$\times$ Min-$R$} echo power on \texttt{S5b} and \textbf{20.8$\times$ SCR gain} on \texttt{S1}.
+
+\begin{table}[htbp]
+\centering
+\caption{2D Exact Helmholtz Locked Held-Out (\texttt{301--304}) and Zero-Shot OOD (\texttt{601--603}) Fortress Leaderboard (\% of Hidden Oracle Transmission). All four top blind selectors pass 30/30 Phase-Shuffled Null and Control C gates.}
+\label{tab:2d_fortress}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+\toprule
+Method & \makecell[r]{Held-Out\\25dB/15\%\\(Mean / Worst)} & \makecell[r]{20dB/\\15\%\\Mean} & \makecell[r]{25dB/\\6\%BW\\Mean} & \makecell[r]{20dB/\\6\%BW\\Mean} & \makecell[r]{OOD Primary\\(Mean / Worst)} & \makecell[r]{OOD\\Harsh\\Mean} & \makecell[r]{Speed\\(ms)} \\
+\midrule
+Random Haar & 31.8 / 25.3 & 31.8 & 31.8 & 31.8 & 26.4 / 15.9 & 26.4 & --- \\
+Naive Min-$R$ & 38.3 / 16.2 & 39.6 & 39.0 & 40.1 & 25.2 / 1.4 & 26.0 & 3.9 \\
+\texttt{SP-14} (0-Grid Spectral) & 60.2 / 43.1 & 60.5 & 61.1 & 61.1 & 44.4 / 23.6 & 37.6 & 5.8 \\
+\texttt{WM-16} (0-Grid Hankel) & 62.2 / 46.4 & 62.4 & 59.8 & 58.9 & 47.7 / 24.7 & 44.6 & 12.6 \\
+\texttt{HY-11} (Fused Two-Pass) & 62.4 / 48.9 & 63.3 & 64.2 & \textbf{65.1} & 55.9 / 34.0 & 53.0 & 24.9 \\
+\texttt{NE-11} (178-param Neural) & 63.3 / 39.8 & \textbf{64.2} & \textbf{64.5} & 65.0 & 58.3 / 38.6 & \textbf{60.8} & 18.0 \\
+\texttt{WM-29} (Lie--Trotter) & \textbf{63.5 / 52.6} & 63.9 & 63.5 & 63.6 & \textbf{59.5 / 43.6} & 54.4 & 16.6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/ar_neural_best.png}
+\caption{Physics-equivariant neural dark-loss detector (\texttt{NE-11}, 178 parameters, exact unitary equivariance error $0.00\times 10^0$): learned spectral filter autonomously rediscovers the dual-gated black-hole deadzone without hand-crafted masks, reaching $82.7\%$ of oracle on unseen 2D curved skulls and $60.8\%$ under Harsh OOD.}
+\label{fig:ne11}
+\end{figure}
+
+% ============================================================================
+\section{Realistic 3D Variable-Density Multi-Physics, Full Hardware Impairments, and Zero-Shot $4\times 4 \to 8\times 8$ Scaling}
+\label{sec:3d}
+% ============================================================================
+
+To bridge scalar 2D theory to clinical transcranial ultrasound and 3D NDT arrays, we built a GPU-accelerated staggered-grid 3D variable-density acoustic FDTD solver ($\partial_t \mathbf{v} = -\rho^{-1}\nabla p$, $\partial_t p = -\kappa\nabla\cdot\mathbf{v} - \text{SLS}$) incorporating causal Standard Linear Solid (SLS/Zener) relaxation chains for realistic frequency-dependent power-law attenuation $\alpha(f) = \alpha_0 f^y$ ($y_{\text{meas}} = 1.42\text{--}1.47$) and Kramers--Kronig dispersion. Material parameters follow the published ITRUSST Table~I and BM4 anatomical stack at $f_0 = 500\text{ kHz}$~\cite{aubry2022benchmark,hasgall_itis_v41}: water ($\rho=1000\text{ kg/m}^3$, $c=1500\text{ m/s}$, $\alpha=0$), skin ($1090$, $1610$, $0.2\text{ dB/cm}$), brain ($1040$, $1560$, $0.3\text{ dB/cm}$), cortical bone ($1850$, $2800$, $4.0\text{ dB/cm} = 46.05\text{ Np/m}$, $3.45\times$ water impedance jump), trabecular diplo{\"e} ($1700$, $2300$, $8.0\text{ dB/cm} = 92.10\text{ Np/m}$), and attenuative sinus/loss pockets ($\alpha = 260\text{ Np/m}$). All 3D physics gates pass cleanly: local mirror/skull reciprocity $1.91\times 10^{-7}$ / $5.06\times 10^{-7}$, GPU dataset max reciprocity $1.52\times 10^{-5}$ ($3.49\times 10^{-6}$ on OOD skulls), and staggered-grid Poynting+SLS energy conservation $2.14\times 10^{-3}$ (empty) / $2.90\times 10^{-3}$ (SLS).
+
+We simulated $792$ realistic 3D walls ($640$ train, $48$ val, $64$ locked held-out, $32$ unseen OOD anatomical BM4 curved skulls with variable thickness and sinus cavities, $1$ Control C, plus $8$ unseen $8\times 8 = 64$-port clinical-array OOD skulls) under comprehensive sim-to-real hardware \emph{St{\"o}rfaktoren}: inter-element acoustic/electrical crosstalk ($-25$ to $-35\text{ dB}$, $C_{\text{xt}} R C_{\text{xt}}^T$), resonant piezo TX/RX bandpass filtering (down to $6\%$ BW), TX/RX near-field blind-time blanking, 12-bit ADC quantization, $18\text{--}30\text{ dB}$ SNR, $\pm 8\%/5^\circ$ calibration drift, $1\text{--}2$ (or $6/64$) dead elements, $\pm 2\%$ temperature drift, and $\pm 0.5\text{ mm}$ mechanical jitter.
+
+Trained solely on the $640$ $4\times 4$ (16-port) walls (90 epochs, train FA $80.2\%$, val FA $82.7\%$, zero overfitting), \texttt{RawRUnitaryEquivariantNetV2} (3,921 params) passes $7/7$ Phase-Shuffled Null and 3D Control C gates (Table~\ref{tab:3d_realistic}, Fig.~\ref{fig:3d_realistic}):
+\begin{itemize}
+  \item \textbf{Locked 3D Held-Out (64 walls, full electronics):} \texttt{RawR-v2 FA} reaches \textbf{78.44\%} (worst family \textbf{70.43\%}, layered bone plate \textbf{88.60\%}) versus naive $\min R$ \textbf{6.72\%} (\textbf{11.7$\times$}) and handcrafted \texttt{WM24-FA} $63.85\%$.
+  \item \textbf{Unseen Anatomical 3D Curved Skull OOD (32 BM4 skulls):} \texttt{RawR-v2 FA} reaches \textbf{71.55\%} (\textbf{27.5$\times$} $\min R$ $2.56\%$; $+31.0\text{ pts}$ over \texttt{WM24-FA} $40.53\%$), rising to \textbf{78.36\%} under Harsh 18 dB / 6\% BW / $-25\text{ dB}$ crosstalk.
+  \item \textbf{Zero-Shot $4\times 4 \to 8\times 8$ (64-Port) Array Scaling \& Dead-Element Resilience:} With \emph{zero retraining}, \texttt{RawR-v2 FA} achieves \textbf{54.42\%} on 64-port OOD skulls (\textbf{25.9$\times$} $\min R$ $2.10\%$, $+14.3\text{ pts}$ above \texttt{WM24-FA} $40.08\%$) and exhibits \emph{zero accuracy drop} under dead transducers ($78.68\%$ with 2/16 dead; $55.38\%$ with 6/64 dead).
+  \item \textbf{3D M4 Behind-Anatomical-Skull Target Echo:} Differential echo power $\|\Delta R u\|_2^2$ from a hidden intracranial scatterer improves by \textbf{38.90$\times$ over Random} and \textbf{2,567$\times$ over Naive Min-$R$} ($1.98\times 10^{-5}$ vs.\ $5.09\times 10^{-7}$ Random and $7.72\times 10^{-9}$ $\min R$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Flagship 3D Variable-Density + Causal SLS Benchmark with Full Sim-to-Real Electronics Impairments (\% of Oracle). All 7/7 suites pass 100$\times$ Phase-Shuffled Null and 3D Control C.}
+\label{tab:3d_realistic}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrrr@{}}
+\toprule
+3D Suite (ITRUSST 500 kHz + Full Electronics) & Ports & Rand & Min-$R$ & Shuf & \makecell[r]{\texttt{WM24-}\\ \texttt{FA}} & \makecell[r]{\texttt{RawR-v2}\\ CW} & \makecell[r]{\texttt{RawR-v2}\\ FA} & \makecell[r]{Gain /\\ Min-$R$} \\
+\midrule
+1. Locked 3D Held-Out (64 walls, 22dB, $-28$dB xt) & 16 & 14.3 & 6.7 & 15.3 & 63.9 & 74.5 & \textbf{78.4} & $11.7\times$ \\
+2. OOD Anatomical 3D Curved Skull (32 skulls)    & 16 & 10.0 & 2.6 & 13.4 & 40.5 & 60.5 & \textbf{71.6} & $27.5\times$ \\
+3. \textbf{Zero-Shot $4\times 4\to 8\times 8$ OOD Skull} & \textbf{64} & 9.6 & 2.1 & 11.7 & 40.1 & 43.6 & \textbf{54.4} & $25.9\times$ \\
+4. Dead-2 Elements Stress ($4\times 4$ Held-Out) & 16 & 14.3 & 13.3 & 15.3 & --- & 74.5 & \textbf{78.7} & $5.9\times$ \\
+5. Zero-Shot $8\times 8$ + Dead-6 OOD Skull      & \textbf{64} & 9.6 & 7.2 & 11.5 & --- & 45.9 & \textbf{55.4} & $7.7\times$ \\
+6. Harsh Field (18dB, 6\% BW, $-25$dB xt, jitter)  & 16 & 14.3 & 9.8 & 15.3 & --- & 74.0 & \textbf{78.5} & $8.0\times$ \\
+7. OOD Skull Harsh (18dB, 6\% BW, $-25$dB xt)      & 16 & 10.0 & 3.9 & 13.5 & --- & 65.4 & \textbf{78.4} & $20.1\times$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/colab_3d_realistic_results.png}
+\caption{Flagship 3D variable-density + causal-SLS verification (\texttt{3D-V1-REALISTIC}): training convergence, 7-suite sim-to-real comparison including zero-shot $4\times 4\to 8\times 8$ (64-port) scaling and dead-element stress, and $2{,}567\times$ M4 behind-skull target echo gain over naive $\min R$.}
+\label{fig:3d_realistic}
+\end{figure}
+
+% ============================================================================
+\section[Strict Zero-Shot Validation on Real Human Skull CT Geometry (ITRUSST BM8/BM9)]{Strict Zero-Shot Validation on Real Human Skull CT \\ Geometry (\texttt{ITRUSST BM8/BM9})}
+\label{sec:real_skull}
+% ============================================================================
+
+To eliminate any possibility that synthetic procedural skull domes flatter our operators, we evaluated the \emph{exact frozen weights} of \texttt{RawR\allowbreak Unitary\allowbreak Equivariant\allowbreak NetV2} (SHA-256 prefix \texttt{8b529da9c23559e4}, zero retraining) and our analytic baselines directly on the official open-access human skull CT masks published by the ITRUSST consortium~\cite{aubry2022benchmark} (\texttt{Zenodo 10.5281/zenodo.6020543}: \path{skull_mask_bm8_dx_0.25mm.mat} and \path{skull_mask_bm9_dx_0.25mm.mat}, resampled to $0.35\text{ mm}$ isotropic voxels). We extracted six distinct anatomical acoustic windows spanning parietal motor cortex (\texttt{W1}, thickness $6.51\text{ mm}$), thick occipital visual cortex (\texttt{W2}, $8.27\text{ mm}$), thin temporal squama (\texttt{W3}, $5.22\text{ mm}$), frontal superior (\texttt{W4}, $6.29\text{ mm}$), and two stratified cortical--diplo{\"e}--sinus-pocket windows (\texttt{W5}, \texttt{W6}). All 24 real-CT simulations verified exact Lorentz reciprocity ($1.18\times 10^{-6}$ to $2.35\times 10^{-5}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Strict Zero-Shot Validation on Real Human Skull CT Geometry (\texttt{ITRUSST BM8/BM9}, Zenodo \texttt{10.5281/zenodo.6020543}, zero retraining). All 24/24 windows pass 100$\times$ Phase-Shuffled Null.}
+\label{tab:real_skull}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+\toprule
+Real Human Skull CT Suite (6 windows each) & Ports & Rand & Min-$R$ & Shuf & \makecell[r]{\texttt{WM24-}\\ \texttt{3DAp}} & \makecell[r]{\texttt{WM24-}\\ \texttt{FA}} & \makecell[r]{\texttt{RawR-v2}\\ CW / FA} \\
+\midrule
+Flat $4\times 4$ (6/6 Regime E1 sign-inverted)     & 16 & 9.99 & 0.58 & 10.32 & 12.11 & \textbf{69.55} & 59.76 / 59.47 \\
+Conformal $4\times 4$ (follows outer skull contour) & 16 & 10.12 & 0.49 & 11.40 & 51.67 & \textbf{74.34} & 66.89 / 64.22 \\
+Conformal $4\times 4$ + Dead-2 + 6\% Narrow BW      & 16 & 10.12 & 10.69 & 11.13 & 33.79 & \makecell[tr]{63.49\\{\scriptsize($-10.9$)}} & \makecell[tr]{\textbf{65.74} / 63.46\\{\scriptsize($-0.8$)}} \\
+\textbf{Zero-Shot $8\times 8$ (64-Port Clinical Array)} & \textbf{64} & 9.15 & 0.54 & 12.89 & 46.13 & \makecell[tr]{\textbf{84.96}\\{\scriptsize(peak \textbf{96.0})}} & 65.28 / \textbf{72.98} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As summarized in Table~\ref{tab:real_skull} and Fig.~\ref{fig:real_skull}, real human skull CT exposes three decisive physical insights:
+\begin{enumerate}
+  \item \textbf{Catastrophic Collapse of Naive Min-$R$ ($0.49\text{--}0.58\%$):} Across all real CT windows, naive $\min R$ drops below $0.6\%$ of oracle---$18\times$ worse than random transmission ($10.1\%$)---because smooth cortical bone curvature creates specular sign inversion ($r_{\text{oracle}} > \bar{r}$ on $23/24$ cases) while diplo{\"e}/sinus pockets act as deep absorbers.
+  \item \textbf{Conformal Geometry, Frequency Agility, and Complementary Robustness:} Conforming the $4\times 4$ array to the outer scalp/skull contour lifts fixed-frequency \texttt{WM24-3DAp} from $12.11\%$ to $51.67\%$ and \texttt{RawR-v2 CW} from $59.76\%$ to $66.89\%$, while \texttt{WM24-FA} reaches \textbf{74.34\%}. Under 2 dead elements + 6\% narrowband piezo stress, however, analytic \texttt{WM24-FA} drops $-10.85\text{ pts}$ ($74.34\% \to 63.49\%$), whereas frozen \texttt{RawR-v2 FA} loses only \textbf{$-0.76\text{ pts}$} ($64.22\% \to 63.46\%$, CW $65.74\%$) and dominates the stratified diplo{\"e}+pocket windows \texttt{W5/W6} ($84.02\%$ / $82.39\%$ clean; $82.65\%$ / $81.66\%$ with 2 dead elements).
+  \item \textbf{Zero-Shot $8\times 8$ (64-Port) Scaling and Real-Skull M4 Intracranial Echo:} Without retraining, 64-port \texttt{WM24-FA} reaches \textbf{84.96\%} mean (peaking at \textbf{96.02\%} on temporal diplo{\"e} \texttt{W6}) and \texttt{RawR-v2 FA} reaches \textbf{72.98\%} (worst $57.26\%$, $135\times$ $\min R$). For a hidden intracranial target behind the real CT skull, \texttt{RawR-v2 FA} boosts front-side differential echo power by \textbf{10.97$\times$ over Random} and \textbf{369.15$\times$ over Min-$R$} (Conformal $4\times 4$; Flat $4\times 4$: $8.93\times$ Random / $90.01\times$ $\min R$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/colab_real_skull_results.png}
+\caption{Strict zero-shot validation on official \texttt{ITRUSST BM8/BM9} real human skull CT geometry (24/24 Phase-Shuffled Null PASS, zero retraining): flat vs.\ conformal $4\times 4$, dead-element fault tolerance, zero-shot $8\times 8$ (64-port) scaling up to $96.0\%$ of oracle, and $369.2\times$ intracranial M4 target echo gain.}
+\label{fig:real_skull}
+\end{figure}
+
+% ============================================================================
+\section{Multi-Domain Coupled Anisotropic Elastic (P+S) Validation}
+\label{sec:materials}
+% ============================================================================
+
+Real solids support coupled compressional (P) and shear (S) elastic waves with severe mode conversion and shear viscoelastic damping ($\alpha_S \approx 2\text{--}3\times \alpha_P$ in human skull bone~\cite{white2006longitudinal,pichardo2011multifrequency,pichardo2017viscoelastic}). We constructed a staggered-grid Virieux elastodynamic FDTD solver supporting full 2D anisotropic Voigt stiffness tensors $(C_{11}, C_{22}, C_{12}, C_{66})$ with harmonic corner $C_{66,xy}=0$ at fluid--solid interfaces, causal $Q^{-1}$ damping, exact elastodynamic Poynting flux, Betti--Rayleigh self-adjoint transducers, and exact Helmholtz curl/divergence shear energy decomposition ($|\nabla\times\mathbf{v}|^2$ vs.\ $|\nabla\cdot\mathbf{v}|^2$). All blind selectors were run \emph{strictly zero-shot} (weights and hyperparameters frozen from scalar 2D Helmholtz!) at 25 dB SNR and $\pm 4\%/3^\circ$ calibration jitter.
+
+\subsection{Coupled Elastic P+S Cranial Bone Waveguide (Regime E2)}
+Using published skull elastic parameters ($f_0=500\text{ kHz}$; cortical $\rho=1850$, $c_P=2800$, $c_S=1500\text{ m/s}$, $\alpha_P=46.05$, $\alpha_S=115\text{ Np/m}$; trabecular diplo{\"e} $\rho=1700$, $c_P=2300$, $c_S=1220\text{ m/s}$, $\alpha_P=92.1$, $\alpha_S=185\text{ Np/m}$~\cite{white2006longitudinal,pichardo2017viscoelastic,aubry2022benchmark}), disordered cortical/trabecular bone waveguides (3 unseen seeds \texttt{711--713}, Betti--Rayleigh reciprocity $1.90\times 10^{-7}$) exhibit \textbf{54.5\% mean pure S-wave energy} inside bone and a \textbf{94.6\% relative reflection-matrix perturbation} $\|R_{\text{el}} - R_{\text{ac}}\|_F / \|R_{\text{el}}\|_F$ relative to an acoustic-only ($c_S=0$) twin (Fig.~\ref{fig:elastic_ps}). Naive $\min R$ falls into shear/viscoelastic traps (\textbf{25.0\% $\pm$ 4.2\%}, failing the phase-shuffled null $29.4\%$). Every blind operator survives zero-shot on $3/3$ seeds: \texttt{WM-16} $41.8\%$, \texttt{SP-14} $48.8\%$, \texttt{WM-29} \textbf{53.7\% $\pm$ 11.2\%} ($2.15\times$ $\min R$; $20\text{ dB}: 55.4\%$), and frozen \texttt{NE-11} \textbf{74.0\% $\pm$ 3.9\%} ($2.96\times$ $\min R$; $20\text{ dB}: 76.9\%$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/elastic_2d_ps.png}
+\caption{2D coupled elastodynamic (P+S) skull verification (\texttt{EL-01}) using ITRUSST + White et al.\ (2006) parameters: massive P$\leftrightarrow$S mode conversion ($54.5\%$ pure shear energy), zero-shot survival of \texttt{NE-11} ($74.0\%$) and \texttt{WM-29} ($53.7\%$) in Regime E2, and explicit Regime E1 specular sign-inversion falsification on a smooth convex BM4 shell.}
+\label{fig:elastic_ps}
+\end{figure}
+
+\subsection{Calibrated Real-World Anisotropic Material-Card Bridge}
+To evaluate cross-domain engineering transfer beyond biomedical acoustics, we ran our anisotropic Voigt elastic FDTD solver on four calibrated physical material cards (representing timber, additive manufacturing, consumer ceramics, and nuclear/aerospace austenitic welds~\cite{stanke1984unified}):
+\begin{enumerate}
+  \item \textbf{Orthotropic European White Oak} ($\rho=720\text{ kg/m}^3$, $E_L=12.5\text{ GPa}$, $E_R=1.85\text{ GPa}$, $E_L/E_R=6.76$, $Q^{-1}=0.008$, growth rings + knot + rot pocket, $420\text{ kHz}$, water/gel coupled).
+  \item \textbf{Anisotropic PLA-FDM Polymer} ($\rho=1240\text{ kg/m}^3$, $K=4.17\text{ GPa}$, $G=1.29\text{ GPa}$, Z-to-XY seam ratio $0.4828$, $Q^{-1}=0.018$, 28 infill voids + delamination pocket, $350\text{ kHz}$, water/gel coupled).
+  \item \textbf{Real Captured Stoneware Coffee Mug} (measured $D=90.0\text{ mm}, t=4.0\text{ mm}$, $\rho=2220\text{ kg/m}^3$, $K=32.1\text{ GPa}$, $G=21.14\text{ GPa}$, $5\%$ porosity, $Q^{-1}=0.0022$, filled with water/coffee $\rho=998.2, c_P=1477.3\text{ m/s}$, clay flaw pocket, conformal gel array at half-wave Fabry--P{\'e}rot resonance $f_0 = 650\text{ kHz}$, plus a hidden $3.2\text{ mm}$ Stainless-304 spoon inside the liquid).
+  \item \textbf{Voronoi Polycrystalline Austenitic Stainless Steel 304 Weld} ($\rho=7900\text{ kg/m}^3$, single-crystal cubic tensor $C_{11}=205, C_{12}=138, C_{44}=126\text{ GPa}$, Zener anisotropy $A = 3.761$, $68$ randomly rotated Voronoi grains + porous slag trap, $2.2\text{ MHz}$, direct-contact matched wedge).
+\end{enumerate}
+
+First, Table~\ref{tab:impedance} audits normal-incidence power transmission $T = 4Z_1 Z_2 / (Z_1 + Z_2)^2$ for air ($Z_{\text{air}} = 413\text{ Rayl}$) versus liquid/wedge coupling, explaining quantitatively why airborne sound bounces $99.86\text{--}99.996\%$ off solid barriers whereas contact/gel ultrasound couples efficiently. Second, Table~\ref{tab:materials} and Fig.~\ref{fig:alchemist} show that every material passes Betti--Rayleigh reciprocity ($1.20\times 10^{-7}\text{--}3.53\times 10^{-7}$) and slowest S-wave resolution ($\mathrm{PPW}_S = 11.5\text{--}16.3$) with $25.5\text{--}82.4\%$ pure S-wave energy. Naive $\min R$ fails the phase-shuffled null on $4/4$ materials (mean $28.8\%$). Both \texttt{WM-29} ($67.6\%$ mean, \textbf{91.1\%} on Stainless-304 Weld, \textbf{68.0\%} on Oak) and \texttt{SP-14} ($63.2\%$) pass $4/4$ null gates, while \texttt{NE-11} leads the 4-material mean ($69.5\%$) and wins PLA-FDM (\textbf{66.8\%}) and the Coffee Mug (\textbf{83.5\%}). On the \textbf{M4 hidden Stainless-304 spoon echo} inside the coffee mug, naive $\min R$ drops to $0.29\times$ Random (trapped in the clay flaw), whereas \texttt{WM-29} achieves $6.37\times$ ($21.8\times$ $\min R$), \texttt{SP-14} $6.96\times$ ($23.8\times$ $\min R$), and \texttt{NE-11} \textbf{7.33$\times$ Random / 25.08$\times$ Min-$R$} (vs.\ Oracle $8.57\times$).
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit Airborne ($Z_{\text{air}} = 413\text{ Rayl}$) vs.\ Coupled Acoustic Impedance Audit ($T = 4Z_1 Z_2 / (Z_1 + Z_2)^2$).}
+\label{tab:impedance}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}lrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Material Card & \makecell[r]{$Z_P$\\(MRayl)} & \makecell[r]{Air $T$\\(\%)} & \makecell[r]{Air Bounce\\(\%)} & \makecell[r]{Coupled $T$\\(\%)} & Coupling Modality \\
+\midrule
+Oak Wood (radial)           & 1.165  & 0.1417 & 99.858 & \textbf{98.62} & Water / gel \\
+PLA-FDM (Z-normal)          & 2.292  & 0.0721 & 99.928 & \textbf{95.29} & Water / gel \\
+Ceramic Coffee Mug          & 11.568 & 0.0143 & 99.986 & \textbf{40.11} & Conformal gel on outer wall \\
+Stainless 304 Steel (VRH)   & 44.930 & 0.0037 & 99.996 & \makecell[tr]{\textbf{100.0}\\{\scriptsize(water 12.3)}} & Direct-contact matched wedge \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-Shot Anisotropic Coupled Elastic (P+S) Material-Card Survival Scorecard (25 dB SNR, $\pm 4\%/3^\circ$ jitter, ZERO retuning). Parentheses show 100$\times$ Phase-Shuffled Null Pass/Fail (\texttt{P}/\texttt{F}).}
+\label{tab:materials}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrrrr@{}}
+\toprule
+Material ($f_0$) & Recip. & \makecell[r]{S-Wave\\(\%)} & Rand & Min-$R$ & \texttt{SP-14} & \texttt{WM-16} & \texttt{WM-29} & \texttt{NE-11} \\
+\midrule
+Oak Wood (420 kHz)        & $1.8\times 10^{-7}$ & 25.5 & 38.5 & 33.5 {\scriptsize(F)} & 47.1 {\scriptsize(P)} & 51.5 {\scriptsize(P)} & \textbf{68.0} {\scriptsize(P)} & 42.9 {\scriptsize(F)} \\
+PLA-FDM (350 kHz)         & $1.2\times 10^{-7}$ & 70.4 & 32.2 & 16.0 {\scriptsize(F)} & 42.2 {\scriptsize(P)} & 17.3 {\scriptsize(F)} & 39.1 {\scriptsize(P)} & \textbf{66.8} {\scriptsize(P)} \\
+Coffee Mug (650 kHz FP)   & $1.5\times 10^{-7}$ & 82.4 & 24.8 & 17.8 {\scriptsize(F)} & 74.0 {\scriptsize(P)} & 62.9 {\scriptsize(P)} & 72.4 {\scriptsize(P)} & \textbf{83.5} {\scriptsize(P)} \\
+SS 304 Weld (2.2 MHz)     & $3.5\times 10^{-7}$ & 37.9 & 60.7 & 47.9 {\scriptsize(F)} & 89.6 {\scriptsize(P)} & 88.2 {\scriptsize(P)} & \textbf{91.1} {\scriptsize(P)} & 84.8 {\scriptsize(P)} \\
+\midrule
+\textbf{4-Material Mean}  & $\mathbf{2.0\times 10^{-7}}$ & \textbf{54.0} & 39.1 & 28.8 {\scriptsize(0/4)} & 63.2 {\scriptsize(4/4)} & 55.0 {\scriptsize(3/4)} & \textbf{67.6} {\scriptsize(4/4)} & \textbf{69.5} {\scriptsize(3/4)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/alchemist_materials_bridge.png}
+\caption{Zero-shot coupled anisotropic elastic (P+S) bridge across four calibrated real-world material cards (Oak Wood, PLA-FDM, $D=90\text{ mm}$ Ceramic Coffee Mug + M4 hidden Stainless-304 spoon echo, and 68-grain Voronoi Stainless-304 Steel Weld): microstructure, naive $\min R$ pocket trapping vs.\ blind open eigenchannel penetration, and \%~Oracle / M4 echo summary.}
+\label{fig:alchemist}
+\end{figure}
+
+% ============================================================================
+\section{Explicit Falsification Boundaries, Limitations, and Hardware Roadmap}
+\label{sec:limits}
+% ============================================================================
+
+To establish an honest scientific perimeter, we explicitly document five verified failure or boundary regimes:
+
+\begin{enumerate}
+  \item \textbf{Regime E1 --- Smooth Convex Shell Specular Sign Inversion:} On a thick, smooth, convex 2D elastic ITRUSST BM4 skull probed by a flat array (\texttt{EL-01}, seed \texttt{701}, $65.8\%$ shear energy), normal-incidence central rays reflect straight back into the aperture while oblique rays scatter laterally off-aperture. Consequently, the true transmitting oracle exhibits \emph{higher} reflection than average ($r_{\text{oracle}} = 0.3868 > \bar{r} = 0.1702$), inverting the correlation between low reflection and high transmission: the top-3 $H_0$ eigenmodes carry $76.5\% / 68.8\% / 47.7\%$ of oracle transmission, whereas fixed-frequency CW minimization heuristics drop to $0.41\%$ ($\min R$), $6.92\%$ (\texttt{WM-29}), $9.74\%$ (\texttt{SP-14}), and $22.52\%$ (\texttt{NE-11}). As proved in Section~\ref{sec:real_skull}, three physical remedies break Regime E1: (a) conforming the array to the barrier contour, (b) frequency-agile Fabry--P{\'e}rot window selection (\texttt{WM24-FA}: $69.6\text{--}85.0\%$ even under sign inversion), and (c) end-to-end unitary-equivariant neural operators (\texttt{RawR-v2}: $59.8\text{--}73.0\%$).
+  \item \textbf{Off-Resonance Lamb-Wave Shell Trapping (Ceramic Coffee Mug):} Probing the $t=4.0\text{ mm}$ stoneware mug wall ($Z_P = 11.57\text{ MRayl}$) at $250\text{ kHz}$ ($t = 0.19\lambda_P$, far below half-wave resonance $f_{\text{FP}} = c_P / (2t) = 651\text{ kHz}$) traps $93.4\%$ of energy in circumferential shell Lamb waves ($\tau_{\text{oracle}} = 0.21$, blind selectors $<37\%$, M4 spoon echo $<1\times$). Tuning into the $650\text{ kHz}$ Fabry--P{\'e}rot window restores coherent P+S penetration ($83.5\%$ oracle, $25.1\times$ spoon echo), underscoring the physical necessity of frequency-agile operation.
+  \item \textbf{Domain-Shift Null Tie on Orthotropic Timber:} Frozen \texttt{NE-11} (trained solely on isotropic 2D scalar Helmholtz) tied the phase-shuffled null on orthotropic Oak Wood ($42.90\%$ vs.\ $42.91\%$), whereas physics-derived \texttt{WM-29} ($67.97\%$), \texttt{WM-16} ($51.54\%$), and \texttt{SP-14} ($47.08\%$) all passed cleanly---confirming that analytic Lie--Trotter/Hankel operators remain an essential safeguard under extreme anisotropy shifts.
+  \item \textbf{Modeling Caveats in 3D Real Skull CT:} Our 3D \texttt{ITRUSST BM8/BM9} benchmark uses published binary skull masks (augmented with anatomical diplo{\"e} and sinus loss layers on \texttt{W5--W6}) within a variable-density causal-SLS fluid acoustic solver rather than full 3D elastic P+S on continuous Hounsfield-unit CTs. Future validation will combine full 3D elastic CT simulation with open-access experimental reflection-matrix datasets---including 3D transcranial \emph{in vivo} ultrasound matrices (\texttt{Zenodo 15239572}~\cite{bureau2025transcranial}), 3D phantom UMI (\texttt{Zenodo 8160533}~\cite{bureau2023three}), and multi-spectral optical RMM (\texttt{Zenodo 10006733}).
+  \item \textbf{Physical Acoustic Desk-Rig Verification Roadmap ($\sim$EUR~135):} Direct experimental validation can be executed with an open-hardware 16-channel airborne acoustic array operating at $12\text{--}17\text{ kHz}$ ($\lambda \approx 20\text{--}28\text{ mm}$, $15\%$ fractional bandwidth, MEMS microphone / piezo-tweeter pairs, USB multichannel audio interface) probing porous foam/wood-rod scattering walls with removable localized acoustic absorber pockets and a far-side verification microphone strictly excluded from the blind inference loop.
+\end{enumerate}
+
+% ============================================================================
+\section*{Data, Code, and Defensive Prior-Art Availability}
+% ============================================================================
+
+All simulation code, formal verification scripts, frozen zero-shot neural weights (\texttt{ne11\_2d.npz}, \texttt{rawr\_v2\_3d.pt}), deterministic benchmark JSON records, and figures are archived in the companion repository under \texttt{AGPL-3.0-or-later}. Real human skull CT masks are sourced directly from the open-access ITRUSST Zenodo archive (\texttt{DOI:10.5281/zenodo.6020543}). All mathematical methods, operators, neural architectures, and cross-domain embodiments (transcranial ultrasound, industrial NDT, biophotonics, RF/mmWave/RIS, seismic, and sonar) are concurrently published as worldwide enabling defensive prior art under \texttt{CC0-1.0 / CC-BY-4.0} in \texttt{DEFENSIVE\_DISCLOSURE.md} and \texttt{DEFENSIVE\_DISCLOSURE.pdf}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

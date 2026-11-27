@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, datasets, or manuscript in your research, please cite it using these metadata."
+type: software
+title: "Blind Discovery of Open Transmission Eigenchannels Through Lossy, Partial-Aperture Opaque Media via Multi-Frequency Reflection Operators"
+version: "1.0.0"
+date-released: "2026-11-27"
+license: "AGPL-3.0-or-later"
+authors:
+  - family-names: "Höppner"
+    given-names: "Jonas"
+    email: "contact@jonashoeppner.com"
+    orcid: "https://orcid.org/0009-0004-4311-7708"
+    affiliation: "Independent Researcher"
+abstract: >-
+  Formal theory, falsification benchmarks, analytic multi-frequency reflection
+  operators (Lie-Trotter Kraus channel, zero-grid Block-Hankel/Loewner Gramians,
+  dual-gated backscatter, frequency-agile selectors), and strictly unitary-equivariant
+  complex matrix neural operators for blindly discovering open transmission
+  eigenchannels through lossy, partial-aperture opaque media solely from front-side
+  reflection matrices, validated across 2D Helmholtz, 2D anisotropic coupled elastic
+  (P+S), 3D variable-density causal-SLS acoustics, and real human skull CT geometry
+  (ITRUSST BM8/BM9).
+keywords:
+  - wave scattering
+  - open transmission eigenchannels
+  - reflection matrix
+  - coherent perfect absorption
+  - Lie-Trotter operator
+  - unitary-equivariant neural operator
+  - transcranial ultrasound
+  - ultrasonic nondestructive testing
+  - inverse scattering
+repository-code: "https://github.com/j-hoeppner/research-blind-eigenchannels"
+url: "https://hoeppner.quest"

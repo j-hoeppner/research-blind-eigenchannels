@@ -1,0 +1,407 @@
+{
+  "source_cards_read_only": {
+    "oak_wood": "cards/oak_wood/card.json",
+    "pla_fdm": "cards/pla_fdm/card.json",
+    "stoneware_handmade": "cards/stoneware_handmade/card.json",
+    "water": "cards/water/card.json",
+    "stainless_304": "cards/stainless_304/card.json",
+    "mug_capture_meta": "captures/ceramic_coffee_mug/meta.json"
+  },
+  "airborne_vs_coupled_impedance_audit": {
+    "air_reference": {
+      "Z_Rayl": 413.0,
+      "Z_MRayl": 0.000413
+    },
+    "water_gel_couplant": {
+      "rho_kg_m3": 998.2,
+      "c_P_m_s": 1477.3,
+      "Z_MRayl": 1.4747
+    },
+    "oak_wood": {
+      "rho_kg_m3": 720.0,
+      "c_P_radial_m_s": 1617.7,
+      "c_P_longitudinal_m_s": 4205.0,
+      "Z_P_radial_MRayl": 1.165,
+      "Z_P_longitudinal_MRayl": 3.028,
+      "T_air_pct": 0.1417,
+      "R_air_pct": 99.8583,
+      "T_water_gel_pct": 98.62,
+      "coupling_used": "water/gel"
+    },
+    "pla_fdm": {
+      "rho_kg_m3": 1240.0,
+      "c_P_Z_m_s": 1848.1,
+      "c_P_XY_m_s": 2178.0,
+      "z_to_xy_ratio": 0.4828,
+      "Z_P_Z_MRayl": 2.292,
+      "T_air_pct": 0.0721,
+      "R_air_pct": 99.9279,
+      "T_water_gel_pct": 95.29,
+      "coupling_used": "water/gel"
+    },
+    "ceramic_coffee_mug": {
+      "rho_kg_m3": 2220.0,
+      "c_P_m_s": 5211.0,
+      "c_S_m_s": 3085.7,
+      "Z_P_MRayl": 11.568,
+      "T_air_pct": 0.01428,
+      "R_air_pct": 99.98572,
+      "T_water_gel_pct": 40.11,
+      "coupling_used": "conformal_gel_on_outer_mug_wall"
+    },
+    "stainless_304": {
+      "rho_kg_m3": 7900.0,
+      "c_P_vrh_m_s": 5687.4,
+      "c_S_vrh_m_s": 3093.1,
+      "Z_P_MRayl": 44.93,
+      "T_air_pct": 0.00368,
+      "R_air_pct": 99.99632,
+      "T_water_pct": 12.31,
+      "T_matched_wedge_pct": 100.0,
+      "coupling_used": "direct_contact_matched_wedge"
+    }
+  },
+  "materials": {
+    "oak_wood": {
+      "key": "oak_wood",
+      "title": "Oak Wood (Orthotropic Timber)",
+      "runtime_s": 145.6,
+      "f0_hz": 420000.0,
+      "h_mm": 0.18,
+      "nx": 160,
+      "ny": 168,
+      "ppw_slowest_S": 13.1,
+      "ppw_lead_P": 19.5,
+      "card_params": {
+        "rho0": 720.0,
+        "E_L_GPa": 12.5,
+        "E_R_GPa": 1.85,
+        "G_card_GPa": 4.629629629600001,
+        "G_LR_orthotropic_GPa": 1.113,
+        "Q_inv": 0.008
+      },
+      "calibration": {
+        "cond_F_inc": 8.3,
+        "empty_ref_max_tau": 1.21
+      },
+      "physics_gates": {
+        "reciprocity_err": 1.8287020909238876e-07,
+        "max_sigma_R": 0.621,
+        "passive_ok": true,
+        "shear_energy_frac_mean": 0.2545,
+        "shear_energy_frac_oracle": 0.1534,
+        "tau_oracle": 0.51217,
+        "r_oracle": 0.0484,
+        "mean_r": 0.093,
+        "sign_inverted_regime_E1": false
+      },
+      "best_blind_method": "WM29_LieTrotter",
+      "methods": {
+        "Random": {
+          "tau": 0.19732,
+          "pct_oracle": 38.53
+        },
+        "Naive_MinR": {
+          "tau": 0.1716,
+          "pct_oracle": 33.5,
+          "r_obs": 0.0024,
+          "shuf_pct_oracle": 39.75,
+          "passes_phase_shuf_null": false
+        },
+        "SP14_DualGatedBH": {
+          "tau": 0.24113,
+          "pct_oracle": 47.08,
+          "r_obs": 0.0305,
+          "shuf_pct_oracle": 35.17,
+          "passes_phase_shuf_null": true
+        },
+        "WM16_ZeroGridBL": {
+          "tau": 0.26399,
+          "pct_oracle": 51.54,
+          "r_obs": 0.0163,
+          "shuf_pct_oracle": 37.45,
+          "passes_phase_shuf_null": true
+        },
+        "WM29_LieTrotter": {
+          "tau": 0.3481,
+          "pct_oracle": 67.97,
+          "r_obs": 0.0367,
+          "shuf_pct_oracle": 44.55,
+          "passes_phase_shuf_null": true
+        },
+        "NE11_PureMLP_ZFP": {
+          "tau": 0.21972,
+          "pct_oracle": 42.9,
+          "r_obs": 0.0298,
+          "shuf_pct_oracle": 42.91,
+          "passes_phase_shuf_null": false
+        }
+      }
+    },
+    "pla_fdm": {
+      "key": "pla_fdm",
+      "title": "PLA-FDM Plastic (Z-Layer Anisotropic)",
+      "runtime_s": 153.0,
+      "f0_hz": 350000.0,
+      "h_mm": 0.16,
+      "nx": 172,
+      "ny": 184,
+      "ppw_slowest_S": 11.5,
+      "ppw_lead_P": 26.4,
+      "card_params": {
+        "rho0": 1240.0,
+        "K_GPa": 4.167,
+        "G_GPa": 1.287,
+        "z_to_xy_ratio": 0.4828,
+        "Q_inv": 0.018
+      },
+      "calibration": {
+        "cond_F_inc": 6.2,
+        "empty_ref_max_tau": 1.154
+      },
+      "physics_gates": {
+        "reciprocity_err": 1.2040589075328135e-07,
+        "max_sigma_R": 0.7461,
+        "passive_ok": true,
+        "shear_energy_frac_mean": 0.7035,
+        "shear_energy_frac_oracle": 0.1834,
+        "tau_oracle": 0.44402,
+        "r_oracle": 0.0325,
+        "mean_r": 0.1357,
+        "sign_inverted_regime_E1": false
+      },
+      "best_blind_method": "NE11_PureMLP_ZFP",
+      "methods": {
+        "Random": {
+          "tau": 0.14302,
+          "pct_oracle": 32.21
+        },
+        "Naive_MinR": {
+          "tau": 0.07114,
+          "pct_oracle": 16.02,
+          "r_obs": 0.0051,
+          "shuf_pct_oracle": 34.0,
+          "passes_phase_shuf_null": false
+        },
+        "SP14_DualGatedBH": {
+          "tau": 0.1874,
+          "pct_oracle": 42.21,
+          "r_obs": 0.038,
+          "shuf_pct_oracle": 27.32,
+          "passes_phase_shuf_null": true
+        },
+        "WM16_ZeroGridBL": {
+          "tau": 0.07698,
+          "pct_oracle": 17.34,
+          "r_obs": 0.0108,
+          "shuf_pct_oracle": 30.05,
+          "passes_phase_shuf_null": false
+        },
+        "WM29_LieTrotter": {
+          "tau": 0.17354,
+          "pct_oracle": 39.08,
+          "r_obs": 0.0382,
+          "shuf_pct_oracle": 28.65,
+          "passes_phase_shuf_null": true
+        },
+        "NE11_PureMLP_ZFP": {
+          "tau": 0.29653,
+          "pct_oracle": 66.78,
+          "r_obs": 0.0439,
+          "shuf_pct_oracle": 41.96,
+          "passes_phase_shuf_null": true
+        }
+      }
+    },
+    "ceramic_coffee_mug": {
+      "key": "ceramic_coffee_mug",
+      "title": "Ceramic Coffee Mug (Conformal Gel, D=90mm)",
+      "runtime_s": 188.1,
+      "f0_hz": 650000.0,
+      "h_mm": 0.2,
+      "nx": 176,
+      "ny": 176,
+      "ppw_slowest_S": 16.3,
+      "ppw_lead_P": 11.4,
+      "card_params": {
+        "rho0": 2220.0,
+        "K_GPa": 32.1,
+        "G_GPa": 21.14,
+        "porosity_pct": 5.0,
+        "Q_inv": 0.0022,
+        "captured_mug_d_mm": 90.0,
+        "captured_mug_t_mm": 4.0
+      },
+      "calibration": {
+        "cond_F_inc": 3.42,
+        "empty_ref_max_tau": 1.097
+      },
+      "physics_gates": {
+        "reciprocity_err": 1.5455894290708854e-07,
+        "max_sigma_R": 1.0321,
+        "passive_ok": true,
+        "shear_energy_frac_mean": 0.8244,
+        "shear_energy_frac_oracle": 0.5904,
+        "tau_oracle": 0.47148,
+        "r_oracle": 0.1405,
+        "mean_r": 0.3167,
+        "sign_inverted_regime_E1": false
+      },
+      "best_blind_method": "NE11_PureMLP_ZFP",
+      "methods": {
+        "Random": {
+          "tau": 0.11713,
+          "pct_oracle": 24.84
+        },
+        "Naive_MinR": {
+          "tau": 0.08374,
+          "pct_oracle": 17.76,
+          "r_obs": 0.0072,
+          "shuf_pct_oracle": 20.95,
+          "passes_phase_shuf_null": false
+        },
+        "SP14_DualGatedBH": {
+          "tau": 0.34904,
+          "pct_oracle": 74.03,
+          "r_obs": 0.0943,
+          "shuf_pct_oracle": 34.74,
+          "passes_phase_shuf_null": true
+        },
+        "WM16_ZeroGridBL": {
+          "tau": 0.29645,
+          "pct_oracle": 62.88,
+          "r_obs": 0.0667,
+          "shuf_pct_oracle": 29.87,
+          "passes_phase_shuf_null": true
+        },
+        "WM29_LieTrotter": {
+          "tau": 0.34133,
+          "pct_oracle": 72.39,
+          "r_obs": 0.0941,
+          "shuf_pct_oracle": 33.8,
+          "passes_phase_shuf_null": true
+        },
+        "NE11_PureMLP_ZFP": {
+          "tau": 0.39364,
+          "pct_oracle": 83.49,
+          "r_obs": 0.0892,
+          "shuf_pct_oracle": 37.75,
+          "passes_phase_shuf_null": true
+        }
+      },
+      "m4_spoon_target_echo": {
+        "spoon_pos_mm": [
+          23.2,
+          2.2
+        ],
+        "spoon_diam_mm": 3.2,
+        "Random_echo": 0.0018891445521979305,
+        "Oracle_echo": 0.016188600531213182,
+        "Oracle_vs_Rand_x": 8.57,
+        "Naive_MinR": {
+          "echo_power": 0.0005518169049460568,
+          "gain_vs_random_x": 0.29,
+          "gain_vs_minr_x": 1.0
+        },
+        "SP14_DualGatedBH": {
+          "echo_power": 0.013140591159973755,
+          "gain_vs_random_x": 6.96,
+          "gain_vs_minr_x": 23.81
+        },
+        "WM16_ZeroGridBL": {
+          "echo_power": 0.009693320381007637,
+          "gain_vs_random_x": 5.13,
+          "gain_vs_minr_x": 17.57
+        },
+        "WM29_LieTrotter": {
+          "echo_power": 0.012024712844058183,
+          "gain_vs_random_x": 6.37,
+          "gain_vs_minr_x": 21.79
+        },
+        "NE11_PureMLP_ZFP": {
+          "echo_power": 0.013841260469680237,
+          "gain_vs_random_x": 7.33,
+          "gain_vs_minr_x": 25.08
+        }
+      }
+    },
+    "stainless_304": {
+      "key": "stainless_304",
+      "title": "Stainless 304 Steel Weld (Voronoi Cubic A=3.76)",
+      "runtime_s": 169.7,
+      "f0_hz": 2200000.0,
+      "h_mm": 0.08,
+      "nx": 168,
+      "ny": 224,
+      "ppw_slowest_S": 11.7,
+      "ppw_lead_P": 32.3,
+      "card_params": {
+        "rho0": 7900.0,
+        "C11_GPa": 205.0,
+        "C12_GPa": 138.0,
+        "C44_GPa": 126.00000000000001,
+        "zener_A": 3.761,
+        "Q_inv": 0.0004,
+        "n_voronoi_grains": 68
+      },
+      "calibration": {
+        "cond_F_inc": 9.06,
+        "empty_ref_max_tau": 1.161
+      },
+      "physics_gates": {
+        "reciprocity_err": 3.531553236844065e-07,
+        "max_sigma_R": 0.4811,
+        "passive_ok": true,
+        "shear_energy_frac_mean": 0.3787,
+        "shear_energy_frac_oracle": 0.4144,
+        "tau_oracle": 0.92356,
+        "r_oracle": 0.0472,
+        "mean_r": 0.0308,
+        "sign_inverted_regime_E1": true
+      },
+      "best_blind_method": "WM29_LieTrotter",
+      "methods": {
+        "Random": {
+          "tau": 0.56091,
+          "pct_oracle": 60.73
+        },
+        "Naive_MinR": {
+          "tau": 0.44263,
+          "pct_oracle": 47.93,
+          "r_obs": 0.0002,
+          "shuf_pct_oracle": 58.76,
+          "passes_phase_shuf_null": false
+        },
+        "SP14_DualGatedBH": {
+          "tau": 0.82757,
+          "pct_oracle": 89.61,
+          "r_obs": 0.0094,
+          "shuf_pct_oracle": 61.63,
+          "passes_phase_shuf_null": true
+        },
+        "WM16_ZeroGridBL": {
+          "tau": 0.81415,
+          "pct_oracle": 88.15,
+          "r_obs": 0.0055,
+          "shuf_pct_oracle": 60.84,
+          "passes_phase_shuf_null": true
+        },
+        "WM29_LieTrotter": {
+          "tau": 0.84137,
+          "pct_oracle": 91.1,
+          "r_obs": 0.0092,
+          "shuf_pct_oracle": 62.69,
+          "passes_phase_shuf_null": true
+        },
+        "NE11_PureMLP_ZFP": {
+          "tau": 0.78322,
+          "pct_oracle": 84.8,
+          "r_obs": 0.0129,
+          "shuf_pct_oracle": 65.4,
+          "passes_phase_shuf_null": true
+        }
+      }
+    }
+  },
+  "total_wall_time_s": 192.7
+}

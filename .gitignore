@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# LaTeX build intermediates (keep manuscript.tex, references.bib, manuscript.bbl, manuscript.pdf)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.toc
+
+# Node / caches / logs
+node_modules/
+.cache/
+.npm-cache/
+*.log
+
+# Secrets & local-only files
+.env
+.env.*
+!.env.example
+private/
+local/
+exports/
+captures/
+
+# Agent / OS metadata
+.claude/worktrees/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+desktop.ini
