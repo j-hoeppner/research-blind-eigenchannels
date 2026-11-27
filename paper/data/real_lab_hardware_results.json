@@ -1,0 +1,714 @@
+{
+  "version": "1.1.0",
+  "retraining_or_retuning_performed": false,
+  "frozen_weights_used": "weights/ne11_2d.npz",
+  "summary_highlights": {
+    "n_real_ultrasonic_fmc_specimens": 4,
+    "n_real_ultrasonic_eval_configs": 5,
+    "measured_full_fmc_reciprocity_range": [
+      0.04869,
+      0.07668
+    ],
+    "unmodified_al_nlos_16el_ne11_pct_oracle": 92.68,
+    "unmodified_al_nlos_16el_sp14_pct_oracle": 89.68,
+    "unmodified_al_nlos_16el_wm29_pct_oracle": 88.4,
+    "unmodified_al_nlos_16el_minr_pct_oracle": 4.33,
+    "unmodified_al_nlos_32el_sp14_pct_oracle": 94.86,
+    "unmodified_al_nlos_32el_wm29_pct_oracle": 91.69,
+    "unmodified_immersion_causal_wm29_pct_oracle": 33.67,
+    "unmodified_immersion_causal_minr_pct_oracle": 13.71,
+    "unmodified_steel5850_ps_wm24_pct_oracle": 16.02,
+    "hybrid_trap_a_minr_pad_energy_pct_range": [
+      93.44,
+      98.55
+    ],
+    "hybrid_trap_a_wm29_pad_energy_pct_range": [
+      0.11,
+      1.88
+    ],
+    "popoff_optical_mmf_open_survival_at_corr_0444_pct": 93.82,
+    "rotter_kuhl_microwave_reciprocity_err": 2.911e-15
+  },
+  "ultrasonic_fmc_benchmarks": {
+    "bristol_al_nlos_sdh_16el": {
+      "title": "Bristol Imasonic Al + NLOS SDH (16-el, 2.75 MHz)",
+      "file": "contact_sdh_aluminium_nlos.mat",
+      "source": "ndtatbristol/arim (University of Bristol NDT Lab)",
+      "license": "MIT",
+      "n_elements_used": 16,
+      "n_elements_hardware": 64,
+      "pitch_mm": 2.0,
+      "f0_mhz": 2.75,
+      "c_lead_m_s": 6300.0,
+      "input_window_us": [
+        4.0,
+        50.0
+      ],
+      "target_window_us": [
+        8.0,
+        12.0
+      ],
+      "hardware_physics_audit": {
+        "acquisition_mode": "measured_full_fmc",
+        "measured_reciprocity_err": 0.07366,
+        "passband_snr_db": 18.39,
+        "effective_rank_f0": 6.26,
+        "sv_ratio_max_to_med": 2.64
+      },
+      "protocol_note": "Full 64x64 FMC (sub-sampled stride-4 to 16-el); multi-bounce Fabry-Perot plate echo vs 1st internal pass.",
+      "protocol_a_unmodified_hardware": {
+        "control_c_observable": true,
+        "mean_refl_power": 0.0548,
+        "speckle_var": 0.0544,
+        "methods": {
+          "Random": {
+            "pct_oracle": 39.3,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 4.33,
+            "shuf_pct_oracle": 40.29,
+            "x_random": 0.11,
+            "passes_phase_shuf_null": false
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 89.68,
+            "shuf_pct_oracle": 40.26,
+            "x_random": 2.28,
+            "passes_phase_shuf_null": true
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 85.28,
+            "shuf_pct_oracle": 40.07,
+            "x_random": 2.17,
+            "passes_phase_shuf_null": true
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 88.4,
+            "shuf_pct_oracle": 40.21,
+            "x_random": 2.25,
+            "passes_phase_shuf_null": true
+          },
+          "WM24_CW": {
+            "pct_oracle": 33.08,
+            "shuf_pct_oracle": 39.27,
+            "x_random": 0.84,
+            "passes_phase_shuf_null": false
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 92.68,
+            "shuf_pct_oracle": 39.9,
+            "x_random": 2.36,
+            "passes_phase_shuf_null": true
+          }
+        }
+      },
+      "protocol_b_hybrid_viscoelastic_pad_trap_a": {
+        "control_c_observable": true,
+        "mean_refl_power": 0.0313,
+        "speckle_var": 0.031,
+        "methods": {
+          "Random": {
+            "pct_oracle": 24.54,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 0.29,
+            "shuf_pct_oracle": 1.26,
+            "x_random": 0.01,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 98.55
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 64.45,
+            "shuf_pct_oracle": 38.88,
+            "x_random": 2.63,
+            "passes_phase_shuf_null": true,
+            "trap_energy_pct": 2.98
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 25.42,
+            "shuf_pct_oracle": 32.36,
+            "x_random": 1.04,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 19.04
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 73.19,
+            "shuf_pct_oracle": 40.31,
+            "x_random": 2.98,
+            "passes_phase_shuf_null": true,
+            "trap_energy_pct": 0.39
+          },
+          "WM24_CW": {
+            "pct_oracle": 26.91,
+            "shuf_pct_oracle": 39.15,
+            "x_random": 1.1,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 1.44
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 86.69,
+            "shuf_pct_oracle": 37.96,
+            "x_random": 3.53,
+            "passes_phase_shuf_null": true,
+            "trap_energy_pct": 5.08
+          }
+        }
+      }
+    },
+    "bristol_al_nlos_sdh_32el": {
+      "title": "Bristol Imasonic Al + NLOS SDH (32-el Zero-Shot Scaling, 2.50 MHz)",
+      "file": "contact_sdh_aluminium_nlos.mat",
+      "source": "ndtatbristol/arim (University of Bristol NDT Lab)",
+      "license": "MIT",
+      "n_elements_used": 32,
+      "n_elements_hardware": 64,
+      "pitch_mm": 1.0,
+      "f0_mhz": 2.5,
+      "c_lead_m_s": 6300.0,
+      "input_window_us": [
+        4.0,
+        50.0
+      ],
+      "target_window_us": [
+        8.0,
+        12.0
+      ],
+      "hardware_physics_audit": {
+        "acquisition_mode": "measured_full_fmc",
+        "measured_reciprocity_err": 0.07668,
+        "passband_snr_db": 18.15,
+        "effective_rank_f0": 7.69,
+        "sv_ratio_max_to_med": 5.45
+      },
+      "protocol_note": "Zero-shot port-count scaling to N=32 on real Imasonic 64x64 hardware FMC.",
+      "protocol_a_unmodified_hardware": {
+        "control_c_observable": true,
+        "mean_refl_power": 0.0214,
+        "speckle_var": 0.0213,
+        "methods": {
+          "Random": {
+            "pct_oracle": 19.39,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 0.57,
+            "shuf_pct_oracle": 18.58,
+            "x_random": 0.03,
+            "passes_phase_shuf_null": false
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 94.86,
+            "shuf_pct_oracle": 20.55,
+            "x_random": 4.89,
+            "passes_phase_shuf_null": true
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 89.73,
+            "shuf_pct_oracle": 20.23,
+            "x_random": 4.63,
+            "passes_phase_shuf_null": true
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 91.69,
+            "shuf_pct_oracle": 20.02,
+            "x_random": 4.73,
+            "passes_phase_shuf_null": true
+          },
+          "WM24_CW": {
+            "pct_oracle": 0.46,
+            "shuf_pct_oracle": 21.65,
+            "x_random": 0.02,
+            "passes_phase_shuf_null": false
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 10.67,
+            "shuf_pct_oracle": 19.07,
+            "x_random": 0.55,
+            "passes_phase_shuf_null": false
+          }
+        }
+      },
+      "protocol_b_hybrid_viscoelastic_pad_trap_a": {
+        "control_c_observable": false,
+        "mean_refl_power": 0.0134,
+        "speckle_var": 0.0133,
+        "methods": {
+          "Random": {
+            "pct_oracle": 12.6,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 0.08,
+            "shuf_pct_oracle": 1.58,
+            "x_random": 0.01,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 93.49
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 54.51,
+            "shuf_pct_oracle": 17.99,
+            "x_random": 4.33,
+            "passes_phase_shuf_null": true,
+            "trap_energy_pct": 5.88
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 16.25,
+            "shuf_pct_oracle": 17.86,
+            "x_random": 1.29,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 12.48
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 33.64,
+            "shuf_pct_oracle": 20.58,
+            "x_random": 2.67,
+            "passes_phase_shuf_null": true,
+            "trap_energy_pct": 1.66
+          },
+          "WM24_CW": {
+            "pct_oracle": 0.86,
+            "shuf_pct_oracle": 21.59,
+            "x_random": 0.07,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 0.88
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 11.18,
+            "shuf_pct_oracle": 19.76,
+            "x_random": 0.89,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 6.3
+          }
+        }
+      }
+    },
+    "bristol_immersion_al_notch_16el": {
+      "title": "Bristol Water-Immersion Al + Back-Wall Notch (16-el, 4.75 MHz, Causal Split)",
+      "file": "immersion_notch_aluminium.mat",
+      "source": "ndtatbristol/arim (University of Bristol NDT Lab)",
+      "license": "MIT",
+      "n_elements_used": 16,
+      "n_elements_hardware": 64,
+      "pitch_mm": 1.2,
+      "f0_mhz": 4.75,
+      "c_lead_m_s": 1480.0,
+      "input_window_us": [
+        11.5,
+        20.5
+      ],
+      "target_window_us": [
+        23.5,
+        32.0
+      ],
+      "hardware_physics_audit": {
+        "acquisition_mode": "half_matrix_capture_symmetric",
+        "measured_reciprocity_err": null,
+        "passband_snr_db": 32.76,
+        "effective_rank_f0": 8.32,
+        "sv_ratio_max_to_med": 2.27
+      },
+      "protocol_note": "Strict causal time separation: input is ONLY front water-aluminum interface echo (11.5-20.5 us); target is held-out transmitted back-wall+notch echo (23.5-32.0 us).",
+      "protocol_a_unmodified_hardware": {
+        "control_c_observable": true,
+        "mean_refl_power": 0.0916,
+        "speckle_var": 0.0914,
+        "methods": {
+          "Random": {
+            "pct_oracle": 20.73,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 13.71,
+            "shuf_pct_oracle": 17.08,
+            "x_random": 0.66,
+            "passes_phase_shuf_null": false
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 30.84,
+            "shuf_pct_oracle": 20.48,
+            "x_random": 1.49,
+            "passes_phase_shuf_null": true
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 13.63,
+            "shuf_pct_oracle": 18.2,
+            "x_random": 0.66,
+            "passes_phase_shuf_null": false
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 33.67,
+            "shuf_pct_oracle": 19.92,
+            "x_random": 1.62,
+            "passes_phase_shuf_null": true
+          },
+          "WM24_CW": {
+            "pct_oracle": 16.24,
+            "shuf_pct_oracle": 18.14,
+            "x_random": 0.78,
+            "passes_phase_shuf_null": false
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 12.9,
+            "shuf_pct_oracle": 15.61,
+            "x_random": 0.62,
+            "passes_phase_shuf_null": false
+          }
+        }
+      },
+      "protocol_b_hybrid_viscoelastic_pad_trap_a": {
+        "control_c_observable": true,
+        "mean_refl_power": 0.0619,
+        "speckle_var": 0.0618,
+        "methods": {
+          "Random": {
+            "pct_oracle": 15.3,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 1.8,
+            "shuf_pct_oracle": 1.15,
+            "x_random": 0.12,
+            "passes_phase_shuf_null": true,
+            "trap_energy_pct": 96.93
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 15.28,
+            "shuf_pct_oracle": 20.2,
+            "x_random": 1.0,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 1.39
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 1.01,
+            "shuf_pct_oracle": 2.75,
+            "x_random": 0.07,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 93.15
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 7.79,
+            "shuf_pct_oracle": 17.63,
+            "x_random": 0.51,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 0.11
+          },
+          "WM24_CW": {
+            "pct_oracle": 11.25,
+            "shuf_pct_oracle": 19.34,
+            "x_random": 0.73,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 0.52
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 12.26,
+            "shuf_pct_oracle": 15.95,
+            "x_random": 0.8,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 14.57
+          }
+        }
+      }
+    },
+    "steel5850_18el_full": {
+      "title": "5 MHz 18-el Solid Steel 5850 m/s + SDH (18x18 FULL FMC, 4.75 MHz)",
+      "file": "sdata-5mhz-els18-steel5850.mat",
+      "source": "ultrasunix/total-focusing-method-2d-python-example",
+      "license": "Open-source GitHub",
+      "n_elements_used": 18,
+      "n_elements_hardware": 18,
+      "pitch_mm": 1.5,
+      "f0_mhz": 4.75,
+      "c_lead_m_s": 5850.0,
+      "input_window_us": [
+        3.5,
+        28.5
+      ],
+      "target_window_us": [
+        23.0,
+        28.0
+      ],
+      "hardware_physics_audit": {
+        "acquisition_mode": "measured_full_fmc",
+        "measured_reciprocity_err": 0.04869,
+        "passband_snr_db": 28.23,
+        "effective_rank_f0": 3.99,
+        "sv_ratio_max_to_med": 17.34
+      },
+      "protocol_note": "Full 18x18 steel FMC (pitch=1.5 mm > lam_P, grating-lobe regime); input full reverberation vs deep P-S mode-converted echo (23-28 us).",
+      "protocol_a_unmodified_hardware": {
+        "control_c_observable": true,
+        "mean_refl_power": 0.0509,
+        "speckle_var": 0.0108,
+        "methods": {
+          "Random": {
+            "pct_oracle": 8.54,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 0.41,
+            "shuf_pct_oracle": 10.06,
+            "x_random": 0.05,
+            "passes_phase_shuf_null": false
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 6.37,
+            "shuf_pct_oracle": 7.41,
+            "x_random": 0.75,
+            "passes_phase_shuf_null": false
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 3.87,
+            "shuf_pct_oracle": 7.89,
+            "x_random": 0.45,
+            "passes_phase_shuf_null": false
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 6.57,
+            "shuf_pct_oracle": 8.49,
+            "x_random": 0.77,
+            "passes_phase_shuf_null": false
+          },
+          "WM24_CW": {
+            "pct_oracle": 16.02,
+            "shuf_pct_oracle": 7.05,
+            "x_random": 1.87,
+            "passes_phase_shuf_null": true
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 1.63,
+            "shuf_pct_oracle": 7.02,
+            "x_random": 0.19,
+            "passes_phase_shuf_null": false
+          }
+        }
+      },
+      "protocol_b_hybrid_viscoelastic_pad_trap_a": {
+        "control_c_observable": true,
+        "mean_refl_power": 0.0358,
+        "speckle_var": 0.0079,
+        "methods": {
+          "Random": {
+            "pct_oracle": 9.53,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 0.03,
+            "shuf_pct_oracle": 0.73,
+            "x_random": 0.0,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 97.49
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 14.96,
+            "shuf_pct_oracle": 17.77,
+            "x_random": 1.57,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 5.7
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 8.1,
+            "shuf_pct_oracle": 16.82,
+            "x_random": 0.85,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 6.22
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 7.33,
+            "shuf_pct_oracle": 18.5,
+            "x_random": 0.77,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 0.16
+          },
+          "WM24_CW": {
+            "pct_oracle": 33.19,
+            "shuf_pct_oracle": 16.34,
+            "x_random": 3.48,
+            "passes_phase_shuf_null": true,
+            "trap_energy_pct": 2.16
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 4.71,
+            "shuf_pct_oracle": 7.15,
+            "x_random": 0.49,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 10.9
+          }
+        }
+      }
+    },
+    "bristol_contact_al_notch_16el_mirror_boundary": {
+      "title": "Bristol Contact Al Mirror Block (16-el, 5.25 MHz \u2014 Honest Falsification Boundary)",
+      "file": "contact_notch_aluminium.mat",
+      "source": "ndtatbristol/arim (University of Bristol NDT Lab)",
+      "license": "MIT",
+      "n_elements_used": 16,
+      "n_elements_hardware": 64,
+      "pitch_mm": 1.2,
+      "f0_mhz": 5.25,
+      "c_lead_m_s": 6300.0,
+      "input_window_us": [
+        3.5,
+        28.5
+      ],
+      "target_window_us": [
+        18.0,
+        27.0
+      ],
+      "hardware_physics_audit": {
+        "acquisition_mode": "half_matrix_capture_symmetric",
+        "measured_reciprocity_err": null,
+        "passband_snr_db": 27.89,
+        "effective_rank_f0": 3.63,
+        "sv_ratio_max_to_med": 16.6
+      },
+      "protocol_note": "Homogeneous non-scattering aluminum block backed by air mirror (eff_rank=4.6/64): demonstrates honest falsification boundary for reflection minimization when specular mirror dominates, while Trap-A pad avoidance still succeeds (WM-29 TrapE=1.9% vs Min-R 93.4%).",
+      "protocol_a_unmodified_hardware": {
+        "control_c_observable": true,
+        "mean_refl_power": 0.0703,
+        "speckle_var": 0.0701,
+        "methods": {
+          "Random": {
+            "pct_oracle": 12.17,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 0.12,
+            "shuf_pct_oracle": 11.46,
+            "x_random": 0.01,
+            "passes_phase_shuf_null": false
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 1.83,
+            "shuf_pct_oracle": 12.94,
+            "x_random": 0.15,
+            "passes_phase_shuf_null": false
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 0.85,
+            "shuf_pct_oracle": 11.41,
+            "x_random": 0.07,
+            "passes_phase_shuf_null": false
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 2.04,
+            "shuf_pct_oracle": 12.71,
+            "x_random": 0.17,
+            "passes_phase_shuf_null": false
+          },
+          "WM24_CW": {
+            "pct_oracle": 7.65,
+            "shuf_pct_oracle": 11.71,
+            "x_random": 0.63,
+            "passes_phase_shuf_null": false
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 1.43,
+            "shuf_pct_oracle": 12.78,
+            "x_random": 0.12,
+            "passes_phase_shuf_null": false
+          }
+        }
+      },
+      "protocol_b_hybrid_viscoelastic_pad_trap_a": {
+        "control_c_observable": true,
+        "mean_refl_power": 0.0619,
+        "speckle_var": 0.0617,
+        "methods": {
+          "Random": {
+            "pct_oracle": 11.27,
+            "x_random": 1.0
+          },
+          "Naive_MinR": {
+            "pct_oracle": 0.01,
+            "shuf_pct_oracle": 1.44,
+            "x_random": 0.0,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 93.44
+          },
+          "SP14_DualGatedBH": {
+            "pct_oracle": 3.45,
+            "shuf_pct_oracle": 14.94,
+            "x_random": 0.31,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 15.69
+          },
+          "WM16_ZeroGridBL": {
+            "pct_oracle": 3.09,
+            "shuf_pct_oracle": 12.74,
+            "x_random": 0.27,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 22.9
+          },
+          "WM29_LieTrotter": {
+            "pct_oracle": 4.88,
+            "shuf_pct_oracle": 12.0,
+            "x_random": 0.43,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 1.88
+          },
+          "WM24_CW": {
+            "pct_oracle": 7.55,
+            "shuf_pct_oracle": 17.16,
+            "x_random": 0.67,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 3.94
+          },
+          "NE11_PureMLP_ZFP": {
+            "pct_oracle": 0.79,
+            "shuf_pct_oracle": 15.81,
+            "x_random": 0.07,
+            "passes_phase_shuf_null": false,
+            "trap_energy_pct": 39.78
+          }
+        }
+      }
+    }
+  },
+  "multi_domain_experimental_audits": {
+    "popoff_prx_2021_optical_mmf": {
+      "title": "Real Optical Multimode Fiber Transmission Matrices (Matthes, Bromberg, de Rosny, Popoff)",
+      "citation": "Phys. Rev. X 11, 021060 (2021)",
+      "doi": "10.1103/PhysRevX.11.021060",
+      "source": "github.com/wavefrontshaping/article_MMF_disorder",
+      "license": "MIT",
+      "n_matrices": 40,
+      "matrix_shape": [
+        110,
+        110
+      ],
+      "wavelength_um": 1.55,
+      "deformation_mm_range": [
+        5.0,
+        5.098
+      ],
+      "open_to_random_tau_ratio_unperturbed": 1.78,
+      "open_to_closed_tau_dynamic_range": 44.6,
+      "final_step_frob_correlation": 0.4437,
+      "final_step_open_channel_survival_pct_oracle": 93.82,
+      "final_step_random_pct_oracle": 50.98,
+      "caveat": "Transmission-only optical dataset (no co-measured front reflection matrix); reported strictly as an experimental open-eigenchannel mode-loss and mechanical-perturbation stability audit."
+    },
+    "rotter_kuhl_microwave_smat": {
+      "title": "Real Microwave Waveguide Scattering Matrix (Horodynski, Rotter, Davy, Kuhl)",
+      "citation": "Nature Physics / Zenodo Archive (Figure 1 S-matrix)",
+      "doi": "10.5281/zenodo.10207638",
+      "license": "CC-BY-4.0",
+      "matrix_shape": [
+        20,
+        20
+      ],
+      "reciprocity_err": 2.911e-15,
+      "sv_range": [
+        0.761,
+        1.198
+      ],
+      "single_freq_10x10_split": {
+        "random_pct_oracle": 74.15,
+        "single_freq_minr_pct_oracle": 76.57
+      },
+      "caveat": "Single-frequency S-matrix only (no broadband frequency sweep in archive); reported strictly as a single-frequency reciprocity and eigenchannel cross-check."
+    }
+  }
+}

@@ -492,17 +492,17 @@ def build_html_document(md_text: str) -> str:
         '<html lang="en">\n'
         "<head>\n"
         '  <meta charset="utf-8" />\n'
-        "  <title>Blind Discovery of Open Transmission Eigenchannels — Defensive Prior-Art Disclosure (v1.0.0)</title>\n"
+        "  <title>Blind Discovery of Open Transmission Eigenchannels — Defensive Prior-Art Disclosure (v1.1.0)</title>\n"
         f"  <style>{PRINT_CSS}</style>\n"
         "</head>\n"
         "<body>\n"
         '  <div class="doc-banner">'
         "<span><strong>Public Defensive Prior-Art Disclosure</strong> &middot; TDCommons / USPTO / EPO NPL</span>"
-        "<span>v1.0.0 &middot; 2026-11-27 &middot; CC0 1.0 / CC-BY-4.0</span>"
+        "<span>v1.1.0 &middot; 2026-11-27 &middot; CC0 1.0 / CC-BY-4.0</span>"
         "</div>\n"
         f"{body_html}\n"
         '  <div class="doc-footer">'
-        "Blind Discovery of Open Transmission Eigenchannels (v1.0.0) &mdash; Author: Jonas H&ouml;ppner (ORCID: 0009-0004-4311-7708) &mdash; "
+        "Blind Discovery of Open Transmission Eigenchannels (v1.1.0, superseding v1.0.0 DOI 10.5281/zenodo.24573669) &mdash; Author: Jonas H&ouml;ppner (ORCID: 0009-0004-4311-7708) &mdash; "
         "Document License: CC0 1.0 Universal / CC-BY-4.0 (Enabling Public Prior Art)"
         "</div>\n"
         "</body>\n"

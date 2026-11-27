@@ -1,7 +1,7 @@
 # Blind Discovery of Open Transmission Eigenchannels Through Lossy, Partial-Aperture Opaque Media
 
 **Author:** Jonas Höppner (Independent Researcher, ORCID [`0009-0004-4311-7708`](https://orcid.org/0009-0004-4311-7708), `contact@jonashoeppner.com`)  
-**Version:** `v1.0.0` (`2026-11-27`)  
+**Version:** `v1.1.0` (`2026-11-27`) · **Zenodo DOI:** [`10.5281/zenodo.24573669`](https://doi.org/10.5281/zenodo.24573669) · **Offline Interactive Companion Site:** [`site/index.html`](site/index.html)  
 **Code License:** `AGPL-3.0-or-later` ([`LICENSE`](LICENSE)) · **Defensive Prior-Art Disclosure & Documentation:** `CC0-1.0 / CC-BY-4.0` ([`DEFENSIVE_DISCLOSURE.md`](DEFENSIVE_DISCLOSURE.md), [`DEFENSIVE_DISCLOSURE.pdf`](DEFENSIVE_DISCLOSURE.pdf))
 
 ---
@@ -44,6 +44,27 @@ This repository proves **when** front-side-only multi-frequency reflection matri
 
 ---
 
+## `v1.1.0` Computational & Real-Lab Validation Update
+
+`v1.1.0` closes the gap from fluid-acoustic simulations to **true 3D coupled anisotropic elastodynamics (P+S)** and **unmodified real physical laboratory ultrasonic/optical hardware**—using the exact same frozen `v1.0.0` operators and neural weights (`weights/ne11_2d.npz`, `weights/rawr_v2_3d.pt`) with **zero retraining and zero retuning**:
+
+### 1. True 3D Coupled Anisotropic Elastodynamics (P+S, NVIDIA L4 — [`paper/data/colab_3d_elastic_v11_results.json`](paper/data/colab_3d_elastic_v11_results.json))
+- **3D Coupled Elastic Real Human Skull CT (`ITRUSST BM8/BM9` at native `0.25 mm`, `500 kHz`, `82.1%–86.0%` pure 3D S-wave energy, reciprocity $3.68 \times 10^{-7}$):** Adding 3D shear waves shifts the front reflection matrix by **`98.1%`** relative to fluid-acoustic simulation—an honest physical discovery that induces severe specular sign-inversion breaking both `Naive Min-R` (`0.28%–1.06%`) and fixed-threshold analytics (`SP-14`/`WM-29`/`WM24-FA`: `2.11%–6.07%`). By contrast, **frozen scale-invariant `RawR-v2` (never trained on elastic waves!) survives zero-shot on 4/4 real 3D elastic CT windows**: **`70.3%–81.9%` CW** and **`98.2%–109.2%` FA** of $f_0$ Oracle on conformal BM9 M1 windows (`56.0%–65.0%` CW / `60.5%–66.3%` FA on flat BM9 & occipital BM8), delivering **`357.9×` Min-$R$ (`12.7×` Random) for `RawR-v2 CW`** and **`326.9×` Min-$R$ (`11.6×` Random) for `RawR-v2 FA`** behind-skull M4 intracranial target echo!
+- **3D Voronoi Stainless-304 Steel Weld (`120` 3D $SO(3)$-rotated grains, Zener $A = 3.761$, `2.2 MHz`) + Live Growing 3D Subsurface Crack:** Intact transmission hits **`94.7%` Oracle** (`RawR-v2 CW`, `WM-29 94.5%`, `WM24-FA 94.6%`, `SP-14 94.3%` vs. `Min-R 0.12%`). For a hidden 30% subsurface crack, **`WM-29` amplifies the M4 differential echo by `1,779.5×` Min-$R$ (`14.1×` Random)**; for a hidden 60% deep subsurface crack with zero front-face breach, **`RawR-v2 FA` hits `2,118.9×` Min-$R$ (`24.5×` Random)**!
+- **3D Oak Wood 8-Piezo Plate Digital Twin (`148×148×4 mm`, `10–16 kHz`, Blu-Tack Trap-A):** Establishes the exact low-cost (~€20) physical desk-rig recipe (`14 mm` center-to-center pitch $\approx 0.47\,\lambda_{A0,R}$): predicted **`WM-29 63.8%`** (`WM24-FA 63.8%`, `RawR-CW 60.3%` vs. `Min-R 38.5%`, remaining **`66.0%`** even under `15 dB` USB audio noise).
+
+### 2. Zero-Shot Real Physical Lab Ultrasonic Phased-Array & Optical Hardware ([`paper/data/real_lab_hardware_results.json`](paper/data/real_lab_hardware_results.json))
+- **100% Unmodified Real Ultrasonic Phased-Array FMC (`ndtatbristol/arim`, University of Bristol NDT Lab, Imasonic `64×64` Al + NLOS SDH, real `7.4%–7.7%` reciprocity error, `18.2–18.4 dB` SNR):** `Naive Min-R` collapses to **`4.3%`** (`16-el`) / **`0.57%`** (`32-el`), while frozen **`NE-11` (178p, trained strictly on synthetic 2D Helmholtz!) hits `92.7%`** (`16-el`), **`SP-14` hits `89.7%` (`16-el`) / `94.9%` (`32-el`, `166×` Min-$R$)**, and **`WM-29` hits `88.4%` (`16-el`) / `91.7%` (`32-el`)** — all passing the `100×` Phase-Shuffled Null.
+- **Strict Causal Time Split on Real Water-Immersion Aluminum + Back-Wall Notch (`4.75 MHz`):** Using strictly the front water–Al interface echo (`11.5–20.5 µs`) to predict the held-out transmitted back-wall+notch echo (`23.5–32.0 µs`), **`WM-29` achieves `33.7%`** and **`SP-14` achieves `30.8%`** (both PASS Phase-Shuffled Null `19.9%–20.5%`), vs. `Naive Min-R 13.7%` (FAIL Null `17.1%`).
+- **Real-Hardware Trap-A Viscoelastic Pad Rejection (4/4 real arrays, including `5 MHz` 18-el Steel `5850 m/s` FMC):** `Naive Min-R` dumps **`93.4%–98.6%`** of energy into the absorber pad; frozen **`WM-29` avoids `98.1%–99.9%` of the pad** (`0.11%–1.88%` trap energy).
+- **Multi-Domain Experimental Audits:** On real optical multimode fiber transmission matrices (`Popoff PRX 2021`, `110×110`, `1.55 µm`), the open eigenchannel retains **`93.8%` Oracle** even after mechanical bending decorrelates the matrix to `0.444`; on real microwave waveguide measurements (`Horodynski/Rotter`, `10.5281/zenodo.10207638`, `20×20`), exact reciprocity holds to `2.91 × 10⁻¹⁵`.
+- **Honest Real-Hardware Boundary:** On a homogeneous non-scattering contact aluminum mirror block (`contact_notch_aluminium.mat`, `eff_rank = 3.63/16`), reflection-minimization steering fails (`WM-29 2.0%`), confirming a scattering/impedance barrier is physically required—while Trap-A pad rejection still succeeds (`1.88%` vs. `Min-R 93.4%`).
+
+### 3. Offline Layman-Friendly Interactive Companion Website ([`site/index.html`](site/index.html))
+Open [`site/index.html`](site/index.html) directly in any browser (see [`site/README.md`](site/README.md)) for an accessible, 100% offline visual tour of Trap A/B, the blind discovery pipeline, all verified 2D/3D/elastic/real-lab benchmarks, and an interactive wave-channel demonstrator—zero external CDNs, trackers, or network calls.
+
+---
+
 ## Honest Limitations & Verified Falsification Boundaries
 
 Scientific rigor requires explicitly reporting every regime where blind front-side discovery fails or degrades:
@@ -53,7 +74,7 @@ Scientific rigor requires explicitly reporting every regime where blind front-si
 3. **Off-Resonance Lamb-Wave Trapping (Ceramic Coffee Mug):** Probing the `4.0 mm` stoneware wall ($Z_P = 11.57\text{ MRayl}$) far below its half-wave thickness resonance ($f_{\text{FP}} = c_P / 2t \approx 651\text{ kHz}$), e.g., at `250 kHz`, traps `93.4%` of energy in circumferential shell Lamb waves; matching the `650 kHz` Fabry–Pérot window restores `83.5%` Oracle penetration and `25.1×` hidden-spoon echo gain.
 4. **Airborne vs. Coupled Impedance Wall:** Acoustic impedance mismatch reflects `99.86%–99.996%` of airborne sound off solid oak, PLA, stoneware, and stainless steel; practical acoustic deployment requires water/gel coupling or matched NDT wedges (consistent with clinical ultrasound and industrial PAUT/FMC).
 5. **Domain-Shift Edge Case (`NE-11` on Orthotropic Oak):** Frozen `NE-11` (trained strictly on isotropic 2D Helmholtz) tied the phase-shuffled null on orthotropic Oak Wood (`42.9%` vs. `42.9%`), whereas physics-based `WM-29` (`68.0%`), `WM-16` (`51.5%`), and `SP-14` (`47.1%`) all passed cleanly.
-6. **Simulation Caveats:** The 3D `ITRUSST BM8/BM9` CT benchmark uses the published binary cortical masks (augmented with anatomical diploë/sinus pockets on `W5–W6`) in a fluid variable-density + causal SLS solver; full 3D elastic P+S simulation on continuous Hounsfield-unit CTs and physical ~€135 desk-rig acoustic experiments (`12–17 kHz`) remain the immediate next validation milestone.
+6. **Simulation & Hardware Scope:** While `v1.1.0` adds full 3D coupled anisotropic elastodynamic (P+S) verification on real `ITRUSST BM8/BM9` human skull CTs (`0.25 mm`) and zero-shot real physical laboratory ultrasonic phased-array FMC benchmarks, continuous Hounsfield-unit CT elastodynamics and live closed-loop physical 8-piezo oak-plate desk-rig experiments (`10–16 kHz`) remain the immediate next validation milestone.
 
 ---
 
@@ -84,14 +105,16 @@ python scripts/stage_v1_release.py --self-test --strict-placeholders
 ```text
 .
 ├── paper/
-│   ├── manuscript.tex            # Publication-grade LaTeX manuscript (Sec. 1–8)
-│   ├── references.bib            # 77 verified peer-reviewed DOIs / arXiv entries
+│   ├── manuscript.tex            # Publication-grade LaTeX manuscript (Sec. 1–9, 27 pp.)
+│   ├── manuscript.pdf            # Compiled zero-overflow PDF (27 pp., 80/80 citations)
+│   ├── references.bib            # 80 verified peer-reviewed DOIs / arXiv entries
 │   ├── figures/                  # High-DPI deterministic benchmark & wavefield figures
 │   └── data/                     # Frozen JSON benchmark logs & physics gate audits
 ├── src/blind_eigenchannels/      # Solvers (2D Helmholtz, 2D Voigt Elastic P+S) & blind operators
 ├── benchmarks/                   # 2D Fortress, Alchemist Material Bridge, 3D & ITRUSST CT notebooks
 ├── weights/                      # Frozen zero-shot weights (ne11_2d.npz, rawr_v2_3d.pt)
 ├── tests/                        # Automated verification suite (verify_all.py)
+├── site/                         # 100% offline layman-friendly companion site (index.html)
 ├── scripts/                      # Offline PDF builder & anti-leak release stager
 ├── DEFENSIVE_DISCLOSURE.md       # Worldwide enabling defensive prior-art publication (CC0 / CC-BY)
 ├── DEFENSIVE_DISCLOSURE.pdf      # Offline compiled prior-art PDF

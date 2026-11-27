@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Clean single-commit v1.0.0 public repository exporter and pre-publish auditor.
+"""Clean single-commit v1.1.0 public repository exporter and pre-publish auditor.
 
 Pure Python 3 standard library (zero pip dependencies).
 STRICTLY LOCAL: never configures git remotes and never pushes.
 
-Copies ONLY the approved v1.0.0 public whitelist:
+Copies ONLY the approved v1.1.0 public whitelist:
   - Root 10 files:
       .gitignore, CITATION.cff, DEFENSIVE_DISCLOSURE.md, DEFENSIVE_DISCLOSURE.pdf,
       LICENSE, LICENSE-COMMERCIAL.md, README.md, THIRD_PARTY_LICENSES.md,
       pyproject.toml, requirements.txt
   - Approved directories:
-      src/, benchmarks/, weights/, hardware/, paper/, tests/
+      src/, benchmarks/, weights/, hardware/, paper/, tests/, site/
   - Approved scripts:
       scripts/stage_v1_release.py, scripts/build_disclosure_pdf.py
 
@@ -24,8 +24,9 @@ Automated Pre-Publish Audit checks on the staged tree:
   3. Zero local user/workspace absolute paths.
   4. Zero secret / credential patterns (API keys, private key headers, tokens).
   5. Zero broken relative Markdown links across all staged *.md files.
-  6. Zero files exceeding 50 MB (GitHub hard limit safeguard).
-  7. Exact count & file:line report of remaining author placeholders ([YOUR ...], etc.).
+  6. Zero broken relative HTML links and zero external <script>/<link>/<img>/CSS resource URLs across *.html files.
+  7. Zero files exceeding 50 MB (GitHub hard limit safeguard).
+  8. Exact count & file:line report of remaining author placeholders ([YOUR ...], etc.).
 
 Usage examples:
   python -B scripts/stage_v1_release.py --self-test --strict-placeholders
@@ -69,6 +70,7 @@ WHITELIST_DIRS: tuple[str, ...] = (
     "hardware",
     "paper",
     "tests",
+    "site",
 )
 
 WHITELIST_EXTRA_FILES: tuple[str, ...] = (
@@ -185,6 +187,20 @@ PLACEHOLDER_PATTERNS: tuple[re.Pattern[str], ...] = (
 MD_LINK_RE = re.compile(r"(!?)\[([^\]]*)\]\(([^)\r\n]+)\)")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
+HTML_EXT_RESOURCE_RE = re.compile(
+    r"<(?P<tag>script|link|img|iframe|source|audio|video)\b[^>]*?\b(?P<attr>src|href)\s*=\s*[\"'](?P<url>(?:https?:)?//[^\"']+)[\"']",
+    re.IGNORECASE | re.DOTALL,
+)
+HTML_CSS_EXT_URL_RE = re.compile(
+    r"(?:@import\s+(?:url\s*\(\s*)?|url\s*\(\s*)[\"']?(?P<url>(?:https?:)?//[^\"')\s]+)",
+    re.IGNORECASE,
+)
+HTML_REL_ATTR_RE = re.compile(
+    r"<(?P<tag>a|img|script|link|source|iframe)\b[^>]*?\b(?P<attr>href|src)\s*=\s*[\"'](?P<url>[^\"']+)[\"']",
+    re.IGNORECASE | re.DOTALL,
+)
+HTML_SCRIPT_BLOCK_RE = re.compile(r"<script\b[^>]*>.*?</script>", re.IGNORECASE | re.DOTALL)
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 
 
 @dataclass
@@ -196,6 +212,8 @@ class AuditReport:
     secret_hits: list[str] = field(default_factory=list)
     oversize_hits: list[str] = field(default_factory=list)
     broken_md_links: list[str] = field(default_factory=list)
+    broken_html_links: list[str] = field(default_factory=list)
+    external_html_resources: list[str] = field(default_factory=list)
     placeholder_hits: list[str] = field(default_factory=list)
     missing_required: list[str] = field(default_factory=list)
 
@@ -208,6 +226,8 @@ class AuditReport:
             or self.secret_hits
             or self.oversize_hits
             or self.broken_md_links
+            or self.broken_html_links
+            or self.external_html_resources
         ):
             return False
         if strict_placeholders and self.placeholder_hits:
@@ -400,6 +420,50 @@ def audit_staged_tree(
                             f"{rel_posix}:{line_no} broken relative link -> {target}"
                         )
 
+        if fpath.suffix.lower() in {".html", ".htm"}:
+            html_no_comments = HTML_COMMENT_RE.sub(
+                lambda m: "\n" * m.group(0).count("\n"),
+                content,
+            )
+            for m in HTML_EXT_RESOURCE_RE.finditer(html_no_comments):
+                line_no = html_no_comments.count("\n", 0, m.start()) + 1
+                report.external_html_resources.append(
+                    f"{rel_posix}:{line_no} external <{m.group('tag').lower()} {m.group('attr').lower()}> -> {m.group('url')}"
+                )
+            for m in HTML_CSS_EXT_URL_RE.finditer(html_no_comments):
+                line_no = html_no_comments.count("\n", 0, m.start()) + 1
+                report.external_html_resources.append(
+                    f"{rel_posix}:{line_no} external CSS url -> {m.group('url')}"
+                )
+            html_markup = HTML_SCRIPT_BLOCK_RE.sub(
+                lambda m: "\n" * m.group(0).count("\n"),
+                html_no_comments,
+            )
+            for m in HTML_REL_ATTR_RE.finditer(html_markup):
+                target = m.group("url").strip()
+                if not target or target.startswith("#") or "${" in target:
+                    continue
+                low = target.lower()
+                if low.startswith(("http://", "https://", "//", "mailto:", "tel:", "data:", "javascript:", "blob:")):
+                    continue
+                path_part = target.split("#", 1)[0].split("?", 1)[0]
+                if not path_part:
+                    continue
+                line_no = html_markup.count("\n", 0, m.start()) + 1
+                decoded = urllib.parse.unquote(path_part)
+                resolved = (fpath.parent / decoded).resolve()
+                try:
+                    resolved.relative_to(staged_root_res)
+                except ValueError:
+                    report.broken_html_links.append(
+                        f"{rel_posix}:{line_no} escapes staged root -> {target}"
+                    )
+                    continue
+                if not resolved.exists():
+                    report.broken_html_links.append(
+                        f"{rel_posix}:{line_no} broken relative HTML link -> {target}"
+                    )
+
     return report
 
 
@@ -455,6 +519,8 @@ def print_report(report: AuditReport, strict_placeholders: bool = False) -> None
     print(f"  Secret pattern hits     : {len(report.secret_hits)}")
     print(f"  Oversize files (>50 MB) : {len(report.oversize_hits)}")
     print(f"  Broken relative MD links: {len(report.broken_md_links)}")
+    print(f"  Broken relative HTML lnk: {len(report.broken_html_links)}")
+    print(f"  External HTML resources : {len(report.external_html_resources)}")
     print(f"  Author placeholders     : {len(report.placeholder_hits)}")
 
     for heading, items in (
@@ -465,6 +531,8 @@ def print_report(report: AuditReport, strict_placeholders: bool = False) -> None
         ("Secret pattern hits", report.secret_hits),
         ("Oversize files (>50 MB)", report.oversize_hits),
         ("Broken relative MD links", report.broken_md_links),
+        ("Broken relative HTML links", report.broken_html_links),
+        ("External HTML resources", report.external_html_resources),
     ):
         if items:
             print(f"\n[FAIL] {heading}:")

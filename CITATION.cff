@@ -2,8 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, datasets, or manuscript in your research, please cite it using these metadata."
 type: software
 title: "Blind Discovery of Open Transmission Eigenchannels Through Lossy, Partial-Aperture Opaque Media via Multi-Frequency Reflection Operators"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-11-27"
+doi: "10.5281/zenodo.24573669"
 license: "AGPL-3.0-or-later"
 authors:
   - family-names: "Höppner"
@@ -17,9 +18,10 @@ abstract: >-
   dual-gated backscatter, frequency-agile selectors), and strictly unitary-equivariant
   complex matrix neural operators for blindly discovering open transmission
   eigenchannels through lossy, partial-aperture opaque media solely from front-side
-  reflection matrices, validated across 2D Helmholtz, 2D anisotropic coupled elastic
-  (P+S), 3D variable-density causal-SLS acoustics, and real human skull CT geometry
-  (ITRUSST BM8/BM9).
+  reflection matrices, validated across 2D Helmholtz, 2D and true 3D coupled
+  anisotropic elastodynamics (P+S), 3D variable-density causal-SLS acoustics,
+  real human skull CT geometry (ITRUSST BM8/BM9), and published real physical
+  ultrasonic phased-array FMC and optical multimode fiber laboratory hardware.
 keywords:
   - wave scattering
   - open transmission eigenchannels

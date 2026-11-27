@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "blind-eigenchannels"
-version = "1.0.0"
+version = "1.1.0"
 description = "Blind Discovery of Open Transmission Eigenchannels through Lossy, Partial-Aperture, Anisotropic Media from Reflection-Only Measurements"
 readme = "README.md"
 license = { text = "AGPL-3.0-or-later" }

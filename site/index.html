@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blind Open Eigenchannels — Finding Hidden Doorways Through Solid Walls Using Echoes Alone</title>
+<style>
+  :root {
+    /* Dark Foundry Palette (Hero & Accent Bands — cohesive with sister open-research site) */
+    --foundry-bg: #0b0f17;
+    --foundry-elev: #131a26;
+    --foundry-card: #172030;
+    --foundry-border: rgba(255, 255, 255, 0.11);
+    --foundry-ink: #f4f1ea;
+    --foundry-muted: #a6b0c3;
+
+    /* Warm Alabaster Editorial Palette */
+    --bg: #faf8f5;
+    --bg-warm: #f2ede4;
+    --surface: #ffffff;
+    --surface-subtle: #f6f2eb;
+    --ink: #161922;
+    --ink-soft: #3d4454;
+    --ink-muted: #666e80;
+    --border: #e3dcd0;
+    --border-strong: #cdc3b3;
+
+    /* Signal Accents */
+    --copper: #e06b24;
+    --copper-dark: #b64f12;
+    --copper-glow: #ff944d;
+    --copper-soft: rgba(224, 107, 36, 0.11);
+    --cobalt: #2563eb;
+    --cobalt-light: #60a5fa;
+    --cobalt-soft: rgba(37, 99, 235, 0.10);
+    --gold: #b88224;
+    --gold-light: #e7b552;
+    --gold-soft: rgba(184, 130, 36, 0.12);
+    --teal: #158066;
+    --teal-light: #34d399;
+    --teal-soft: rgba(21, 128, 102, 0.11);
+    --crimson: #c63729;
+    --crimson-light: #f87171;
+    --crimson-soft: rgba(198, 55, 41, 0.10);
+    --violet: #6d4aff;
+    --violet-soft: rgba(109, 74, 255, 0.10);
+
+    --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 2px 8px rgba(16, 20, 28, 0.05);
+    --shadow-md: 0 12px 32px rgba(16, 20, 28, 0.07);
+    --shadow-dark: 0 18px 48px rgba(0, 0, 0, 0.36);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--copper-dark); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: rgba(22, 25, 34, 0.06);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--ink);
+  }
+  .dark-band code, .hero code, .license-box code, .card-dark code, footer code {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffe2c6;
+  }
+  .dark-band a:not(.btn):not(.status-pill),
+  .license-box a:not(.btn),
+  .card-dark a:not(.btn) {
+    color: var(--copper-glow);
+  }
+  .license-box strong, .card-dark strong, footer strong {
+    color: #ffffff;
+  }
+  .license-box .eyebrow, .card-dark .eyebrow {
+    color: var(--copper-glow);
+  }
+  .license-box .eyebrow::before, .card-dark .eyebrow::before {
+    background: var(--copper-glow);
+  }
+  .license-box .tag-teal, .card-dark .tag-teal {
+    background: rgba(52, 211, 153, 0.16);
+    color: #6ee7b7;
+    border-color: rgba(52, 211, 153, 0.38);
+  }
+  .license-box .tag-gold, .card-dark .tag-gold {
+    background: rgba(231, 181, 82, 0.16);
+    color: #fde68a;
+    border-color: rgba(231, 181, 82, 0.38);
+  }
+  .license-box .tag-copper, .card-dark .tag-copper {
+    background: rgba(255, 148, 77, 0.16);
+    color: #fed7aa;
+    border-color: rgba(255, 148, 77, 0.38);
+  }
+  .license-box .tag-crimson, .card-dark .tag-crimson {
+    background: rgba(248, 113, 113, 0.16);
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.38);
+  }
+  .license-box .tag-cobalt, .card-dark .tag-cobalt {
+    background: rgba(96, 165, 250, 0.16);
+    color: #bfdbfe;
+    border-color: rgba(96, 165, 250, 0.38);
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===================================================================== */
+  /* STICKY TOP NAVIGATION                                                 */
+  /* ===================================================================== */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: rgba(11, 15, 23, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .topnav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--foundry-ink);
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.03rem;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, var(--copper-glow), var(--gold-light));
+    box-shadow: 0 0 12px rgba(224, 107, 36, 0.55);
+  }
+  .brand-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--teal-light);
+    border: 1px solid rgba(52, 211, 153, 0.30);
+    letter-spacing: 0.04em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--foundry-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+  }
+  .nav-cta {
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--copper), #c85414);
+    color: #ffffff !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(224, 107, 36, 0.35);
+    transition: transform 0.12s, box-shadow 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(224, 107, 36, 0.48);
+  }
+
+  /* ===================================================================== */
+  /* TYPOGRAPHY & SECTION BANDS                                            */
+  /* ===================================================================== */
+  section {
+    padding: 76px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section.dark-band {
+    background:
+      radial-gradient(820px 380px at 90% 8%, rgba(224, 107, 36, 0.12), transparent 65%),
+      radial-gradient(640px 340px at 8% 90%, rgba(37, 99, 235, 0.12), transparent 65%),
+      var(--foundry-bg);
+    color: var(--foundry-ink);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  section.warm-band {
+    background: var(--bg-warm);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--copper-dark);
+    margin-bottom: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--copper);
+    display: inline-block;
+  }
+  .dark-band .eyebrow, .hero .eyebrow { color: var(--copper-glow); }
+  .dark-band .eyebrow::before, .hero .eyebrow::before { background: var(--copper-glow); }
+
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    letter-spacing: -0.02em;
+    margin-top: 0;
+    color: var(--ink);
+  }
+  .dark-band h1, .dark-band h2, .dark-band h3, .dark-band h4,
+  .hero h1, .hero h2, .hero h3 {
+    color: var(--foundry-ink);
+  }
+  h1 {
+    font-size: clamp(2.15rem, 4.5vw, 3.55rem);
+    line-height: 1.09;
+    margin-bottom: 18px;
+  }
+  h2 {
+    font-size: clamp(1.68rem, 3.0vw, 2.4rem);
+    line-height: 1.18;
+    margin-bottom: 14px;
+  }
+  h3 {
+    font-size: 1.24rem;
+    line-height: 1.28;
+    margin-bottom: 8px;
+  }
+  .lead {
+    font-size: 1.11rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 820px;
+    margin: 0 0 28px;
+  }
+  .dark-band .lead, .hero .lead { color: var(--foundry-muted); }
+  p { margin: 0 0 14px; color: var(--ink-soft); }
+  .dark-band p, .hero p { color: var(--foundry-muted); }
+  strong { color: var(--ink); }
+  .dark-band strong, .hero strong { color: #ffffff; }
+
+  /* ===================================================================== */
+  /* HERO — DARK FOUNDRY                                                   */
+  /* ===================================================================== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 66px 0 64px;
+    background:
+      radial-gradient(950px 460px at 84% -6%, rgba(224, 107, 36, 0.22), transparent 62%),
+      radial-gradient(760px 420px at 8% 18%, rgba(37, 99, 235, 0.16), transparent 60%),
+      radial-gradient(600px 300px at 52% 105%, rgba(21, 128, 102, 0.15), transparent 60%),
+      linear-gradient(180deg, #0b0f17 0%, #111826 70%, #151e2e 100%);
+    color: var(--foundry-ink);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 2; }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: var(--mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: #e6dfd3;
+    text-decoration: none;
+  }
+  .status-pill.teal { border-color: rgba(52, 211, 153, 0.42); color: #a7f3d0; background: rgba(21, 128, 102, 0.16); }
+  .status-pill.gold { border-color: rgba(231, 181, 82, 0.42); color: #fde68a; background: rgba(184, 130, 36, 0.15); }
+  .status-pill.cobalt { border-color: rgba(96, 165, 250, 0.40); color: #bfdbfe; background: rgba(37, 99, 235, 0.15); }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    box-shadow: 0 0 10px var(--teal-light);
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1.18fr 0.96fr;
+    gap: 34px;
+    align-items: center;
+  }
+  @media (max-width: 960px) { .hero-layout { grid-template-columns: 1fr; } }
+
+  .hero-headline-accent {
+    background: linear-gradient(120deg, #ffd19e 0%, #ff944d 48%, #f3c46c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.14rem;
+    line-height: 1.62;
+    color: #cfd6e4;
+    margin: 0 0 24px;
+    max-width: 650px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 11px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.1s, box-shadow 0.16s, background 0.16s, border-color 0.16s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-copper {
+    background: linear-gradient(135deg, var(--copper), #c34d11);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(224, 107, 36, 0.34);
+  }
+  .btn-copper:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(224, 107, 36, 0.45); }
+  .btn-ghost-dark {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f4f1ea;
+  }
+  .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.34); }
+  .btn-outline-light {
+    background: var(--surface);
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+  .btn-outline-light:hover { border-color: var(--copper); color: var(--copper-dark); box-shadow: var(--shadow-sm); }
+
+  .hero-canvas-card {
+    background: rgba(15, 21, 33, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-dark);
+  }
+  .hero-canvas-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--foundry-muted);
+    margin-bottom: 10px;
+    padding: 0 4px;
+    gap: 8px;
+  }
+  .live-tag { color: var(--teal-light); font-weight: 700; }
+  .canvas-frame {
+    position: relative;
+    background: #090e18;
+    border-radius: 11px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  canvas { display: block; width: 100%; height: auto; }
+  .hero-canvas-foot {
+    margin-top: 9px;
+    font-size: 0.78rem;
+    color: var(--foundry-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 4px;
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 34px;
+  }
+  @media (max-width: 960px) { .metrics-strip { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); } }
+  .metric-box {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 13px;
+    padding: 15px 16px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .metric-box:hover { border-color: rgba(255, 148, 77, 0.42); background: rgba(255, 255, 255, 0.07); }
+  .metric-val {
+    font-family: var(--serif);
+    font-size: 1.56rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 5px;
+    color: #ffffff;
+  }
+  .metric-val.copper { color: var(--copper-glow); }
+  .metric-val.cobalt { color: var(--cobalt-light); }
+  .metric-val.gold { color: var(--gold-light); }
+  .metric-val.teal { color: var(--teal-light); }
+  .metric-val.rose { color: #fb923c; }
+  .metric-label { font-size: 0.79rem; line-height: 1.38; color: var(--foundry-muted); }
+
+  /* ===================================================================== */
+  /* CARDS, GRIDS, PILLS                                                   */
+  /* ===================================================================== */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .card-dark {
+    background: var(--foundry-card);
+    border: 1px solid var(--foundry-border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-dark);
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  @media (max-width: 980px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 680px) { .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tag-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid rgba(21,128,102,0.28); }
+  .tag-crimson { background: var(--crimson-soft); color: var(--crimson); border: 1px solid rgba(198,55,41,0.28); }
+  .tag-copper { background: var(--copper-soft); color: var(--copper-dark); border: 1px solid rgba(224,107,36,0.28); }
+  .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt); border: 1px solid rgba(37,99,235,0.28); }
+  .tag-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(184,130,36,0.30); }
+  .dark-band .tag-teal { background: rgba(52,211,153,0.14); color: #6ee7b7; border-color: rgba(52,211,153,0.34); }
+  .dark-band .tag-crimson { background: rgba(248,113,113,0.14); color: #fca5a5; border-color: rgba(248,113,113,0.34); }
+  .dark-band .tag-gold { background: rgba(231,181,82,0.15); color: #fde68a; border-color: rgba(231,181,82,0.34); }
+  .dark-band .tag-copper { background: rgba(255,148,77,0.15); color: #fed7aa; border-color: rgba(255,148,77,0.34); }
+
+  /* ELI12 SVG diagram frames */
+  .eli-svg-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 14px;
+  }
+  .eli-svg-box svg { width: 100%; height: auto; display: block; }
+
+  .callout-box {
+    margin-top: 22px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(224, 107, 36, 0.08), rgba(184, 130, 36, 0.07));
+    border: 1px solid rgba(224, 107, 36, 0.25);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .callout-icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--copper);
+    color: #fff;
+    font-family: var(--mono);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+
+  /* ===================================================================== */
+  /* SECTION 2: INTERACTIVE WAVE SANDBOX                                   */
+  /* ===================================================================== */
+  .sandbox-grid {
+    display: grid;
+    grid-template-columns: 1.48fr 0.92fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .sandbox-grid { grid-template-columns: 1fr; } }
+
+  .sandbox-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ctrl-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--foundry-muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .seg-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .seg-btn {
+    flex: 1 1 auto;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #d7dfed;
+    font-family: var(--sans);
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 9px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.14s;
+    text-align: center;
+  }
+  .seg-btn:hover { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.28); }
+  .seg-btn.active-mode-wm { background: rgba(21, 128, 102, 0.26); border-color: var(--teal-light); color: #ecfdf5; box-shadow: 0 0 14px rgba(52, 211, 153, 0.22); }
+  .seg-btn.active-mode-minr { background: rgba(198, 55, 41, 0.28); border-color: var(--crimson-light); color: #fef2f2; box-shadow: 0 0 14px rgba(248, 113, 113, 0.22); }
+  .seg-btn.active-mode-rand { background: rgba(184, 130, 36, 0.24); border-color: var(--gold-light); color: #fefce8; }
+  .seg-btn.active-preset { background: rgba(224, 107, 36, 0.24); border-color: var(--copper-glow); color: #fff7ed; }
+
+  .gauge-card {
+    background: rgba(9, 14, 24, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 11px;
+    padding: 13px 15px;
+  }
+  .gauge-row { margin-bottom: 11px; }
+  .gauge-row:last-child { margin-bottom: 0; }
+  .gauge-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.83rem;
+    margin-bottom: 5px;
+  }
+  .gauge-num { font-family: var(--mono); font-weight: 700; font-size: 0.9rem; }
+  .gauge-track {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .gauge-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.22s ease;
+  }
+  .sandbox-hint {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: #93c5fd;
+    background: rgba(37, 99, 235, 0.14);
+    border: 1px solid rgba(96, 165, 250, 0.30);
+    border-radius: 9px;
+    padding: 9px 12px;
+  }
+  .sandbox-explain {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  /* ===================================================================== */
+  /* COMPARISON TABLE                                                      */
+  /* ===================================================================== */
+  .tbl-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.91rem;
+  }
+  th {
+    text-align: left;
+    padding: 13px 15px;
+    background: var(--surface-subtle);
+    border-bottom: 2px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--ink-soft);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.row-highlight td {
+    background: linear-gradient(90deg, rgba(21, 128, 102, 0.08), rgba(224, 107, 36, 0.06));
+    color: var(--ink);
+  }
+  .chk-yes { color: var(--teal); font-weight: 700; font-family: var(--mono); }
+  .chk-no { color: var(--crimson); font-weight: 700; font-family: var(--mono); }
+  .chk-part { color: var(--gold); font-weight: 700; font-family: var(--mono); }
+
+  /* ===================================================================== */
+  /* SECTION 4: BREAKTHROUGH GALLERY TABS                                  */
+  /* ===================================================================== */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-btn:hover { border-color: var(--copper); color: var(--copper-dark); }
+  .tab-btn.active {
+    background: var(--foundry-bg);
+    border-color: var(--foundry-bg);
+    color: var(--foundry-ink);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 820px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+  .stat-tile {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 15px;
+  }
+  .stat-tile .sv {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .stat-tile .sv.teal { color: var(--teal); }
+  .stat-tile .sv.copper { color: var(--copper-dark); }
+  .stat-tile .sv.cobalt { color: var(--cobalt); }
+  .stat-tile .sl { font-size: 0.79rem; color: var(--ink-muted); margin-top: 4px; line-height: 1.35; }
+
+  .fig-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .fig-card:hover { transform: translateY(-2px); border-color: var(--copper); box-shadow: var(--shadow-md); }
+  .fig-card img { width: 100%; height: auto; display: block; background: #ffffff; }
+  .fig-cap {
+    padding: 12px 16px;
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .fig-cap span.zoom-hint { font-family: var(--mono); font-size: 0.72rem; color: var(--copper-dark); white-space: nowrap; }
+
+  /* Lightbox modal */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 11, 18, 0.90);
+    z-index: 400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    background: var(--foundry-elev);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    max-width: 94vw;
+    max-height: 92vh;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lightbox-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    color: var(--foundry-ink);
+    font-size: 0.9rem;
+  }
+  .lightbox-inner img {
+    max-width: 89vw;
+    max-height: 79vh;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+  }
+
+  /* ===================================================================== */
+  /* LIMITS & IMPACT CARDS                                                 */
+  /* ===================================================================== */
+  .limit-card {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 13px;
+    padding: 20px 22px;
+  }
+  .limit-card h3 { font-size: 1.12rem; margin: 8px 0 8px; }
+  .limit-card p { font-size: 0.91rem; margin-bottom: 0; }
+
+  .license-box {
+    margin-top: 28px;
+    background: var(--foundry-bg);
+    color: var(--foundry-ink);
+    border-radius: 16px;
+    padding: 28px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: var(--shadow-dark);
+  }
+  .license-box h3 { color: var(--foundry-ink); margin-bottom: 8px; }
+  .license-box p { color: var(--foundry-muted); }
+  .license-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 16px;
+  }
+  @media (max-width: 760px) { .license-grid { grid-template-columns: 1fr; } }
+  .license-sub {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 11px;
+    padding: 16px 18px;
+  }
+
+  /* Footer */
+  footer {
+    background: #070a10;
+    color: var(--foundry-muted);
+    padding: 40px 0;
+    font-size: 0.86rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  footer a { color: var(--copper-glow); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!-- STICKY TOP NAVIGATION                                                 -->
+<!-- ===================================================================== -->
+<nav class="topnav" aria-label="Primary navigation">
+  <div class="topnav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Blind Open Eigenchannels</span>
+      <span class="brand-tag">v1.1.0 Live</span>
+    </a>
+    <div class="nav-links">
+      <a href="#eli12">How It Works</a>
+      <a href="#sandbox">Wave Sandbox</a>
+      <a href="#novelty">Why It's New</a>
+      <a href="#gallery">Verified Results</a>
+      <a href="#limits">Honest Limits</a>
+      <a href="#impact">Open Prior Art</a>
+      <a class="nav-cta" href="../paper/manuscript.pdf">Read Manuscript PDF &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================================================================== -->
+<!-- HERO BAND (DARK FOUNDRY)                                              -->
+<!-- ===================================================================== -->
+<header id="top" class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="badge-bar">
+      <a class="status-pill teal" href="https://doi.org/10.5281/zenodo.24573669" target="_blank" rel="noopener">
+        <span class="pulse-dot" aria-hidden="true"></span>v1.0.0 Published · Zenodo DOI 10.5281/zenodo.24573669
+      </a>
+      <span class="status-pill gold">v1.1.0 Live · Real Lab Ultrasound Hardware + True 3D Elastic (P+S)</span>
+      <span class="status-pill cobalt">Own Benchtop Rig Ordered Next (~&euro;20 Oak Piezo Plate)</span>
+      <span class="status-pill">AGPL-3.0 + CC0 / CC-BY Prior Art</span>
+    </div>
+
+    <div class="hero-layout">
+      <div>
+        <div class="eyebrow">Independent Open Wave-Physics Research</div>
+        <h1>Finding Hidden Doorways Through Solid Walls — <span class="hero-headline-accent">Using Echoes Alone.</span></h1>
+        <p class="hero-sub">
+          Send sound or light at a solid skull, ceramic mug, or thick steel weld, and almost all of it bounces back or gets absorbed.
+          Yet hidden inside the math of wave interference are <strong>open eigenchannels</strong>—secret wave patterns that slip straight through.
+          We prove when you can discover them <strong>blindly from front-side echoes alone</strong>, without a sensor behind the wall—and without falling into "black-hole" absorber traps.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-copper" href="../paper/manuscript.pdf">Read Manuscript PDF (27 pp.)</a>
+          <a class="btn btn-ghost-dark" href="../DEFENSIVE_DISCLOSURE.pdf">Defensive Prior-Art PDF</a>
+          <a class="btn btn-ghost-dark" href="https://doi.org/10.5281/zenodo.24573669" target="_blank" rel="noopener">Zenodo DOI</a>
+          <a class="btn btn-ghost-dark" href="https://github.com/j-hoeppner/research-blind-eigenchannels" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+        <p style="font-size:0.83rem;margin-bottom:0;">
+          <strong>Honest framing:</strong> <code>v1.0.0</code> established our proofs &amp; 5 full-wave simulation tiers. <strong><code>v1.1.0</code> now adds zero-shot verification on third-party published real ultrasonic &amp; optical lab hardware</strong> (Bristol NDT FMC arrays &amp; Popoff MMF) plus <strong>true 3D coupled elastic (P+S) waves</strong>—while our <em>own</em> physical ~&euro;20 8-piezo oak plate benchtop rig is ordered next.
+        </p>
+      </div>
+
+      <div class="hero-canvas-card">
+        <div class="hero-canvas-header">
+          <span>LIVE COMPARISON &bull; FRONT-SIDE ECHOES ONLY</span>
+          <span class="live-tag">&bull; REAL-TIME WAVE DEMO</span>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="heroCanvas" width="520" height="310" aria-label="Animated comparison of Naive Min-R trapped in an absorber versus Blind Open Eigenchannel curving around to cross the wall"></canvas>
+        </div>
+        <div class="hero-canvas-foot">
+          <span><strong style="color:#f87171;">Top:</strong> Naive Min-R fooled by Black-Hole Sponge</span>
+          <span><strong style="color:#34d399;">Bottom:</strong> Blind <code>WM-29</code> curves around &amp; crosses</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-strip">
+      <div class="metric-box">
+        <div class="metric-val teal">94.9%</div>
+        <div class="metric-label"><strong>Real Lab Ultrasound Hardware</strong><br>Unmodified Bristol FMC (32-el, <strong>166&times;</strong> Min-R); <code>NE-11</code> 92.7% (16-el)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val copper">358&times;</div>
+        <div class="metric-label"><strong>3D Elastic P+S Real Skull CT</strong><br>82–86% pure 3D S-wave! Frozen <code>RawR-v2</code> 70–109% &amp; 358&times; echo vs Min-R</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val gold">2,119&times;</div>
+        <div class="metric-label"><strong>3D Stainless-304 Crack Echo</strong><br>120-grain Voronoi weld: 94.7% intact; 60% hidden crack 2,119&times; vs Min-R</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val cobalt">85.0%</div>
+        <div class="metric-label"><strong>Zero-Shot 4&times;4 &rarr; 8&times;8 Skull CT</strong><br>Peak 96.0% of hidden Oracle on ITRUSST BM8/BM9 (vs 0.5% Min-R)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val rose">0.00e+00</div>
+        <div class="metric-label"><strong>Exact Unitary Equivariance</strong><br>178-param neural <code>NE-11</code>; 199.2&times; BCH de-hybridization; 25.1&times; Mug Spoon</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================================================================== -->
+<!-- SECTION 1: EXPLAIN IT LIKE I'M 12                                     -->
+<!-- ===================================================================== -->
+<section id="eli12">
+  <div class="container">
+    <div class="eyebrow">Section 1 &bull; Explain It Like I'm 12</div>
+    <h2>The Echoing Hallway &amp; The Black-Hole Sponge</h2>
+    <p class="lead">
+      Imagine standing in front of a thick, foggy stone wall with a row of tiny speakers. You want to whisper a message to someone hidden on the far side—<strong>without walking around the wall to place a microphone there.</strong> All you can hear are the echoes bouncing back to your own side.
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="eli-svg-box">
+          <svg viewBox="0 0 320 150" role="img" aria-label="Illustration of an open eigenchannel weaving constructively through scatterers">
+            <rect width="320" height="150" rx="8" fill="#0f172a"/>
+            <rect x="92" y="12" width="136" height="126" rx="6" fill="#1e293b" stroke="#334155"/>
+            <circle cx="132" cy="40" r="10" fill="#475569"/><circle cx="176" cy="54" r="11" fill="#475569"/>
+            <circle cx="144" cy="96" r="12" fill="#475569"/><circle cx="192" cy="108" r="10" fill="#475569"/>
+            <circle cx="122" cy="122" r="8" fill="#475569"/><circle cx="198" cy="28" r="9" fill="#475569"/>
+            <!-- Array dots -->
+            <g fill="#ff944d">
+              <circle cx="32" cy="30" r="4"/><circle cx="32" cy="52" r="4"/><circle cx="32" cy="74" r="4"/>
+              <circle cx="32" cy="96" r="4"/><circle cx="32" cy="118" r="4"/>
+            </g>
+            <!-- Open channel wave path -->
+            <path d="M 38 74 C 76 74, 102 68, 134 72 C 160 76, 166 80, 194 74 C 222 68, 250 74, 294 74" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" opacity="0.92"/>
+            <path d="M 38 52 C 74 58, 104 64, 136 72 C 166 78, 186 76, 224 74 C 254 72, 272 64, 294 60" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+            <path d="M 38 96 C 74 90, 104 82, 136 74 C 166 70, 186 72, 224 76 C 254 78, 272 86, 294 90" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+            <text x="16" y="142" fill="#94a3b8" font-family="monospace" font-size="10">SPEAKERS</text>
+            <text x="128" y="145" fill="#cbd5e1" font-family="monospace" font-size="10">SOLID MAZE</text>
+            <text x="242" y="142" fill="#34d399" font-family="monospace" font-size="10">THROUGH!</text>
+          </svg>
+        </div>
+        <span class="tag tag-teal">1. The Secret Chorus</span>
+        <h3 style="margin-top:10px;">What is an Open Eigenchannel?</h3>
+        <p>
+          Normally, sound hits a wall of grains, pores, or bone and scatters randomly—almost none makes it through.
+          But if your speakers fire with <strong>just the right timing and loudness</strong>, the thousands of tiny internal bounces cancel out backward and reinforce forward—creating a hidden "open doorway" through solid matter.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="eli-svg-box">
+          <svg viewBox="0 0 320 150" role="img" aria-label="Illustration of Trap A Black-Hole Sponge and Trap B Side Leakage">
+            <rect width="320" height="150" rx="8" fill="#0f172a"/>
+            <rect x="92" y="14" width="136" height="122" rx="6" fill="#1e293b" stroke="#334155"/>
+            <!-- Black hole sponge -->
+            <ellipse cx="152" cy="56" rx="28" ry="20" fill="#7f1d1d" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="152" y="59" text-anchor="middle" fill="#fecaca" font-family="monospace" font-size="9" font-weight="bold">SPONGE</text>
+            <!-- Speakers -->
+            <g fill="#ff944d">
+              <circle cx="32" cy="36" r="4"/><circle cx="32" cy="60" r="4"/><circle cx="32" cy="84" r="4"/><circle cx="32" cy="108" r="4"/>
+            </g>
+            <!-- Trap A beam -->
+            <path d="M 38 60 Q 95 56, 146 56" fill="none" stroke="#f87171" stroke-width="4.5" stroke-linecap="round"/>
+            <text x="148" y="31" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="9">TRAP A: 96% EATEN</text>
+            <!-- Trap B side leakage -->
+            <path d="M 38 108 Q 100 120, 152 146" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 3"/>
+            <text x="208" y="130" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="9">TRAP B: SIDE LEAK</text>
+            <text x="268" y="78" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="10">0% REACHES</text>
+          </svg>
+        </div>
+        <span class="tag tag-crimson">2. The Fatal Illusion</span>
+        <h3 style="margin-top:10px;">Why "Minimize Echo" Fails</h3>
+        <p>
+          In a magic lossless wall, "no echo coming back" means "your wave went straight through."
+          In the real world, <strong>two traps ruin that rule</strong>: a hidden <strong>Black-Hole Sponge</strong> (absorbing pocket) eats 96% of your wave and sends back zero echo too—so naive echo-minimizers blast straight into the sponge! Or with a small array, waves simply <strong>leak sideways</strong> off the edges.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="eli-svg-box">
+          <svg viewBox="0 0 320 150" role="img" aria-label="Illustration of multi-frequency pitch sweep separating open doorway from black hole">
+            <rect width="320" height="150" rx="8" fill="#0f172a"/>
+            <!-- Mini spectrum axes -->
+            <line x1="36" y1="118" x2="296" y2="118" stroke="#475569" stroke-width="1.5"/>
+            <line x1="36" y1="22" x2="36" y2="118" stroke="#475569" stroke-width="1.5"/>
+            <line x1="166" y1="24" x2="166" y2="118" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="166" y="133" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="10">target pitch f0</text>
+            <!-- Open doorway curve: bright off-freq, dips at f0 -->
+            <path d="M 42 42 Q 100 38, 134 56 Q 154 78, 166 104 Q 178 78, 198 56 Q 232 38, 290 44" fill="none" stroke="#34d399" stroke-width="3.2"/>
+            <text x="234" y="34" fill="#6ee7b7" font-family="monospace" font-size="9.5" font-weight="bold">OPEN DOORWAY</text>
+            <!-- Black hole curve: flat silent everywhere -->
+            <path d="M 42 110 L 290 110" fill="none" stroke="#f87171" stroke-width="3" stroke-dasharray="6 3"/>
+            <text x="225" y="102" fill="#fca5a5" font-family="monospace" font-size="9.5" font-weight="bold">BLACK-HOLE SPONGE</text>
+            <text x="14" y="74" fill="#94a3b8" font-family="monospace" font-size="9" transform="rotate(-90 14 74)">ECHO</text>
+          </svg>
+        </div>
+        <span class="tag tag-copper">3. The Multi-Pitch Trick</span>
+        <h3 style="margin-top:10px;">Listening Across Frequencies</h3>
+        <p>
+          Try humming a few slightly higher and lower notes!
+          A <strong>black-hole sponge</strong> stays dead silent at <em>every</em> pitch.
+          A real <strong>open doorway</strong> only opens cleanly at a sweet-spot pitch—at nearby pitches, echoes from deep inside the wall still sparkle back! That spectral fingerprint lets us spot and steer around hidden absorbers blindly.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-icon">!</div>
+      <div>
+        <strong>The Counter-Intuitive Secret Discovered in Our Math:</strong>
+        True optimal open channels almost <em>never</em> have zero reflection! Across our locked benchmarks, the hidden Oracle willingly accepts <strong>5%–9% front-side reflection</strong> if doing so avoids 40%–95% absorption inside a black-hole pocket. That is why our Lie–Trotter operator (<code>WM-29</code>) and equivariant neural networks (<code>NE-11</code>, <code>RawR-v2</code>) beat every single-frequency reflection minimizer by <strong>2&times; to 27&times;</strong>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SECTION 2: INTERACTIVE LIVE HTML5 CANVAS WAVE SANDBOX                 -->
+<!-- ===================================================================== -->
+<section id="sandbox" class="dark-band">
+  <div class="container">
+    <div class="eyebrow">Section 2 &bull; Interactive Live Wave Sandbox</div>
+    <h2>Drag the Hidden Black-Hole Sponge &amp; Watch the Waves React</h2>
+    <p class="lead">
+      Grab the pulsing crimson <strong>Black-Hole Absorber</strong> inside the solid barrier and slide it up or down. Compare how <strong>Naive Min-R</strong> chases the sponge straight to its doom, while our blind multi-frequency operator (<strong>WM-29</strong>) detects the dark zone from front-side echoes alone and curves energy around it to hit the hidden target behind the wall.
+    </p>
+
+    <div class="sandbox-grid">
+      <div class="card-dark" style="padding:16px;">
+        <div class="hero-canvas-header" style="margin-bottom:10px;">
+          <span id="sbHeaderLeft">PRESET: HUMAN SKULL BONE (500 kHz)</span>
+          <span class="live-tag" id="sbHeaderRight">MODE: BLIND OPEN EIGENCHANNEL (WM-29)</span>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="sandboxCanvas" width="700" height="400" style="cursor:grab;touch-action:none;" aria-label="Interactive 2D wave sandbox where you can drag a hidden absorber sponge inside a wall"></canvas>
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:0.74rem;color:var(--foundry-muted);">
+          <span>Front Array (Echoes Only) &rarr; Opaque Wall &rarr; Hidden Back Side</span>
+          <span id="sbSpongeReadout">Absorber Y-Position: 50%</span>
+        </div>
+      </div>
+
+      <div class="sandbox-controls">
+        <div class="sandbox-hint">
+          TIP: Drag the red <strong>BLACK HOLE</strong> vertically inside the wall (mouse or touch), then flip between <strong>Naive Min-R</strong> and <strong>WM-29</strong>!
+        </div>
+
+        <div>
+          <span class="ctrl-label">1. Wave Strategy (Front-Side Echoes Only)</span>
+          <div class="seg-group" id="modeGroup">
+            <button type="button" class="seg-btn" data-mode="minr">Naive Min-R<br><small style="opacity:.8;">(Trapped!)</small></button>
+            <button type="button" class="seg-btn" data-mode="rand">Random<br><small style="opacity:.8;">Wavefront</small></button>
+            <button type="button" class="seg-btn active-mode-wm" data-mode="wm">Blind WM-29<br><small style="opacity:.8;">(Curves Around!)</small></button>
+          </div>
+        </div>
+
+        <div>
+          <span class="ctrl-label">2. Physical Wall Preset (Anchored to Verified Benchmarks)</span>
+          <div class="seg-group" id="presetGroup">
+            <button type="button" class="seg-btn active-preset" data-preset="skull">Human Skull Bone</button>
+            <button type="button" class="seg-btn" data-preset="mug">Coffee Mug + Spoon</button>
+            <button type="button" class="seg-btn" data-preset="steel">Stainless-304 Weld</button>
+            <button type="button" class="seg-btn" data-preset="oak">Oak Wood Board</button>
+          </div>
+        </div>
+
+        <div class="gauge-card">
+          <span class="ctrl-label" style="margin-bottom:10px;">Live Energy Budget (Must Sum to 100%)</span>
+          <div class="gauge-row">
+            <div class="gauge-head">
+              <span>Energy Reaching Behind Wall</span>
+              <span class="gauge-num" id="gTransTxt" style="color:var(--teal-light);">68%</span>
+            </div>
+            <div class="gauge-track"><div class="gauge-fill" id="gTransBar" style="width:68%;background:linear-gradient(90deg,#158066,#34d399);"></div></div>
+          </div>
+          <div class="gauge-row">
+            <div class="gauge-head">
+              <span>Wasted in Black Hole / Absorption</span>
+              <span class="gauge-num" id="gAbsTxt" style="color:var(--crimson-light);">24%</span>
+            </div>
+            <div class="gauge-track"><div class="gauge-fill" id="gAbsBar" style="width:24%;background:linear-gradient(90deg,#b91c1c,#f87171);"></div></div>
+          </div>
+          <div class="gauge-row">
+            <div class="gauge-head">
+              <span>Echo Returning to Front</span>
+              <span class="gauge-num" id="gReflTxt" style="color:var(--copper-glow);">8%</span>
+            </div>
+            <div class="gauge-track"><div class="gauge-fill" id="gReflBar" style="width:8%;background:linear-gradient(90deg,#c2410c,#ff944d);"></div></div>
+          </div>
+        </div>
+
+        <div class="sandbox-explain" id="sbExplain">
+          <strong>Human Skull Bone + Blind WM-29:</strong> Multi-frequency Hankel &amp; confocal shadow sensing spots the silent diplo&euml;/sinus absorber from echoes alone and routes constructive interference around it—accepting a small ~8% front echo to achieve high intracranial transmission.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SECTION 3: WHY THIS IS REMARKABLY NEW                                 -->
+<!-- ===================================================================== -->
+<section id="novelty">
+  <div class="container">
+    <div class="eyebrow">Section 3 &bull; Why This Is Remarkably New</div>
+    <h2>What Nobody Achieved Before — And Where We Honestly Stand Today</h2>
+    <p class="lead">
+      For nearly two decades, wavefront-shaping physics had a painful split: either you placed a sensor <em>behind</em> the opaque barrier, or you relied on a bright embedded guide star, or you assumed the barrier was lossless. <strong>This work closes that gap with rigorous impossibility bounds and blind front-side operators—verified across 5 escalating full-wave physics simulations, with real lab matrices &amp; physical benchtop hardware next.</strong>
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Paradigm</th>
+            <th style="width:15%;">Front-Side Only?</th>
+            <th style="width:15%;">No Guide Star Needed?</th>
+            <th style="width:16%;">Survives Black-Hole Loss &amp; Side Leak?</th>
+            <th style="width:32%;">Core Limitation vs. Our Contribution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Transmission-Matrix Shaping</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">Vellekoop &amp; Mosk (2008); Popoff et al. (2010); Kim et al. (2012)</span></td>
+            <td><span class="chk-no">NO</span><br><small>Needs back sensor</small></td>
+            <td><span class="chk-yes">YES</span></td>
+            <td><span class="chk-yes">YES</span></td>
+            <td>Requires measuring the transmission matrix <code>T</code> with a detector physically behind the barrier—impossible in noninvasive brain imaging, sealed welds, or closed walls.</td>
+          </tr>
+          <tr>
+            <td><strong>Reflection Matrix Imaging / UMI</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">Fink, Aubry, Lambert, Badon, Choi (2015–2024)</span></td>
+            <td><span class="chk-yes">YES</span></td>
+            <td><span class="chk-part">PARTIAL</span><br><small>Targets bright scatterers</small></td>
+            <td><span class="chk-part">IMAGING ONLY</span></td>
+            <td>Brilliant at correcting aberrations onto bright internal reflectors, but does not construct global transmission-maximizing open eigenchannels around dark absorbing pockets.</td>
+          </tr>
+          <tr>
+            <td><strong>Lossless Min-R &amp; Wigner–Smith</strong><br><span style="font-size:0.8rem;color:var(--ink-muted);">Rotter, Ambichl, Bender, Horodynski (2017–2022)</span></td>
+            <td><span class="chk-yes">YES</span></td>
+            <td><span class="chk-yes">YES</span></td>
+            <td><span class="chk-no">NO</span><br><small>Collapses to 0.5%–16%</small></td>
+            <td>Relies on unitarity <code>R&dagger;R + T&dagger;T = I</code>. Under localized CPA loss (Trap A) or partial aperture (Trap B), naive <code>min ||Ru||</code> gets captured by absorbers or side leakage.</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>This Work (<code>WM-29</code>, <code>NE-11</code>, <code>RawR-v2</code>)</strong><br><span style="font-size:0.8rem;color:var(--teal);">v1.0.0 Live · v1.1.0 In Progress (2026)</span></td>
+            <td><span class="chk-yes">YES</span><br><small><code>R_A(&omega;)</code> only</small></td>
+            <td><span class="chk-yes">YES</span><br><small>100% blind</small></td>
+            <td><span class="chk-yes">YES</span><br><small>6/6 &amp; 24/24 Null PASS</small></td>
+            <td><strong>Proves exact 1-port vs. multi-port identifiability (Theorems 1–3)</strong>, introduces Lie–Trotter Kraus de-hybridization &amp; port-agnostic unitary-equivariant neural operators (<code>4&times;4 &rarr; 8&times;8</code> zero-shot), and passes brutal anti-overfitting tests across 5 full-wave simulation tiers. <em>Physical lab matrices &amp; benchtop hardware next.</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SECTION 4: VERIFIED BREAKTHROUGH GALLERY (INTERACTIVE TABS)           -->
+<!-- ===================================================================== -->
+<section id="gallery" class="warm-band">
+  <div class="container">
+    <div class="eyebrow">Section 4 &bull; Verified Simulation Breakthrough Gallery</div>
+    <h2>Escalating Full-Wave Proof — From Exact Math to Real Human Skull CTs</h2>
+    <p class="lead">
+      Every chart and metric below comes directly from frozen JSON logs in <code>paper/data/</code> and reproducible scripts in this repository. Every blind selector uses <strong>zero regime flags</strong>, faces <strong>100&times; amplitude-preserving phase-shuffled nulls</strong>, and includes an explicit <strong>Control C observability gate</strong>. Click any figure to zoom.
+    </p>
+
+    <div class="tab-bar" role="tablist" aria-label="Benchmark categories">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-ct">1. Real Human Skull CT</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-mat">2. Everyday Real Materials</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-math">3. Exact Math &amp; 2D/3D Fortress</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-v11">4. v1.1.0: 3D Elastic P+S &amp; Real Lab Hardware</button>
+    </div>
+
+    <!-- TAB 1: REAL HUMAN SKULL CT -->
+    <div id="tab-ct" class="tab-panel active">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <span class="tag tag-teal">Strict Zero-Shot &bull; Zero Retraining</span>
+            <h3 style="margin:8px 0 4px;">Official ITRUSST Real Human Skull CT (<code>BM8</code> &amp; <code>BM9</code>, 500 kHz)</h3>
+          </div>
+          <span style="font-family:var(--mono);font-size:0.78rem;color:var(--ink-muted);">Zenodo 10.5281/zenodo.6020543 &bull; Reciprocity 1.63e-6</span>
+        </div>
+        <p>
+          We downloaded authentic open-access human skull CT masks (<code>skull_mask_bm8</code> &amp; <code>bm9</code>, 45.9M–46.3M bone voxels, <code>5.2–8.3 mm</code> bone thickness) and evaluated our <strong>already-frozen</strong> <code>RawR-v2</code> weights (3,921 params, trained only on <code>4&times;4</code> synthetic walls—<strong>never</strong> shown a real human CT!) alongside analytic <code>WM24-FA</code> under full Sim-to-Real electronics (<code>22 dB</code> SNR, <code>-28 dB</code> crosstalk, 12-bit ADC, TX/RX blanking, piezo bandpass, &plusmn;5%/4&deg; calibration drift).
+        </p>
+
+        <div class="stat-row">
+          <div class="stat-tile">
+            <div class="sv teal">85.0%</div>
+            <div class="sl"><strong>Zero-Shot 4&times;4 &rarr; 8&times;8 (64-Port)</strong><br><code>WM24-FA</code> (peak <strong>96.0%</strong>); frozen <code>RawR-v2</code> hits <strong>73.0%</strong> vs <strong>0.5%</strong> Min-R</div>
+          </div>
+          <div class="stat-tile">
+            <div class="sv copper">369.2&times;</div>
+            <div class="sl"><strong>Intracranial Target Echo SNR</strong><br>Conformal <code>RawR-v2 FA</code> behind real skull CT vs Min-R (<strong>10.97&times;</strong> Random)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="sv cobalt">-0.8 pts</div>
+            <div class="sl"><strong>Dead-Element + 6% BW Resilience</strong><br>Conformal <code>RawR-v2 FA</code> drops just 64.2%&rarr;63.5% (CW 66.9%&rarr;65.7%) with 2 dead ports</div>
+          </div>
+          <div class="stat-tile">
+            <div class="sv">24 / 24</div>
+            <div class="sl"><strong>100&times; Phase-Shuffled Null Pass</strong><br>100% pass across Flat 4&times;4, Conformal 4&times;4, Dead-2+6%BW, and 8&times;8 64-Port CT</div>
+          </div>
+        </div>
+
+        <div class="fig-card" data-zoom="../paper/figures/colab_real_skull_results.png" data-caption="Phase 5 Strict Zero-Shot Validation on Authentic ITRUSST Human Skull CT (BM8 &amp; BM9): Flat 4x4 vs Conformal 4x4 vs Zero-Shot 8x8 64-Port + Intracranial M4 Target Echo.">
+          <img src="../paper/figures/colab_real_skull_results.png" alt="Real ITRUSST human skull CT cross-sections, wavefields, Flat vs Conformal vs 8x8 scorecard, and M4 intracranial target echo SNR" loading="lazy">
+          <div class="fig-cap">
+            <span><strong>Figure:</strong> Authentic ITRUSST human skull CT windows (<code>BM8/BM9</code>), Flat vs. Conformal 4&times;4 vs. Zero-Shot 8&times;8 (64-port) performance, and behind-skull M4 echo gain.</span>
+            <span class="zoom-hint">Click to zoom &nearr;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: EVERYDAY REAL MATERIALS (ALCHEMIST 3D BRIDGE) -->
+    <div id="tab-mat" class="tab-panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <span class="tag tag-copper">Coupled Anisotropic Elastic P+S Waves</span>
+            <h3 style="margin:8px 0 4px;">Everyday Real Materials (<code>Alchemist 3D</code> Material-Card Bridge)</h3>
+          </div>
+          <span style="font-family:var(--mono);font-size:0.78rem;color:var(--ink-muted);">Betti-Rayleigh Reciprocity 1.2e-7 &ndash; 3.5e-7 &bull; Zero Elastic Retuning</span>
+        </div>
+        <p>
+          To test real anisotropic solids with full coupled compressional (P) and shear (S) waves, we loaded calibrated mechanical tensors directly from our open <code>Alchemist 3D</code> material-card library and ran our frozen 2D blind operators <strong>zero-shot</strong> across four wildly different physical materials—including a real measured <code>D=90 mm, t=4.0 mm</code> handmade ceramic coffee mug with a hidden stainless-steel spoon inside!
+        </p>
+
+        <div class="stat-row">
+          <div class="stat-tile">
+            <div class="sv teal">68.0%</div>
+            <div class="sl"><strong>Orthotropic Oak Wood (420 kHz)</strong><br><code>WM-29</code> vs 33.5% Min-R (FAIL null) &amp; 38.5% Random</div>
+          </div>
+          <div class="stat-tile">
+            <div class="sv cobalt">66.8%</div>
+            <div class="sl"><strong>Z-Layer PLA-FDM (350 kHz)</strong><br><code>NE-11</code> vs 16.0% Min-R (70.4% shear wave energy!)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="sv copper">83.5% &bull; 25.1&times;</div>
+            <div class="sl"><strong>Ceramic Coffee Mug (650 kHz)</strong><br><code>NE-11</code> vs 17.8% Min-R; <strong>25.1&times;</strong> Hidden SS304 Spoon Echo (7.33&times; Rand)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="sv" style="color:var(--gold);">91.1%</div>
+            <div class="sl"><strong>Stainless-304 Steel Weld (2.2 MHz)</strong><br><code>WM-29</code> across 68 Voronoi grains (Zener <code>A=3.761</code>) vs 47.9% Min-R</div>
+          </div>
+        </div>
+
+        <div class="fig-card" data-zoom="../paper/figures/alchemist_materials_bridge.png" data-caption="Alchemist 3D Material-Card Bridge Benchmark: Coupled 2D Anisotropic Elastic (P+S) Wavefields across Oak Wood, PLA-FDM, Ceramic Coffee Mug + Hidden Spoon, and Voronoi Stainless-304 Steel Weld.">
+          <img src="../paper/figures/alchemist_materials_bridge.png" alt="Four-material anisotropic elastic wavefield benchmark: Oak Wood, PLA-FDM, Ceramic Coffee Mug with hidden spoon, and Stainless-304 Steel Weld" loading="lazy">
+          <div class="fig-cap">
+            <span><strong>Figure:</strong> Full-wave coupled elastic (P+S) fields &amp; zero-shot scorecards for Oak Wood, PLA-FDM, real Ceramic Coffee Mug + Hidden Spoon, and Voronoi Stainless-304 Steel Weld.</span>
+            <span class="zoom-hint">Click to zoom &nearr;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXACT MATH & 2D/3D FORTRESS -->
+    <div id="tab-math" class="tab-panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <span class="tag tag-cobalt">Machine-Verified Proofs + Anti-Overfitting Fortress</span>
+            <h3 style="margin:8px 0 4px;">Theorems 1–3, 2D Anti-Inverse-Crime Fortress &amp; 3D Variable-Density + Causal SLS</h3>
+          </div>
+          <span style="font-family:var(--mono);font-size:0.78rem;color:var(--ink-muted);">792 3D Walls &bull; 30/30 Null Gates &bull; Equivariance 0.00e+00</span>
+        </div>
+        <p>
+          Our mathematical core establishes exact sub-unitary energy conservation (<strong>Theorem 1</strong>, residual <code>7.09e-15</code>), exact 1-port impossibility vs. multi-port Causal Block-Hankel observability (<strong>Theorem 2</strong>, <code>2.95&times;10&sup1;&sup2;</code> corridor/pocket ratio), and exponential BCH pocket de-hybridization for our Lie–Trotter Kraus channel (<strong>Theorem 3</strong>, <strong>199.2&times; tighter</strong> suppression than additive penalties). In 3D variable-density + causal SLS acoustic simulations with full electronics <em>St&ouml;rfaktoren</em>, end-to-end frequency-agile <code>RawR-v2</code> hits <strong>78.4%</strong> held-out, <strong>71.6%</strong> OOD curved skull (<strong>78.4%</strong> harsh), and <strong>2,567&times;</strong> behind-skull target echo over <code>Min-R</code>.
+        </p>
+
+        <div class="stat-row">
+          <div class="stat-tile">
+            <div class="sv teal">199.2&times;</div>
+            <div class="sl"><strong>Theorem 3 BCH Suppression</strong><br>Exponential <code>O(e^-lp)</code> Lie–Trotter de-hybridization vs polynomial additive penalty</div>
+          </div>
+          <div class="stat-tile">
+            <div class="sv cobalt">0.00e+00</div>
+            <div class="sl"><strong>Exact Unitary Equivariance</strong><br>178-param <code>NE-11</code> independently rediscovers dual-gate black-hole law (0 masks)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="sv copper">2,567&times;</div>
+            <div class="sl"><strong>3D Behind-Skull Target Echo</strong><br><code>RawR-v2 FA</code> vs 3D Min-R (<strong>38.9&times;</strong> Random) in variable-density causal SLS</div>
+          </div>
+          <div class="stat-tile">
+            <div class="sv">74.0%</div>
+            <div class="sl"><strong>2D Elastic P+S Skull (Zero-Shot)</strong><br><code>NE-11</code> survives 54.5% pure S-wave conversion (<strong>2.96&times;</strong> Min-R)</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="fig-card" data-zoom="../paper/figures/colab_3d_realistic_results.png" data-caption="Phase 4 Flagship 3D Variable-Density + Causal SLS Benchmark (792 walls, full electronics Stoerfaktoren, Zero-Shot 4x4->8x8 scaling, and 2,567x M4 target echo gain).">
+            <img src="../paper/figures/colab_3d_realistic_results.png" alt="3D variable-density causal SLS benchmark results and zero-shot 4x4 to 8x8 scaling" loading="lazy">
+            <div class="fig-cap"><span><strong>3D Variable-Density + Causal SLS (792 Walls)</strong></span><span class="zoom-hint">Zoom &nearr;</span></div>
+          </div>
+          <div class="fig-card" data-zoom="../paper/figures/ar_neural_best.png" data-caption="Physics-Equivariant Neural Detector (NE-11, 178 params, zero handcrafted masks): Training vs DEV, learned dual-gate boundary, and exact unitary equivariance.">
+            <img src="../paper/figures/ar_neural_best.png" alt="NE-11 178-parameter unitary-equivariant neural operator diagnostics and learned dual-gate physics" loading="lazy">
+            <div class="fig-cap"><span><strong><code>NE-11</code> 178-Param Equivariant Neural Law</strong></span><span class="zoom-hint">Zoom &nearr;</span></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="fig-card" data-zoom="../paper/figures/m2_trap_a_cpa.png" data-caption="Trap A Proof (Coherent Perfect Absorption): Naive Min-R collapses into 95.8% absorption (tau=4.2%) while the hidden Oracle achieves 40.3% transmission.">
+            <img src="../paper/figures/m2_trap_a_cpa.png" alt="Trap A Coherent Perfect Absorption proof showing Naive Min-R collapse" loading="lazy">
+            <div class="fig-cap"><span><strong>Trap A: Black-Hole CPA Proof</strong></span><span class="zoom-hint">Zoom &nearr;</span></div>
+          </div>
+          <div class="fig-card" data-zoom="../paper/figures/m2_trap_b_leakage.png" data-caption="Trap B Proof (Partial-Aperture Side Leakage): With a 16-element finite array, Naive Min-R steers 63% of energy sideways off-aperture (tau=5.6% vs Oracle 21.7%).">
+            <img src="../paper/figures/m2_trap_b_leakage.png" alt="Trap B Partial-Aperture Side Leakage proof" loading="lazy">
+            <div class="fig-cap"><span><strong>Trap B: Side Leakage Proof</strong></span><span class="zoom-hint">Zoom &nearr;</span></div>
+          </div>
+          <div class="fig-card" data-zoom="../paper/figures/elastic_2d_ps.png" data-caption="2D Coupled Elastic (P+S) Skull Survival &amp; Falsification: Zero-shot survival at 54.5% pure S-wave energy plus exact Regime E1 convex sign-inversion boundary.">
+            <img src="../paper/figures/elastic_2d_ps.png" alt="2D coupled elastic P+S shear-wave skull survival and Regime E1 falsification" loading="lazy">
+            <div class="fig-cap"><span><strong>2D Elastic P+S Survival &amp; E1 Limit</strong></span><span class="zoom-hint">Zoom &nearr;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: v1.1.0 FRONTIER — VERIFIED 3D ELASTIC P+S & REAL LAB HARDWARE -->
+    <div id="tab-v11" class="tab-panel">
+      <div class="grid-2" style="gap:22px;">
+        <!-- CARD A: REAL PHYSICAL LAB HARDWARE -->
+        <div class="card">
+          <span class="tag tag-teal">Card A &bull; Third-Party Published Real Lab Hardware (Zero Retuning)</span>
+          <h3 style="margin:10px 0 8px;">Real Physical Ultrasonic Phased-Array &amp; Optical Hardware</h3>
+          <p style="font-size:0.92rem;">
+            We ran our exact frozen <code>v1.0.0</code> operators—with <strong>zero retraining or parameter retuning</strong>—on openly published real laboratory matrices (University of Bristol NDT Lab Imasonic <code>64&times;64</code> FMC arrays with real <code>7.4%</code> reciprocity error &amp; <code>18.4 dB</code> SNR, plus <code>Popoff PRX 2021</code> optical multimode fibers):
+          </p>
+          <ul style="margin:0 0 14px;padding-left:19px;font-size:0.89rem;color:var(--ink-soft);">
+            <li><strong>100% Unmodified Ultrasonic FMC (Al + NLOS SDH):</strong> <code>Naive Min-R</code> collapses to <strong>4.3%</strong> (16-el) and <strong>0.6%</strong> (32-el), while frozen <strong><code>NE-11</code></strong> (178p, trained only on synthetic 2D Helmholtz!) hits <strong>92.7%</strong>, <strong><code>SP-14</code></strong> hits <strong>94.9% (166&times; Min-R!)</strong>, and <strong><code>WM-29</code></strong> hits <strong>91.7%</strong>—crushing the 100&times; Phase-Shuffled Null.</li>
+            <li><strong>Strict Causal Time Split (Water-Immersion Al + Notch, 4.75 MHz):</strong> Front wall echo input only &rarr; held-out back-wall+notch echo: <strong><code>WM-29 = 33.7%</code></strong> vs <code>Min-R = 13.7%</code> (fails Null <code>17.1%</code>).</li>
+            <li><strong>Real-Hardware Trap-A Viscoelastic Pad (4/4 arrays):</strong> <code>Naive Min-R</code> dumps <strong>93.4–98.6%</strong> into the absorber pad; frozen <strong><code>WM-29</code> avoids 98.1–99.9%</strong> of the pad!</li>
+            <li><strong>Real Optical Multimode Fiber (<code>Popoff PRX 2021</code>, 110&times;110 TMs):</strong> Open eigenchannel retains <strong>93.8%</strong> of Oracle even after real bending decorrelates the matrix to <code>44.4%</code>.</li>
+            <li><strong>Honest Boundary (<code>contact_notch_aluminium.mat</code>):</strong> Clean homogeneous aluminum block backed by a flat air mirror (<code>eff_rank = 3.6/16</code>) confirms a scattering/impedance barrier is required.</li>
+          </ul>
+          <div class="fig-card" data-zoom="../paper/figures/real_lab_hardware_validation.png" data-caption="v1.1.0 Zero-Shot Validation on Real Physical Lab Hardware Matrices: Unmodified Ultrasonic Phased-Array FMC (NE-11 92.7%, SP-14 94.9% 166x Min-R), Strict Causal Water-Al Immersion, Viscoelastic Pad Trap A (98.1-99.9% avoidance), plus Optical MMF Bending &amp; Honest Contact-Mirror Boundary.">
+            <img src="../paper/figures/real_lab_hardware_validation.png" alt="Real physical ultrasonic phased-array FMC lab hardware validation and optical multimode fiber stability audit" loading="lazy">
+            <div class="fig-cap"><span><strong>Real Lab Ultrasound FMC &amp; Optical MMF Validation</strong></span><span class="zoom-hint">Zoom &nearr;</span></div>
+          </div>
+        </div>
+
+        <!-- CARD B: TRUE 3D COUPLED ELASTODYNAMICS (P+S) -->
+        <div class="card">
+          <span class="tag tag-copper">Card B &bull; True 3D Coupled Anisotropic Elastodynamics (P+S)</span>
+          <h3 style="margin:10px 0 8px;">3D Elastic Skull CT, 3D Steel Cracks &amp; Oak Piezo-Rig Twin</h3>
+          <p style="font-size:0.92rem;">
+            Upgrading our Colab NVIDIA L4 solver to full 9-component <strong>3D Virieux coupled elastodynamics (P+S+SV/SH)</strong> with exact fluid–solid interfaces (<code>3D reciprocity 1.08e-9 &ndash; 3.68e-7</code>) and testing exact frozen <code>v1.0.0</code> operators zero-shot:
+          </p>
+          <ul style="margin:0 0 14px;padding-left:19px;font-size:0.89rem;color:var(--ink-soft);">
+            <li><strong>3D Elastic Real Skull CT (<code>ITRUSST BM8/BM9</code>, native <code>0.25 mm</code>):</strong> Massive <strong>82.1–86.0%</strong> pure 3D S-wave energy (<strong>98.1%</strong> R-matrix change vs acoustic-only!). Honest finding: severe 3D elastic sign inversion breaks both <code>Min-R</code> (<code>0.3–1.1%</code>) <em>and</em> fixed-threshold analytics (<code>2.1–6.1%</code>), while <strong>frozen fluid-trained <code>RawR-v2</code> survives 4/4 zero-shot: 70.3–81.9% CW, 98.2–109.2% FA of <code>f0</code> Oracle, and 357.9&times; Min-R (12.7&times; Rand) intracranial echo!</strong></li>
+            <li><strong>3D Voronoi Stainless-304 Weld (120 grains, <code>A=3.761</code>) + Growing Subsurface Crack:</strong> Intact <strong>94.7%</strong> (<code>Min-R 0.12%</code>); hidden 30% crack <strong>1,779.5&times; Min-R</strong> (<code>WM-29</code>); hidden 60% deep crack <strong>2,118.9&times; Min-R</strong> (<code>RawR-FA</code>, <strong>24.5&times; Rand</strong>) with ZERO front-face breach!</li>
+            <li><strong>Own ~&euro;20 Oak 8-Piezo Desk-Rig Blueprint (Ordered Next):</strong> <code>150&times;150&times;4 mm</code> oak/birch board, <code>8&times; 12 mm</code> brass piezos at <strong><code>14 mm</code> pitch</strong>, <code>10–16 kHz</code>, Blu-Tack trap &rarr; predicted <strong><code>WM-29 = 63.8–66.0%</code></strong> vs <code>Min-R = 38.5%</code> even at <code>15 dB</code> cheap USB-audio noise!</li>
+          </ul>
+          <div class="fig-card" data-zoom="../paper/figures/colab_3d_elastic_v11.png" data-caption="v1.1.0 Flagship 3D Coupled Anisotropic Elastodynamics (9-component Virieux CUDA FDTD): 3D Elastic Real Human Skull CT (82-86% S-wave, RawR-v2 70-109%, 358x echo), 120-Grain 3D Voronoi Stainless-304 Weld + 3-Stage Hidden Crack Tracking (2,119x Min-R), and 3D Oak 8-Piezo Desk Rig Digital Twin.">
+            <img src="../paper/figures/colab_3d_elastic_v11.png" alt="v1.1.0 3D coupled elastodynamic results: 3D elastic human skull CT, 3D Voronoi stainless-304 weld with subsurface crack tracking, and 3D oak piezo-plate twin" loading="lazy">
+            <div class="fig-cap"><span><strong>3D Coupled Elastic P+S: Skull CT, SS-304 Cracks &amp; Oak Rig</strong></span><span class="zoom-hint">Zoom &nearr;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SECTION 5: HONEST LIMITS & WHERE PHYSICS SAYS NO                      -->
+<!-- ===================================================================== -->
+<section id="limits" class="dark-band">
+  <div class="container">
+    <div class="eyebrow">Section 5 &bull; Honest Limits &amp; Falsification Boundaries</div>
+    <h2>Where Physics Says "No" — Zero Hype, Full Transparency</h2>
+    <p class="lead">
+      Real science maps its own cliffs. Instead of hiding failure cases, we explicitly proved and stress-tested every physical regime where front-side-only blind eigenchannel discovery breaks or hits hard thermodynamic limits.
+    </p>
+
+    <div class="grid-2">
+      <div class="limit-card">
+        <span class="tag tag-crimson">Boundary 1 &bull; Acoustic Impedance Wall</span>
+        <h3>Airborne Sound Bounces 99.86%–99.996% Off Solids</h3>
+        <p>
+          Because air (<code>0.000413 MRayl</code>) and solid wood, ceramic, or stainless steel (<code>1.16–44.9 MRayl</code>) have a massive acoustic impedance mismatch, <strong>99.86%–99.996%</strong> of airborne sound reflects straight off the front face. Practical acoustic deployment through solids requires <strong>water/gel coupling or matched NDT wedges</strong>—exactly like clinical ultrasound and industrial phased-array UT.
+        </p>
+      </div>
+
+      <div class="limit-card">
+        <span class="tag tag-gold">Boundary 2 &bull; Regime E1 Mirror Inversion</span>
+        <h3>Flat Arrays on Smooth Convex Skulls Invert Reflection Sign</h3>
+        <p>
+          When a <em>flat</em> transducer array probes a smooth, thick convex shell (<code>ITRUSST BM4</code> / parietal crown), specular rays from the normal center bounce straight back into the array while oblique rays deflect off-aperture. That creates <strong>specular sign inversion</strong> (<code>r_oracle &gt; mean_r</code>), breaking every fixed-frequency <code>min-R</code> heuristic. Conformal helmet arrays, frequency-agile selection (<code>WM24-FA</code>), or learned unitary-equivariant operators (<code>RawR-v2</code>) recover high transmission.
+        </p>
+      </div>
+
+      <div class="limit-card">
+        <span class="tag tag-copper">Boundary 3 &bull; Shell Resonance Physics</span>
+        <h3>Off-Resonance Mug Lamb-Wave Trapping (250 kHz vs. 650 kHz)</h3>
+        <p>
+          Probing a <code>4.0 mm</code> stoneware coffee mug wall (<code>Z_P = 11.57 MRayl</code>) far below its half-wave thickness resonance (<code>f_FP &approx; 651 kHz</code>), e.g., at <code>250 kHz</code>, traps <strong>93.4%</strong> of energy in circumferential shell Lamb waves that never cross into the cup. Matching the <code>650 kHz</code> Fabry–P&eacute;rot window restores <strong>83.5%</strong> Oracle penetration and <strong>25.1&times;</strong> hidden-spoon echo gain.
+        </p>
+      </div>
+
+      <div class="limit-card">
+        <span class="tag tag-teal">Boundary 4 &bull; Theorem 2 &amp; Simulation Honesty</span>
+        <h3>Hard Impossibility Gates &amp; Physical Hardware Next</h3>
+        <p>
+          <strong>Theorem 2</strong> proves that 1-port cavities (<code>N_A = 1</code>) and impedance-matched reflectionless absorbers (<code>Control C</code>, <code>R &equiv; 0</code>) carry zero front-side information—so all our operators ship with an automatic observability gate. Also: frozen <code>NE-11</code> (trained on isotropic 2D) tied the null on orthotropic Oak Wood (<code>42.9%</code> vs. analytic <code>WM-29</code> <code>68.0%</code>), and <code>v1.0.0</code> is strictly <strong>simulation-verified</strong>—physical ~&euro;20 piezo-plate &amp; ~&euro;135 desk-rig hardware experiments are next in <code>v1.1.0</code>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SECTION 6: REAL-WORLD IMPACT & OPEN PRIOR ART                         -->
+<!-- ===================================================================== -->
+<section id="impact">
+  <div class="container">
+    <div class="eyebrow">Section 6 &bull; Real-World Impact &amp; Open Access</div>
+    <h2>Where Blind One-Sided Wave Penetration Matters Most</h2>
+    <p class="lead">
+      Any technology that sends coherent waves through an opaque, lossy barrier—where placing a sensor on the far side is dangerous, invasive, or physically impossible—shares the exact same scattering-matrix physics.
+    </p>
+
+    <div class="grid-4">
+      <div class="card" style="padding:20px;">
+        <span class="tag tag-teal">Medical</span>
+        <h3 style="margin-top:10px;font-size:1.12rem;">CT-Free Brain Ultrasound</h3>
+        <p style="font-size:0.9rem;margin-bottom:0;">
+          Focus therapeutic or diagnostic ultrasound through thick, heterogeneous human skull bone using front-side array echoes alone—reducing reliance on ionizing pre-operative CT scans and staying resilient even with dead array elements.
+        </p>
+      </div>
+
+      <div class="card" style="padding:20px;">
+        <span class="tag tag-copper">Industrial NDT</span>
+        <h3 style="margin-top:10px;font-size:1.12rem;">Steel Welds &amp; EV Batteries</h3>
+        <p style="font-size:0.9rem;margin-bottom:0;">
+          Detect hidden subsurface cracks, porosity, or delamination inside coarse-grained nuclear/aerospace austenitic welds (<code>Stainless 304</code>) and sealed multi-layer EV battery housings from a single accessible face.
+        </p>
+      </div>
+
+      <div class="card" style="padding:20px;">
+        <span class="tag tag-cobalt">Biophotonics</span>
+        <h3 style="margin-top:10px;font-size:1.12rem;">Deep-Tissue Microscopy</h3>
+        <p style="font-size:0.9rem;margin-bottom:0;">
+          Push coherent optical wavefronts deeper through scattering, absorbing biological tissue without injecting fluorescent guide stars or opening a back-side transmission window.
+        </p>
+      </div>
+
+      <div class="card" style="padding:20px;">
+        <span class="tag tag-gold">Safety &amp; Structural</span>
+        <h3 style="margin-top:10px;font-size:1.12rem;">Through-Wall Sensing</h3>
+        <p style="font-size:0.9rem;margin-bottom:0;">
+          Route acoustic or RF/mmWave energy past localized absorbing rubble, rebar, or moisture pockets to boost behind-barrier target return SNR in structural inspection and search-and-rescue.
+        </p>
+      </div>
+    </div>
+
+    <div class="license-box">
+      <div class="eyebrow" style="margin-bottom:10px;">Why We Locked This Open as Public Prior Art</div>
+      <h3>Permanent Defensive Disclosure + Copyleft Open Science</h3>
+      <p style="max-width:860px;">
+        Foundational wave-physics discoveries belong in the open scientific commons—not locked behind exclusive patent walls that block hospitals, universities, and independent builders. On <strong>2026-11-27</strong>, we archived the full mathematical proofs, blind operators, unitary-equivariant neural architectures, and cross-domain embodiments permanently on Zenodo (<a href="https://doi.org/10.5281/zenodo.24573669" target="_blank" rel="noopener" style="color:var(--copper-glow);"><code>10.5281/zenodo.24573669</code></a>).
+      </p>
+      <div class="license-grid">
+        <div class="license-sub">
+          <span class="tag tag-teal">Code &amp; Frozen Weights</span>
+          <h4 style="color:#fff;margin:9px 0 6px;font-family:var(--serif);">Dual-Licensed: <code>AGPL-3.0-or-later</code> + Commercial</h4>
+          <p style="font-size:0.87rem;margin:0;">
+            100% free to study, run, reproduce, and build open-source projects under <a href="../LICENSE" style="color:var(--teal-light);"><code>LICENSE</code> (AGPL-3.0)</a>. Companies needing proprietary closed-source integration can request a commercial license via <a href="../LICENSE-COMMERCIAL.md" style="color:var(--teal-light);"><code>LICENSE-COMMERCIAL.md</code></a>.
+          </p>
+        </div>
+        <div class="license-sub">
+          <span class="tag tag-gold">Ideas, Math &amp; Embodiments</span>
+          <h4 style="color:#fff;margin:9px 0 6px;font-family:var(--serif);">Public Domain Prior Art: <code>CC0-1.0</code> / <code>CC-BY-4.0</code></h4>
+          <p style="font-size:0.87rem;margin:0;">
+            The enabling <a href="../DEFENSIVE_DISCLOSURE.pdf" style="color:var(--gold-light);">Defensive Prior-Art Disclosure</a> and <a href="../paper/manuscript.pdf" style="color:var(--gold-light);">Manuscript</a> establish prior art worldwide across acoustics, elastodynamics, transcranial ultrasound, NDT, RF/radar, and optics—anyone can implement the physics freely without patent tolls.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- FOOTER                                                                -->
+<!-- ===================================================================== -->
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <strong style="color:#f4f1ea;font-family:var(--serif);font-size:1.05rem;">Blind Open Eigenchannels</strong>
+      <div style="margin-top:6px;">
+        Independent spare-time open research by <strong>Jonas H&ouml;ppner</strong> &bull;
+        ORCID <a href="https://orcid.org/0009-0004-4311-7708" target="_blank" rel="noopener">0009-0004-4311-7708</a> &bull;
+        <a href="https://hoeppner.quest" target="_blank" rel="noopener">hoeppner.quest</a>
+      </div>
+      <div style="margin-top:4px;font-size:0.8rem;color:#7a8599;">
+        100% offline standalone page &bull; Zero external scripts, fonts, or trackers &bull; Personal hardware, independent of any employer or university.
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:0.8rem;">
+      <a href="../paper/manuscript.pdf">Manuscript PDF</a>
+      <a href="../DEFENSIVE_DISCLOSURE.pdf">Prior-Art PDF</a>
+      <a href="https://doi.org/10.5281/zenodo.24573669" target="_blank" rel="noopener">Zenodo DOI</a>
+      <a href="https://github.com/j-hoeppner/research-blind-eigenchannels" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure zoom preview">
+  <div class="lightbox-inner">
+    <div class="lightbox-head">
+      <span id="lbCaption"></span>
+      <button type="button" class="btn btn-ghost-dark" id="lbClose" style="padding:6px 12px;font-size:0.82rem;">Close (Esc)</button>
+    </div>
+    <img id="lbImg" src="" alt="Zoomed figure">
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ======================================================================= */
+  /* 1. TABS & LIGHTBOX                                                      */
+  /* ======================================================================= */
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      tabBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      tabPanels.forEach(p => p.classList.toggle("active", p.id === target));
+    });
+  });
+
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbCaption = document.getElementById("lbCaption");
+  const lbClose = document.getElementById("lbClose");
+
+  function openLightbox(src, cap) {
+    lbImg.src = src;
+    lbCaption.textContent = cap || "";
+    lightbox.classList.add("open");
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+  }
+  document.querySelectorAll(".fig-card[data-zoom]").forEach(card => {
+    card.addEventListener("click", () => {
+      openLightbox(card.getAttribute("data-zoom"), card.getAttribute("data-caption"));
+    });
+  });
+  lbClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+  /* ======================================================================= */
+  /* 2. HERO SPLIT MINI-CANVAS (NAIVE MIN-R vs BLIND WM-29)                  */
+  /* ======================================================================= */
+  const heroCanvas = document.getElementById("heroCanvas");
+  const hctx = heroCanvas.getContext("2d");
+
+  function drawHeroFrame(t) {
+    const W = heroCanvas.width, H = heroCanvas.height;
+    const midY = H * 0.5;
+    hctx.clearRect(0, 0, W, H);
+    hctx.fillStyle = "#090e18";
+    hctx.fillRect(0, 0, W, H);
+
+    // Wall zone
+    const wx0 = 155, wx1 = 355;
+    hctx.fillStyle = "#141d2e";
+    hctx.fillRect(wx0, 8, wx1 - wx0, H - 16);
+    hctx.strokeStyle = "rgba(255,255,255,0.12)";
+    hctx.lineWidth = 1;
+    hctx.strokeRect(wx0, 8, wx1 - wx0, H - 16);
+
+    // Divider line between Top (Min-R) and Bottom (WM-29)
+    hctx.strokeStyle = "rgba(255,255,255,0.16)";
+    hctx.setLineDash([5, 5]);
+    hctx.beginPath();
+    hctx.moveTo(10, midY);
+    hctx.lineTo(W - 10, midY);
+    hctx.stroke();
+    hctx.setLineDash([]);
+
+    // Scatterers in both halves
+    const dots = [
+      [188, 36], [234, 42], [295, 34], [326, 66], [212, 114], [278, 122], [322, 118],
+      [188, 192], [234, 196], [295, 190], [326, 222], [212, 268], [278, 276], [322, 272]
+    ];
+    hctx.fillStyle = "rgba(148,163,184,0.34)";
+    dots.forEach(([x, y]) => {
+      hctx.beginPath();
+      hctx.arc(x, y, 6.5, 0, Math.PI * 2);
+      hctx.fill();
+    });
+
+    // Black-hole sponges (identical position relative to each lane)
+    [76, 232].forEach((sy, idx) => {
+      const pulse = 1 + 0.06 * Math.sin(t * 3.2 + idx);
+      const grad = hctx.createRadialGradient(252, sy, 4, 252, sy, 34 * pulse);
+      grad.addColorStop(0, "rgba(220,38,38,0.82)");
+      grad.addColorStop(0.65, "rgba(153,27,27,0.42)");
+      grad.addColorStop(1, "rgba(153,27,27,0)");
+      hctx.fillStyle = grad;
+      hctx.beginPath();
+      hctx.arc(252, sy, 34 * pulse, 0, Math.PI * 2);
+      hctx.fill();
+      hctx.strokeStyle = "rgba(248,113,113,0.75)";
+      hctx.lineWidth = 1.4;
+      hctx.setLineDash([4, 3]);
+      hctx.beginPath();
+      hctx.ellipse(252, sy, 26, 17, 0, 0, Math.PI * 2);
+      hctx.stroke();
+      hctx.setLineDash([]);
+    });
+
+    // Transducer array on left
+    for (let i = 0; i < 4; i++) {
+      hctx.fillStyle = "#ff944d";
+      hctx.fillRect(28, 30 + i * 30, 8, 12);
+      hctx.fillRect(28, 186 + i * 30, 8, 12);
+    }
+
+    // TOP HALF: Naive Min-R beam dying inside sponge
+    for (let k = -1; k <= 1; k++) {
+      hctx.strokeStyle = k === 0 ? "rgba(248,113,113,0.92)" : "rgba(248,113,113,0.40)";
+      hctx.lineWidth = k === 0 ? 3.2 : 1.7;
+      hctx.beginPath();
+      for (let x = 40; x <= 252; x += 6) {
+        const u = (x - 40) / 212;
+        const y0 = 76 + k * 24 * (1 - u * 0.85);
+        const y = y0 + Math.sin(x * 0.09 - t * 6.5) * 3.5 * (1 - 0.5 * u);
+        if (x === 40) hctx.moveTo(x, y); else hctx.lineTo(x, y);
+      }
+      hctx.stroke();
+    }
+    // Faint dying wave behind top wall
+    hctx.strokeStyle = "rgba(248,113,113,0.18)";
+    hctx.lineWidth = 1.5;
+    hctx.beginPath();
+    for (let x = 360; x <= 485; x += 6) {
+      const y = 76 + Math.sin(x * 0.08 - t * 6.5) * 2;
+      if (x === 360) hctx.moveTo(x, y); else hctx.lineTo(x, y);
+    }
+    hctx.stroke();
+
+    // BOTTOM HALF: Blind WM-29 curving around sponge & lighting up target!
+    for (let k = -1; k <= 1; k++) {
+      hctx.strokeStyle = k === 0 ? "rgba(52,211,153,0.95)" : "rgba(110,231,183,0.44)";
+      hctx.lineWidth = k === 0 ? 3.4 : 1.7;
+      hctx.beginPath();
+      for (let x = 40; x <= 480; x += 6) {
+        const distSponge = (x - 252) / 72;
+        const detour = -44 * Math.exp(-distSponge * distSponge);
+        const spread = k * 14 * (0.45 + 0.55 * Math.abs(Math.sin((x - 40) / 140)));
+        const y = 236 + detour + spread + Math.sin(x * 0.09 - t * 6.5 + k * 0.5) * 4.2;
+        if (x === 40) hctx.moveTo(x, y); else hctx.lineTo(x, y);
+      }
+      hctx.stroke();
+    }
+    // Small accepted reflection ripple on front (honest 6-8% echo!)
+    hctx.strokeStyle = "rgba(255,148,77,0.55)";
+    hctx.lineWidth = 1.5;
+    hctx.beginPath();
+    for (let x = 44; x <= 146; x += 6) {
+      const y = 278 + Math.sin(x * 0.11 + t * 5.2) * 3;
+      if (x === 44) hctx.moveTo(x, y); else hctx.lineTo(x, y);
+    }
+    hctx.stroke();
+
+    // Back-side target dot (dim on top, bright glowing on bottom)
+    hctx.fillStyle = "rgba(148,163,184,0.35)";
+    hctx.beginPath(); hctx.arc(465, 76, 8, 0, Math.PI * 2); hctx.fill();
+
+    const tGlow = hctx.createRadialGradient(465, 236, 2, 465, 236, 22);
+    tGlow.addColorStop(0, "rgba(52,211,153,0.95)");
+    tGlow.addColorStop(1, "rgba(52,211,153,0)");
+    hctx.fillStyle = tGlow;
+    hctx.beginPath(); hctx.arc(465, 236, 22, 0, Math.PI * 2); hctx.fill();
+    hctx.fillStyle = "#ecfdf5";
+    hctx.beginPath(); hctx.arc(465, 236, 6, 0, Math.PI * 2); hctx.fill();
+
+    // Crisp labels
+    hctx.font = "600 11px ui-monospace, Consolas, monospace";
+    hctx.fillStyle = "#fca5a5";
+    hctx.fillText("NAIVE MIN-R: 4% THROUGH (96% ABSORBED)", 16, 22);
+    hctx.fillStyle = "#6ee7b7";
+    hctx.fillText("BLIND WM-29: CURVES AROUND (63–85% ORACLE)", 16, midY + 20);
+  }
+
+  /* ======================================================================= */
+  /* 3. INTERACTIVE SECTION 2 WAVE SANDBOX                                   */
+  /* ======================================================================= */
+  const sbCanvas = document.getElementById("sandboxCanvas");
+  const sctx = sbCanvas.getContext("2d");
+
+  const PRESETS = {
+    skull: {
+      name: "HUMAN SKULL BONE (500 kHz, ITRUSST)",
+      wallColor: "#1a2438",
+      grainColor: "rgba(226,232,240,0.22)",
+      targetLabel: "BRAIN TARGET",
+      spongeLabel: "DIPLOE / SINUS",
+      stats: {
+        minr: { trans: 4, abs: 95, refl: 1 },
+        rand: { trans: 14, abs: 56, refl: 30 },
+        wm:   { trans: 73, abs: 19, refl: 8 }
+      },
+      explain: {
+        minr: "<strong>Human Skull + Naive Min-R:</strong> Single-frequency echo minimization locks directly onto the silent diplo\u00eb/sinus absorber (front echo drops to ~1%), trapping ~95% of acoustic energy inside bone loss while almost nothing reaches the brain.",
+        rand: "<strong>Human Skull + Random Wavefront:</strong> Uncoordinated waves bounce heavily off the 3.45\u00d7 cortical bone impedance step (~30% reflected) and scatter randomly into bone attenuation (~14% transmission).",
+        wm:   "<strong>Human Skull + Blind WM-29:</strong> Multi-frequency Hankel & confocal shadow sensing spots the silent absorber from front-side echoes alone and routes constructive waves through low-loss bone corridors—accepting ~8% reflection to deliver strong intracranial penetration."
+      }
+    },
+    mug: {
+      name: "CERAMIC COFFEE MUG + SPOON (650 kHz)",
+      wallColor: "#231d29",
+      grainColor: "rgba(244,211,175,0.22)",
+      targetLabel: "HIDDEN SPOON",
+      spongeLabel: "POROUS TRAP",
+      stats: {
+        minr: { trans: 18, abs: 81, refl: 1 },
+        rand: { trans: 25, abs: 43, refl: 32 },
+        wm:   { trans: 83, abs: 8, refl: 9 }
+      },
+      explain: {
+        minr: "<strong>Ceramic Mug + Naive Min-R:</strong> Trapped in dissipative shell modes (~18% of Oracle), yielding weak hidden-spoon return.",
+        rand: "<strong>Ceramic Mug + Random Wavefront:</strong> Heavy specular reflection off the 11.57 MRayl stoneware wall (~32% reflected) leaves only ~25% reaching the hidden stainless-steel spoon.",
+        wm:   "<strong>Ceramic Mug + Blind Open Channel:</strong> Matched to the 650 kHz thickness window, blind eigenchannel discovery steers past the dark pocket to hit 83.5% of Oracle and boost the hidden spoon echo by 25.1\u00d7 over Min-R!"
+      }
+    },
+    steel: {
+      name: "STAINLESS-304 STEEL WELD (2.2 MHz, A=3.76)",
+      wallColor: "#17222d",
+      grainColor: "rgba(148,163,184,0.28)",
+      targetLabel: "SUBSURFACE FLAW",
+      spongeLabel: "SLAG POCKET",
+      stats: {
+        minr: { trans: 48, abs: 51, refl: 1 },
+        rand: { trans: 61, abs: 25, refl: 14 },
+        wm:   { trans: 91, abs: 6, refl: 3 }
+      },
+      explain: {
+        minr: "<strong>Stainless-304 Weld + Naive Min-R:</strong> Drawn straight into the porous slag damping trap inside the 68-grain Voronoi weld (~48% of Oracle, failing Phase-Shuffled Null).",
+        rand: "<strong>Stainless-304 Weld + Random Wavefront:</strong> Polycrystalline grain anisotropy (Zener A=3.761) scatters random beams across grain boundaries (~61% of Oracle).",
+        wm:   "<strong>Stainless-304 Weld + Blind WM-29:</strong> Lie\u2013Trotter operator avoids the slag pocket and aligns with anisotropic elastic transmission modes, reaching 91.1% of hidden Oracle!"
+      }
+    },
+    oak: {
+      name: "ORTHOTROPIC OAK WOOD BOARD (420 kHz)",
+      wallColor: "#261e16",
+      grainColor: "rgba(217,160,91,0.25)",
+      targetLabel: "BACK SENSOR",
+      spongeLabel: "SOFT ROT / KNOT",
+      stats: {
+        minr: { trans: 33, abs: 66, refl: 1 },
+        rand: { trans: 39, abs: 42, refl: 19 },
+        wm:   { trans: 68, abs: 24, refl: 8 }
+      },
+      explain: {
+        minr: "<strong>Oak Wood + Naive Min-R:</strong> Fooled by the low-echo rot/absorber patch inside the orthotropic timber (~33.5% of Oracle, worse than random!).",
+        rand: "<strong>Oak Wood + Random Wavefront:</strong> Anisotropic wood stiffness (E_L=12.5 GPa vs E_R=1.85 GPa) spreads unshaped waves across the board (~38.5% of Oracle).",
+        wm:   "<strong>Oak Wood + Blind WM-29:</strong> Pure physics operator generalizes zero-shot to orthotropic wood, routing around the absorbing patch to reach 68.0% of hidden Oracle (2\u00d7 Min-R)."
+      }
+    }
+  };
+
+  let sbMode = "wm";
+  let sbPreset = "skull";
+  let spongeY = 0.50; // normalized 0.20..0.80
+  let dragging = false;
+
+  // Fixed deterministic scatterer seeds inside the wall (x in 0..1, y in 0..1, r)
+  const scatterers = [];
+  for (let i = 0; i < 34; i++) {
+    const sx = ((i * 73 + 19) % 97) / 97;
+    const sy = ((i * 41 + 11) % 89) / 89;
+    const sr = 5 + (i % 4) * 2.1;
+    scatterers.push([sx, sy, sr]);
+  }
+
+  function updateUIState() {
+    const P = PRESETS[sbPreset];
+    const base = P.stats[sbMode];
+    // Subtle physical variation with sponge Y position (centered sponge is slightly harder to route around)
+    const centerPenalty = Math.round(4 * Math.exp(-Math.pow((spongeY - 0.5) / 0.18, 2)));
+    let trans = base.trans;
+    let abs = base.abs;
+    let refl = base.refl;
+    if (sbMode === "wm") {
+      trans = Math.max(40, Math.min(95, base.trans - Math.round(centerPenalty * 0.6)));
+      abs = Math.max(3, 100 - trans - refl);
+    } else if (sbMode === "minr") {
+      abs = Math.min(97, base.abs + Math.round(centerPenalty * 0.5));
+      trans = Math.max(1, 100 - abs - refl);
+    }
+
+    document.getElementById("sbHeaderLeft").textContent = "PRESET: " + P.name;
+    const modeTitle = sbMode === "wm" ? "BLIND OPEN EIGENCHANNEL (WM-29)" : (sbMode === "minr" ? "NAIVE MIN-R (TRAPPED IN SPONGE)" : "RANDOM WAVEFRONT");
+    document.getElementById("sbHeaderRight").textContent = "MODE: " + modeTitle;
+    document.getElementById("sbSpongeReadout").textContent = "Absorber Y-Position: " + Math.round(spongeY * 100) + "%";
+
+    document.getElementById("gTransTxt").textContent = trans + "%";
+    document.getElementById("gTransBar").style.width = trans + "%";
+    document.getElementById("gAbsTxt").textContent = abs + "%";
+    document.getElementById("gAbsBar").style.width = abs + "%";
+    document.getElementById("gReflTxt").textContent = refl + "%";
+    document.getElementById("gReflBar").style.width = refl + "%";
+    document.getElementById("sbExplain").innerHTML = P.explain[sbMode];
+  }
+
+  // Mode buttons
+  document.querySelectorAll("#modeGroup .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sbMode = btn.getAttribute("data-mode");
+      document.querySelectorAll("#modeGroup .seg-btn").forEach(b => {
+        b.classList.remove("active-mode-wm", "active-mode-minr", "active-mode-rand");
+      });
+      btn.classList.add(sbMode === "wm" ? "active-mode-wm" : (sbMode === "minr" ? "active-mode-minr" : "active-mode-rand"));
+      updateUIState();
+    });
+  });
+
+  // Preset buttons
+  document.querySelectorAll("#presetGroup .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sbPreset = btn.getAttribute("data-preset");
+      document.querySelectorAll("#presetGroup .seg-btn").forEach(b => b.classList.remove("active-preset"));
+      btn.classList.add("active-preset");
+      updateUIState();
+    });
+  });
+
+  // Pointer dragging for sponge Y
+  function setSpongeFromClientY(clientY) {
+    const rect = sbCanvas.getBoundingClientRect();
+    const relY = (clientY - rect.top) / rect.height;
+    // Playable vertical zone is top=0.14..0.76 of canvas (bottom strip is frequency bar)
+    const norm = (relY - 0.14) / 0.62;
+    spongeY = Math.max(0.16, Math.min(0.84, norm));
+    updateUIState();
+  }
+  sbCanvas.addEventListener("pointerdown", e => {
+    dragging = true;
+    sbCanvas.style.cursor = "grabbing";
+    if (sbCanvas.setPointerCapture) sbCanvas.setPointerCapture(e.pointerId);
+    setSpongeFromClientY(e.clientY);
+  });
+  sbCanvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    setSpongeFromClientY(e.clientY);
+  });
+  window.addEventListener("pointerup", () => {
+    dragging = false;
+    sbCanvas.style.cursor = "grab";
+  });
+
+  function drawSandboxFrame(t) {
+    const W = sbCanvas.width, H = sbCanvas.height;
+    const playH = 318; // Top 318px is 2D wave arena, bottom 82px is live multi-frequency spectrum strip
+    const P = PRESETS[sbPreset];
+
+    sctx.clearRect(0, 0, W, H);
+    sctx.fillStyle = "#080d16";
+    sctx.fillRect(0, 0, W, H);
+
+    // Wall region
+    const wx0 = 205, wx1 = 475, wallW = wx1 - wx0;
+    sctx.fillStyle = P.wallColor;
+    sctx.fillRect(wx0, 14, wallW, playH - 22);
+    sctx.strokeStyle = "rgba(255,255,255,0.13)";
+    sctx.lineWidth = 1.2;
+    sctx.strokeRect(wx0, 14, wallW, playH - 22);
+
+    // Subtle texture inside wall depending on preset
+    if (sbPreset === "oak") {
+      sctx.strokeStyle = "rgba(217,160,91,0.13)";
+      sctx.lineWidth = 1;
+      for (let gx = wx0 + 12; gx < wx1; gx += 16) {
+        sctx.beginPath();
+        sctx.moveTo(gx, 16);
+        sctx.lineTo(gx, playH - 10);
+        sctx.stroke();
+      }
+    } else if (sbPreset === "steel") {
+      sctx.strokeStyle = "rgba(148,163,184,0.14)";
+      sctx.lineWidth = 1;
+      for (let i = 0; i < 14; i++) {
+        const x1 = wx0 + ((i * 53) % (wallW - 20)) + 10;
+        const y1 = 24 + ((i * 71) % (playH - 48));
+        sctx.strokeRect(x1, y1, 34, 28);
+      }
+    }
+
+    // Sponge coordinates
+    const spX = 334;
+    const spY = 44 + spongeY * (playH - 92);
+
+    // Internal scatterers (skip those inside sponge)
+    sctx.fillStyle = P.grainColor;
+    scatterers.forEach(([sx, sy, sr]) => {
+      const px = wx0 + 18 + sx * (wallW - 36);
+      const py = 28 + sy * (playH - 54);
+      if (Math.hypot(px - spX, py - spY) < 42) return;
+      sctx.beginPath();
+      sctx.arc(px, py, sr, 0, Math.PI * 2);
+      sctx.fill();
+    });
+
+    // Corridor Y for WM-29 (routes cleanly opposite the sponge!)
+    const routeY = spongeY > 0.5 ? Math.max(58, spY - 118) : Math.min(playH - 54, spY + 118);
+
+    // Front transducer array (8 elements)
+    const nPorts = 8;
+    const portYs = [];
+    for (let i = 0; i < nPorts; i++) {
+      const py = 46 + (i / (nPorts - 1)) * (playH - 92);
+      portYs.push(py);
+      // Element highlight proportional to firing amplitude
+      let amp = 0.6;
+      if (sbMode === "minr") {
+        amp = Math.exp(-Math.pow((py - spY) / 72, 2));
+      } else if (sbMode === "wm") {
+        amp = Math.exp(-Math.pow((py - routeY) / 88, 2));
+      } else {
+        amp = 0.45 + 0.45 * Math.abs(Math.sin(i * 1.9 + t * 1.5));
+      }
+      sctx.fillStyle = `rgba(255, 148, 77, ${0.28 + 0.72 * amp})`;
+      sctx.fillRect(48, py - 7, 12, 14);
+      sctx.strokeStyle = "rgba(255,255,255,0.22)";
+      sctx.strokeRect(48, py - 7, 12, 14);
+    }
+
+    // Draw animated wave paths according to mode
+    if (sbMode === "minr") {
+      // Beams converge right into the black-hole sponge and die!
+      for (let i = 0; i < nPorts; i++) {
+        const y0 = portYs[i];
+        const w = Math.exp(-Math.pow((y0 - spY) / 90, 2));
+        sctx.strokeStyle = `rgba(248, 113, 113, ${0.18 + 0.72 * w})`;
+        sctx.lineWidth = 1.4 + 2.4 * w;
+        sctx.beginPath();
+        for (let x = 64; x <= spX; x += 6) {
+          const u = (x - 64) / (spX - 64);
+          const y = y0 * (1 - u * 0.92) + spY * (u * 0.92) + Math.sin(x * 0.08 - t * 7.2 + i * 0.4) * (4.5 * (1 - 0.55 * u));
+          if (x === 64) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        }
+        sctx.stroke();
+      }
+      // Tiny residual leakage on far side
+      sctx.strokeStyle = "rgba(248, 113, 113, 0.22)";
+      sctx.lineWidth = 1.6;
+      sctx.beginPath();
+      for (let x = wx1 + 4; x <= W - 36; x += 7) {
+        const y = spY + Math.sin(x * 0.09 - t * 7.2) * 3;
+        if (x === wx1 + 4) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+      }
+      sctx.stroke();
+    } else if (sbMode === "rand") {
+      // Chaotic scattered beams + strong front reflection bounce
+      for (let i = 0; i < nPorts; i++) {
+        const y0 = portYs[i];
+        sctx.strokeStyle = "rgba(231, 181, 82, 0.45)";
+        sctx.lineWidth = 1.8;
+        sctx.beginPath();
+        for (let x = 64; x <= 410; x += 8) {
+          const u = (x - 64) / 346;
+          const wobble = Math.sin(x * 0.06 + i * 2.1 - t * 5.8) * (10 + 18 * u);
+          const y = Math.max(24, Math.min(playH - 20, y0 + wobble));
+          if (x === 64) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        }
+        sctx.stroke();
+      }
+      // Strong reflected waves bouncing back left
+      for (let r = 0; r < 4; r++) {
+        sctx.strokeStyle = "rgba(255, 148, 77, 0.58)";
+        sctx.lineWidth = 2;
+        sctx.beginPath();
+        const ry = 66 + r * 62;
+        for (let x = 66; x <= wx0 - 4; x += 6) {
+          const y = ry + Math.sin(x * 0.11 + t * 6.4 + r) * 6;
+          if (x === 66) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        }
+        sctx.stroke();
+      }
+      // Modest transmitted wisps
+      for (let r = 0; r < 2; r++) {
+        sctx.strokeStyle = "rgba(231, 181, 82, 0.34)";
+        sctx.lineWidth = 1.8;
+        sctx.beginPath();
+        const ty = 104 + r * 95;
+        for (let x = wx1 + 6; x <= W - 36; x += 8) {
+          const y = ty + Math.sin(x * 0.08 - t * 5.8 + r) * 5;
+          if (x === wx1 + 6) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        }
+        sctx.stroke();
+      }
+    } else {
+      // BLIND WM-29: Curves cleanly around the sponge and focuses energy behind the wall!
+      for (let i = 0; i < nPorts; i++) {
+        const y0 = portYs[i];
+        const weight = Math.exp(-Math.pow((y0 - routeY) / 115, 2));
+        sctx.strokeStyle = `rgba(52, 211, 153, ${0.20 + 0.75 * weight})`;
+        sctx.lineWidth = 1.4 + 2.6 * weight;
+        sctx.beginPath();
+        for (let x = 64; x <= W - 46; x += 6) {
+          const u = (x - 64) / (W - 110);
+          // Smoothly bend from port y0 -> corridor routeY inside wall -> illuminate behind wall
+          const wallBell = Math.exp(-Math.pow((x - spX) / 128, 2));
+          const baseLine = y0 * (1 - wallBell * 0.85) + routeY * (wallBell * 0.85);
+          // Extra gentle repulsion from sponge core
+          const dySp = baseLine - spY;
+          const repulse = (dySp >= 0 ? 1 : -1) * 28 * Math.exp(-(Math.pow((x - spX) / 76, 2) + Math.pow(dySp / 58, 2)));
+          const postBlend = x > wx1 ? (x - wx1) / (W - 46 - wx1) : 0;
+          const targetY = routeY * 0.72 + (playH * 0.5) * 0.28;
+          const yCore = (baseLine + repulse) * (1 - postBlend * 0.55) + targetY * (postBlend * 0.55);
+          const y = Math.max(24, Math.min(playH - 20, yCore + Math.sin(x * 0.085 - t * 7.2 + i * 0.35) * (4.8 * (0.5 + 0.5 * weight))));
+          if (x === 64) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+        }
+        sctx.stroke();
+      }
+      // Small honest accepted front echo (~8%)
+      sctx.strokeStyle = "rgba(255, 148, 77, 0.52)";
+      sctx.lineWidth = 1.6;
+      sctx.beginPath();
+      for (let x = 68; x <= wx0 - 8; x += 6) {
+        const y = (routeY > playH * 0.5 ? 52 : playH - 42) + Math.sin(x * 0.11 + t * 5.6) * 3.2;
+        if (x === 68) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+      }
+      sctx.stroke();
+    }
+
+    // Draw draggable Black-Hole Sponge on top of waves
+    const pulse = 1 + 0.05 * Math.sin(t * 4.0);
+    const spGrad = sctx.createRadialGradient(spX, spY, 5, spX, spY, 44 * pulse);
+    spGrad.addColorStop(0, "rgba(220,38,38,0.92)");
+    spGrad.addColorStop(0.58, "rgba(153,27,27,0.52)");
+    spGrad.addColorStop(1, "rgba(153,27,27,0)");
+    sctx.fillStyle = spGrad;
+    sctx.beginPath();
+    sctx.arc(spX, spY, 44 * pulse, 0, Math.PI * 2);
+    sctx.fill();
+
+    sctx.strokeStyle = dragging ? "#ffffff" : "#fca5a5";
+    sctx.lineWidth = dragging ? 2.4 : 1.8;
+    sctx.setLineDash([5, 4]);
+    sctx.beginPath();
+    sctx.ellipse(spX, spY, 36, 26, 0, 0, Math.PI * 2);
+    sctx.stroke();
+    sctx.setLineDash([]);
+
+    sctx.fillStyle = "#fef2f2";
+    sctx.font = "700 10.5px ui-monospace, Consolas, monospace";
+    sctx.textAlign = "center";
+    sctx.fillText("BLACK HOLE", spX, spY - 2);
+    sctx.fillStyle = "#fecaca";
+    sctx.font = "600 9.5px ui-monospace, Consolas, monospace";
+    sctx.fillText(P.spongeLabel + " ⇅", spX, spY + 12);
+
+    // Hidden target behind wall
+    const tgtX = W - 66;
+    const tgtY = routeY * 0.72 + (playH * 0.5) * 0.28;
+    const targetEnergy = sbMode === "wm" ? 1.0 : (sbMode === "rand" ? 0.35 : 0.12);
+    const tGlow = sctx.createRadialGradient(tgtX, tgtY, 3, tgtX, tgtY, 34 * targetEnergy + 10);
+    tGlow.addColorStop(0, `rgba(52,211,153,${0.25 + 0.72 * targetEnergy})`);
+    tGlow.addColorStop(1, "rgba(52,211,153,0)");
+    sctx.fillStyle = tGlow;
+    sctx.beginPath(); sctx.arc(tgtX, tgtY, 34 * targetEnergy + 10, 0, Math.PI * 2); sctx.fill();
+
+    sctx.fillStyle = targetEnergy > 0.6 ? "#ecfdf5" : "#94a3b8";
+    sctx.beginPath(); sctx.arc(tgtX, tgtY, 8, 0, Math.PI * 2); sctx.fill();
+    sctx.font = "700 10px ui-monospace, Consolas, monospace";
+    sctx.fillStyle = targetEnergy > 0.6 ? "#6ee7b7" : "#94a3b8";
+    sctx.fillText(P.targetLabel, tgtX, tgtY + 23);
+
+    // Arena zone labels
+    sctx.textAlign = "left";
+    sctx.fillStyle = "#94a3b8";
+    sctx.font = "600 10px ui-monospace, Consolas, monospace";
+    sctx.fillText("FRONT ARRAY", 26, 28);
+    sctx.fillText("OPAQUE BARRIER", wx0 + 12, 30);
+    sctx.fillText("HIDDEN FAR SIDE", wx1 + 18, 28);
+
+    // Bottom Multi-Frequency Fingerprint Strip (y = playH..H)
+    sctx.fillStyle = "#0b1220";
+    sctx.fillRect(0, playH, W, H - playH);
+    sctx.strokeStyle = "rgba(255,255,255,0.12)";
+    sctx.beginPath(); sctx.moveTo(0, playH); sctx.lineTo(W, playH); sctx.stroke();
+
+    const sx0 = 185, sx1 = W - 26, sy0 = playH + 16, sy1 = H - 16;
+    sctx.fillStyle = "#cbd5e1";
+    sctx.font = "700 10px ui-monospace, Consolas, monospace";
+    sctx.fillText("MULTI-FREQUENCY", 16, playH + 34);
+    sctx.fillText("ECHO FINGERPRINT", 16, playH + 49);
+    sctx.fillStyle = "#64748b";
+    sctx.font = "500 9.5px ui-monospace, Consolas, monospace";
+    sctx.fillText("(How WM-29 spots traps)", 16, playH + 64);
+
+    // Spectrum axes
+    sctx.strokeStyle = "#334155";
+    sctx.beginPath();
+    sctx.moveTo(sx0, sy1); sctx.lineTo(sx1, sy1);
+    sctx.moveTo((sx0 + sx1) * 0.5, sy0); sctx.lineTo((sx0 + sx1) * 0.5, sy1);
+    sctx.stroke();
+
+    // Open channel curve (green: sparkling echoes off-f0, dips at f0)
+    sctx.strokeStyle = sbMode === "wm" ? "#34d399" : "rgba(52,211,153,0.45)";
+    sctx.lineWidth = sbMode === "wm" ? 2.6 : 1.5;
+    sctx.beginPath();
+    for (let px = sx0; px <= sx1; px += 4) {
+      const f = (px - sx0) / (sx1 - sx0) - 0.5; // -0.5..0.5
+      const dip = 1 - 0.82 * Math.exp(-(f * f) / 0.012);
+      const speckle = 0.14 * Math.sin(f * 34 + t * 1.4);
+      const val = Math.max(0.08, Math.min(0.95, 0.72 * dip + speckle));
+      const py = sy1 - val * (sy1 - sy0);
+      if (px === sx0) sctx.moveTo(px, py); else sctx.lineTo(px, py);
+    }
+    sctx.stroke();
+
+    // Black-hole curve (red dashed: flat silent across ALL frequencies!)
+    sctx.strokeStyle = sbMode === "minr" ? "#f87171" : "rgba(248,113,113,0.50)";
+    sctx.lineWidth = sbMode === "minr" ? 2.6 : 1.5;
+    sctx.setLineDash([5, 4]);
+    sctx.beginPath();
+    for (let px = sx0; px <= sx1; px += 6) {
+      const f = (px - sx0) / (sx1 - sx0);
+      const py = sy1 - (0.08 + 0.03 * Math.sin(f * 18)) * (sy1 - sy0);
+      if (px === sx0) sctx.moveTo(px, py); else sctx.lineTo(px, py);
+    }
+    sctx.stroke();
+    sctx.setLineDash([]);
+
+    sctx.fillStyle = "#93c5fd";
+    sctx.textAlign = "center";
+    sctx.font = "600 9.5px ui-monospace, Consolas, monospace";
+    sctx.fillText("f0", (sx0 + sx1) * 0.5, H - 4);
+    sctx.textAlign = "right";
+    sctx.fillStyle = "#6ee7b7";
+    sctx.fillText("Open Corridor (sparkles off-f0)", sx1 - 4, sy0 + 9);
+    sctx.fillStyle = "#fca5a5";
+    sctx.fillText("Black Hole (dead silent everywhere)", sx1 - 4, sy1 - 9);
+    sctx.textAlign = "left";
+  }
+
+  updateUIState();
+
+  let startMs = null;
+  function animate(ts) {
+    if (startMs === null) startMs = ts;
+    const t = (ts - startMs) * 0.001;
+    drawHeroFrame(t);
+    drawSandboxFrame(t);
+    window.requestAnimationFrame(animate);
+  }
+  window.requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
